@@ -127,7 +127,7 @@ Brennan uploads the zip to Overleaf and reports the first error. Otherwise the a
 
 **Phase 9, the fresh-copy test.** The test asks whether a stranger could rebuild everything from the public repository alone. I downloaded a clean copy from GitHub into a temporary folder, put the six raw workbooks in place, installed the exact package versions from the lockfile, ran the one master script, and compared every output file with mine byte for byte. The first try failed: the ten PNG figures came out as different files, because my computer had a drawing package that the lockfile never listed, so the copy drew the same pictures a different way. After naming that package in the code and recording it, the second try matched on all 92 files, apart from the creation time that every PDF stores inside itself. Rows changed: none; the copy's processed data are identical, 923 rows.
 
-## Session 3: Mon 2026-11-30, about 14:30 to 14:45 PT
+## Session 3: Mon 2026-11-30, about 14:30 to 14:37 PT
 
 No work was done on the project between 2026-11-24 and 2026-11-30: no commits, no log entries, and `authored/` is unchanged since 2026-11-23. The deadline is Tue 2026-12-01.
 
