@@ -83,3 +83,4 @@ Every question the assistant put to Brennan, with the options offered and his an
 | Q-075 | 2026-11-24 12:31 | Should I download the compiled PDF from Overleaf and save it in the report folder? | Yes, download it · I'll do it | "Yes, download it" |
 | Q-076 | 2026-11-24 12:34 (answered 2026-11-30) | Move the three earlier Overleaf uploads to Overleaf's trash? | Yes, trash them · Leave them | "Yes, trash them" |
 | Q-077 | 2026-11-30 | Can you sign in to Overleaf in that Chrome tab and tell me when you're in? | I'm signed in · Skip it | "I'm signed in" |
+| Q-078 | 2026-11-30 14:37 | Which tool should I build the slides in? | PowerPoint file · Google Slides | "PowerPoint file" |

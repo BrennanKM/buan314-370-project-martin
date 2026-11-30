@@ -138,7 +138,7 @@ No work was done on the project between 2026-11-24 and 2026-11-30: no commits, n
 ### Not done, with one day left
 - Brennan's writing pass (statements, "what I found", model reading, report text, figure titles, AI-use statement): O-001, O-008, O-009, O-012.
 - His read-through of the codebook (O-006), the three provenance fields (O-005), the five source links (O-004).
-- Slides and cue cards (the slides tool is his choice), rehearsal, the recording and its link.
+- (Later the same session) Slides built as a PowerPoint file at his choice: 17 slides, storyboard at 1,200 seconds, cue cards, eight rehearsal questions. Slide 17 (postmortem) is his to fill in. Still his: rehearsal, the recording and its link.
 - The postmortem: ratings and six answers, written by him without the assistant; then Prompt 13.2.
 - After the writing pass: recompile in Overleaf and save the PDF again, remove the draft notices, final fresh-copy test with an independent checker, README links, submission on Canvas by Brennan.
 
