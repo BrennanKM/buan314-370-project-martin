@@ -4,7 +4,7 @@ One row per rubric line, per item in the instructions' "Deliverables and submiss
 
 Status values: `todo` · `in progress` · `met` · `at risk`. Owner is who has to make it true.
 
-Last updated: 2026-11-24, 12:34 PT.
+Last updated: 2026-11-30, 14:40 PT.
 
 
 ## A. Rubric (project = 100%)
@@ -20,7 +20,7 @@ Last updated: 2026-11-24, 12:34 PT.
 | R7 | Static report | 10% | "Written for the decision-maker; organized by question; every number sourced; limitations stated plainly; no code; typeset in LaTeX and compiled in Overleaf." | in progress | report/free_play_report_martin.pdf (23 pages); report/static; Overleaf project "overleaf_upload (3)"; documentation/number_audit.md | Brennan writes; agent typesets; Brennan compiles | Compiles in Overleaf. Body is 16 pages before the references (course aim: 10 to 14). The text is the assistant's draft (D-024, D-027) until Brennan's final pass. PDF not yet saved in report/. |
 | R8 | Interactive report | 10% | "One hand-written HTML file with its own CSS and JavaScript that works offline and at a public address; the report's visualizations rebuilt in the page, at least three of them interactive, and an explorer, each interaction used for a reason; numbers and colors consistent with the static report; data written into the page by a script." | in progress | https://brennankm.github.io/buan314-370-project-martin/ (live 2026-11-24, identical to docs/index.html); scripts/09_export_html_data.R; documentation/number_audit.md | agent (Brennan's wording) | Live. Nine charts, four interactive, explorer. The text is the assistant's draft (D-024, D-027) and the page says so, until Brennan's final pass. |
 | R9 | Presentation | 10% | "Twenty minutes, plus or minus two; a clear line from decision to recommendation; closes with limitations, next steps and a candid discussion of the postmortem; delivered to the camera without reading; the student can explain every choice; slides handed in as a PDF with the prototyped visualizations." | todo | | Brennan (agent makes slides and cue cards) | |
-| R10 | Postmortem | 5% | "Every task rated, with a specific moment from the prompt log behind each rating; separates what the assistant did from what the student had to supply or catch; candid about strengths and shortfalls alike; written by the student." | todo | | Brennan only | |
+| R10 | Postmortem | 5% | "Every task rated, with a specific moment from the prompt log behind each rating; separates what the assistant did from what the student had to supply or catch; candid about strengths and shortfalls alike; written by the student." | todo | documentation/postmortem_evidence.md (evidence tally, 2026-11-30) | Brennan only | The tally is ready. The ratings and six answers are Brennan's alone and are not started. |
 
 ## B. Deliverables and submission checklist
 

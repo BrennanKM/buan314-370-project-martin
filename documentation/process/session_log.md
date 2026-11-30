@@ -126,3 +126,28 @@ Brennan uploads the zip to Overleaf and reports the first error. Otherwise the a
 **Phase 8, the two reports.** The PDF report is written in LaTeX and the web report is one hand-written HTML file with its own styling, JavaScript and data, so it opens offline. Neither report has a number typed into it: a script collects every number with the file and cell it comes from, and both reports read from that one list, so they cannot disagree. The web page redraws all nine figures itself; four respond to the reader (the box plot, the no-tax line chart, the heat map and the predicted-against-actual scatter), and an explorer lets the reader pick sportsbooks and years and see the histogram and a summary table change. An audit script then checks every number in both reports and returns two lists, mismatches and numbers with no source; both are empty. Rows changed: none; the page holds all 923 rows, rounded for display only.
 
 **Phase 9, the fresh-copy test.** The test asks whether a stranger could rebuild everything from the public repository alone. I downloaded a clean copy from GitHub into a temporary folder, put the six raw workbooks in place, installed the exact package versions from the lockfile, ran the one master script, and compared every output file with mine byte for byte. The first try failed: the ten PNG figures came out as different files, because my computer had a drawing package that the lockfile never listed, so the copy drew the same pictures a different way. After naming that package in the code and recording it, the second try matched on all 92 files, apart from the creation time that every PDF stores inside itself. Rows changed: none; the copy's processed data are identical, 923 rows.
+
+## Session 3: Mon 2026-11-30, about 14:30 to 14:45 PT
+
+No work was done on the project between 2026-11-24 and 2026-11-30: no commits, no log entries, and `authored/` is unchanged since 2026-11-23. The deadline is Tue 2026-12-01.
+
+### What changed
+- The three earlier Overleaf uploads were moved to Overleaf's trash at Brennan's instruction, after he signed in himself. One project remains, "overleaf_upload (3)".
+- The evidence tally for the postmortem is written (`documentation/postmortem_evidence.md`, course Prompt 13.1): counts by task with every log entry quoted and dated. It contains no ratings and no postmortem text.
+
+### Not done, with one day left
+- Brennan's writing pass (statements, "what I found", model reading, report text, figure titles, AI-use statement): O-001, O-008, O-009, O-012.
+- His read-through of the codebook (O-006), the three provenance fields (O-005), the five source links (O-004).
+- Slides and cue cards (the slides tool is his choice), rehearsal, the recording and its link.
+- The postmortem: ratings and six answers, written by him without the assistant; then Prompt 13.2.
+- After the writing pass: recompile in Overleaf and save the PDF again, remove the draft notices, final fresh-copy test with an independent checker, README links, submission on Canvas by Brennan.
+
+### First step next time
+Brennan picks the slides tool and starts the writing pass. The assistant builds the slides and cue cards.
+
+### Plain-English explanation (study note)
+
+*Written by the AI assistant as a study note for Brennan. It describes method only.*
+
+**Phase 13, the evidence tally.** Before rating the assistant task by task, I had it count what the record shows: for each of the fifteen tasks, how many prompts came from me and how many it ran on its own, how often a checkpoint failed the first time, which mistakes were logged and who caught each one, and how often work went back to an earlier part. Every count points to dated log entries I can open and check. The tally gives no ratings; those are mine. It also says what the record cannot show: the log was written by the assistant, so a mistake nobody noticed is not in it.
+
