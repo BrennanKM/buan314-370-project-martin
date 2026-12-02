@@ -115,14 +115,15 @@ lim <- range(c(u1$predicted, u1$free_play_per_100))
 g1 <- ggplot(u1, aes(predicted, free_play_per_100, colour = Operator_type)) +
   geom_abline(slope = 1, intercept = 0, colour = "#555555", linetype = "dashed") + geom_point(alpha = 0.55, size = 1.3) +
   scale_colour_manual(values = project_colors$operator_type, name = "Operator type") + coord_equal(xlim = lim, ylim = lim) +
-  labs(title = wrap_title(fig_title("fig_m1_predicted_vs_actual")), subtitle = "Dashed line: prediction equals actual",
-       x = "Predicted free play per $100 wagered (dollars)", y = "Actual free play per $100 wagered (dollars)", caption = caption_source(nrow(u1), "In-sample: fit is measured on the rows used to fit.")) + theme_project()
+  labs(title = wrap_title(fig_title("fig_m1_predicted_vs_actual"), 52),   # the square frame leaves less room than 6.5 inches
+        subtitle = "Dashed line: prediction equals actual",
+       x = "Predicted free play per $100 wagered (dollars)", y = "Actual free play per $100 wagered (dollars)", caption = caption_source(nrow(u1), "In-sample: fit is measured on the rows used to fit.", width = 80)) + theme_project()
 save_figure(g1, "fig_m1_predicted_vs_actual", height_in = 6.2)
 g2 <- ggplot(u1, aes(predicted, error, colour = Operator_type)) + geom_hline(yintercept = 0, colour = "#555555", linetype = "dashed") + geom_point(alpha = 0.55, size = 1.3) +
   scale_colour_manual(values = project_colors$operator_type, name = "Operator type") +
-  labs(title = wrap_title(fig_title("fig_m1_errors_vs_predicted")), subtitle = sprintf("Error = actual minus predicted. %d months came in more than $10 above the prediction, %d more than $10 below", big_under, big_over),
-       x = "Predicted free play per $100 wagered (dollars)", y = "Prediction error (dollars per $100 wagered)", caption = caption_source(nrow(u1), "In-sample: fit is measured on the rows used to fit.")) + theme_project()
-save_figure(g2, "fig_m1_errors_vs_predicted", height_in = 4.4)
+  labs(title = wrap_title(fig_title("fig_m1_errors_vs_predicted")), subtitle = wrap_text(sprintf("Error = actual minus predicted. %d months came in more than $10 above the prediction, %d more than $10 below", big_under, big_over), 80),
+       x = "Predicted free play per $100 wagered (dollars)", y = "Prediction error\n(dollars per $100 wagered)", caption = caption_source(nrow(u1), "In-sample: fit is measured on the rows used to fit.")) + theme_project()
+save_figure(g2, "fig_m1_errors_vs_predicted", height_in = 4.7)
 u2$predicted <- p2; u2$Actual <- factor(ifelse(u2$paid_no_tax == 1, "Paid no tax", "Paid tax"), levels = c("Paid no tax", "Paid tax"))
 g3 <- ggplot(u2, aes(predicted, fill = Actual)) + annotate("rect", xmin = -Inf, xmax = 0, ymin = -Inf, ymax = Inf, fill = "#F2F2F2") + annotate("rect", xmin = 1, xmax = Inf, ymin = -Inf, ymax = Inf, fill = "#F2F2F2") +
   geom_histogram(binwidth = 0.05, boundary = 0, colour = "white", linewidth = 0.2) + geom_vline(xintercept = 0.5, linetype = "dashed", colour = "#555555") +

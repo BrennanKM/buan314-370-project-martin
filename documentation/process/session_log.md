@@ -181,3 +181,7 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 - Not done: the Overleaf compile (O-014), so the new LaTeX is untested.
 
 **Plain-English explanation (study note by the assistant).** Take two sportsbooks alike in age and type. If one deducted $1 more per $100 last month, the model predicts it will deduct about 50 cents more this month. That number was right before; the sentence around it claimed more than it says.
+
+### Added 14:35: the report compiled
+- Overleaf compile on 2026-12-02: 0 errors, 0 warnings, 24 pages, saved as `report/free_play_report_martin.pdf`. Two Model 1 figures with cut-off text were fixed first (D-033), and the slides were rebuilt.
+- Open: the body is 17 pages against the course aim of 10 to 14; one more compile for the recording link. The Overleaf account now holds projects (3), (4) and (5); only (5) is current.

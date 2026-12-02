@@ -4,7 +4,7 @@
 
 **Brennan Martin** · BUAN 314-370, Descriptive Analytics & Data Management · Dr. Steven Levkoff · University of San Diego · Fall 2026
 
-> **Status, 2026-12-02:** data collected, audited, cleaned and tested; exploration, nine figures and both models done; both reports are built. **Who wrote the text:** the wording of both reports, the figure titles and the problem statements was written by the AI assistant; Brennan Martin went through its drafts one batch at a time and chose to keep them unchanged (decision D-030). A later review found ten problems in the text about the two models, and the assistant corrected them with his approval (D-032). The compiled PDF in `report/` is still the 2026-11-24 version with the old draft notice until the next Overleaf compile. The interactive report is live at https://brennankm.github.io/buan314-370-project-martin/ and says the same.
+> **Status, 2026-12-02:** data collected, audited, cleaned and tested; exploration, nine figures and both models done; both reports are built. **Who wrote the text:** the wording of both reports, the figure titles and the problem statements was written by the AI assistant; Brennan Martin went through its drafts one batch at a time and chose to keep them unchanged (decision D-030). A later review found ten problems in the text about the two models, and the assistant corrected them with his approval (D-032). The PDF in `report/` was compiled in Overleaf on 2026-12-02 and has this text; the link to the recorded talk is still to be added. The interactive report is live at https://brennankm.github.io/buan314-370-project-martin/ and says the same.
 
 ## Deliverables
 

@@ -64,3 +64,5 @@ Three quick trials were made with plotly and saved in `scratch/trials/` (ignored
 | A | Hover a point to see which operator and month it is | The static box plot shows that extreme months exist but not which they are. Hover names the operator, month, value and dollars wagered. | 11 (where the unusual months are) | Yes, as hover on the per-operator and model figures |
 | B | Switch each of the 15 operators' lines on and off over time | Fifteen lines at once cannot be read. One operator at a time shows its own path from launch. | 10 (does free play change as a sportsbook ages) | Yes, but as a choice of one operator in the explorer, not 15 toggles |
 | C | Step through the years on the histogram | The spread moves left after 2021, which the single histogram cannot show. | 5 (trend from 2021 to 2026) | Yes, as the year control in the explorer |
+
+**Correction, 2026-12-02 (D-033).** The two Model 1 figures had text cut off at the right edge, and one axis label touched the legend. The earlier review missed it. The text is now wrapped; the data shown are the same.
