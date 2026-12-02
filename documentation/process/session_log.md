@@ -152,7 +152,7 @@ Brennan picks the slides tool and starts the writing pass. The assistant builds 
 **Phase 13, the evidence tally.** Before rating the assistant task by task, I had it count what the record shows: for each of the fifteen tasks, how many prompts came from me and how many it ran on its own, how often a checkpoint failed the first time, which mistakes were logged and who caught each one, and how often work went back to an earlier part. Every count points to dated log entries I can open and check. The tally gives no ratings; those are mine. It also says what the record cannot show: the log was written by the assistant, so a mistake nobody noticed is not in it.
 
 
-## Session 4: to Wed 2026-12-02 (start not recorded; this entry written about 11:40 PT)
+## Session 4: to Wed 2026-12-02 (start not recorded; this entry written 11:38 PT)
 
 ### What changed
 - The writing pass is finished: Brennan answered 28 questions (Q-079 to Q-106) and kept or confirmed every assistant draft. No data row or column changed.
