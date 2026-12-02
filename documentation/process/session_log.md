@@ -151,3 +151,25 @@ Brennan picks the slides tool and starts the writing pass. The assistant builds 
 
 **Phase 13, the evidence tally.** Before rating the assistant task by task, I had it count what the record shows: for each of the fifteen tasks, how many prompts came from me and how many it ran on its own, how often a checkpoint failed the first time, which mistakes were logged and who caught each one, and how often work went back to an earlier part. Every count points to dated log entries I can open and check. The tally gives no ratings; those are mine. It also says what the record cannot show: the log was written by the assistant, so a mistake nobody noticed is not in it.
 
+
+## Session 4: to Wed 2026-12-02 (start not recorded; this entry written about 11:40 PT)
+
+### What changed
+- The writing pass is finished: Brennan answered 28 questions (Q-079 to Q-106) and kept or confirmed every assistant draft. No data row or column changed.
+- The README, the web page and the LaTeX source now state plainly that the assistant wrote the text (D-030, D-031). The README has an AI-use statement.
+- Master run: 13 scripts, 434 numbers checked, 0 mismatches, 0 without a source. The live page equals `docs/index.html` (checked 11:37).
+- The postmortem evidence covers entries 1 to 61.
+
+### Not done
+- Overleaf is signed out, so the PDF in `report/` is still the 2026-11-24 version with the old draft notice.
+- The 2026-12-01 target passed. Brennan's: postmortem, slide 17, rehearsal, recording and its link, O-001, O-004, O-005, O-006, Canvas.
+- After those: Prompt 13.2, the final independent check with a fresh copy.
+
+### First step next time
+Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip` and compiles.
+
+### Plain-English explanation (study note)
+
+*Written by the AI assistant as a study note for Brennan. It describes method only.*
+
+**The writing pass.** The assistant had written a draft of every passage the course asks the student to write, except the postmortem. Each one was put to Brennan as a question, with what he had expected beforehand where there was an expectation. He kept all of them, so the wording stays the assistant's and the project says so wherever the text appears. The script run afterward checked that no number had changed. Rows changed: none.

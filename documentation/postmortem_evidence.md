@@ -29,7 +29,7 @@ Not counted anywhere below: entry 1 (reading the master prompt) and entry 22 (Ov
 | Version control and GitHub | 3 (4, 28, 49 *shared*) | 1 (3) | 0 | 0 | 1 shell error, fixed by the assistant (4) | 0 |
 | The replication package | 2 (4 *shared*, 51) | 3 (2, 27 *shared*, 48) | 0 | 2 (2, 48) | 1, caught by the fresh-copy test (48); 1 departure from the course card recorded (48) | 0 |
 | The static report in LaTeX | 4 (52, 54, 55, 56) | 3 (45, 47 *shared*, 53) | 0 | 3 (45, 52, 55) | 3 text faults caught by the assistant rereading its draft (45); 1 layout fault found in the compile log (52) | 3 corrected uploads (53) |
-| Preparing the presentation | no record | no record | no record | no record | no record | no record |
+| Preparing the presentation | 1 (58) | 1 (59) | 0 | 1 (59) | 1, caught by a script check (59) | 0 |
 
 Totals across the log: 28 entries from Brennan, 25 run by the assistant, 3 loop entries (56 in all; counted by a script on the log's "Source" column). Of the faults and errors above, the record names the assistant or a script as the one who caught it every time. **The record contains no entry in which Brennan caught an error of the assistant's.** It does contain entries in which he changed the assistant's direction (6, 19, 41) and in which the assistant declined what he asked (20, 31, 33).
 
@@ -116,3 +116,15 @@ Not yet on record as his: any sentence of the problem statements, "what I found"
 1. Exploratory analysis, asked again 3 times: read entries 31, 33 and 34.
 2. The static report, 3 first-try failures: read entries 45, 52 and 55.
 3. Checking data viability, 3 loops back: read entries 16, 17 and 18 and section 6 of the proposal.
+
+## Addendum, 2026-12-02: entries 57 to 61
+
+The counts and totals above cover entries 1 to 56, except the row "Preparing the presentation", which was "no record" until entries 58 and 59 existed and was filled in on 2026-12-02. The entries logged since:
+
+- Entry 57, 2026-11-30 (the tally itself; not one of the fifteen tasks): "**Wrong on the first try, caught by the agent's own check:** the tally said 24 entries came from Brennan; a script count of the log's Source column gives 28."
+- Entry 58, 2026-11-30 (preparing the presentation, from Brennan): "PowerPoint file".
+- Entry 59, 2026-11-30 (preparing the presentation, run by the assistant): "**Cue check failed on first try**, caught by the script: one cue had five words". Also: "**Not done:** Prompt 12.3 is a live question-and-answer session".
+- Entry 60, 2026-12-02 (from Brennan; touches refining the problem statements, exploratory analysis, regression models and both reports): all 28 questions of the final writing pass, Q-079 to Q-106, were answered by keeping or confirming the assistant's draft. No draft was changed. "The checkpoints that ask for his own words (1, 6, 8, 10) are **not** met by keeping a draft".
+- Entry 61, 2026-12-02 (both reports, run by the assistant): "Passed on the first try."
+
+Still true for entries 57 to 61: the record contains no entry in which Brennan caught an error of the assistant's.
