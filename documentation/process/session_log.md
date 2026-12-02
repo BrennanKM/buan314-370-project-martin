@@ -189,3 +189,4 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 ### Added 14:47: the report tightened
 - The body is now 14 pages (was 17); the PDF has 21 pages. Layout only (D-034). Only Overleaf project "overleaf_upload (7)" is current; (3) to (6) are older copies.
 - 14:49: projects (3) to (6) moved to the Overleaf trash with Brennan's approval (Q-110). Only (7) is left in the list.
+- 14:52: blank worksheet for the three statements and the postmortem given to Brennan (entry 68). His answers will be copied word for word.

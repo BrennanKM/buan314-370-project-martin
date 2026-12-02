@@ -137,3 +137,11 @@ Addendum for entries 62 to 64 (2026-12-02):
 Still true for entries 62 to 64: the record contains no entry in which Brennan caught an error of the assistant's.
 
 Addendum for entry 65 (2026-12-02, static report and figures): "**The first PDF was rejected by the assistant on reading it**". Also: "These figure faults came from an earlier version and had passed the assistant's earlier reviews of the figures."
+
+Addendum for entries 66 to 68 (2026-12-02):
+
+- Entry 66 (static report): "**Missed on first try**: the first pass ended on page 16 with half of page 8 empty."
+- Entry 67 (static report, Overleaf housekeeping): "Nothing was deleted for good."
+- Entry 68 (the blank worksheet; not one of the fifteen tasks): "the rating buttons first drew a stray circle, caught by the assistant looking at the pages".
+
+Still true for entries 65 to 68: the record contains no entry in which Brennan caught an error of the assistant's.
