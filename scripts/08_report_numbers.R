@@ -249,8 +249,10 @@ for (m in 1:2) tex_table(tb(paste0("model", m, "_estimates")) %>% transmute(Term
                          paste0("model", m, "_estimates.tex"), "@{}p{0.55\\linewidth}rrr@{}")
 tex_table(tb("model2_classification_table"), "classification.tex", "@{}lrrr@{}")
 sc <- tb("model_scenarios")
-tex_table(data.frame(Case = sc$Case, a = d2(sc[[2]]), b = sc[[3]], c = sc[[4]], d = sc[[5]], e = sc[[6]], f = d2(sc[[8]]), g = d4(sc[[9]]), h = sub("^No:.*$", "No", sc[[11]])), "scenarios.tex",
-          "@{}p{0.27\\linewidth}rrllrrrl@{}", c("Case", "Free play last month ($ per $100)", "Months active", "Type", "No tax last month", "Wagered last month ($)", "Model 1 ($ per $100)", "Model 2 (probability)", "Beyond the data?"))
+# Turned on its side (one column per case) so it fits the page at normal size.
+sc_rows <- rbind(d2(sc[[2]]), as.character(sc[[3]]), sc[[4]], sc[[5]], format(sc[[6]], big.mark = ",", trim = TRUE, scientific = FALSE), d2(sc[[8]]), d4(sc[[9]]), sub("^No:.*$", "No", sc[[11]]))
+tex_table(data.frame(c("Free play last month ($ per $100)", "Months active", "Type", "No tax last month", "Wagered last month ($)", "Model 1 ($ per $100)", "Model 2 (probability)", "Beyond the data?"), sc_rows), "scenarios.tex",
+          "@{}p{0.28\\linewidth}p{0.20\\linewidth}p{0.20\\linewidth}p{0.22\\linewidth}@{}", c("Case", sc$Case))
 
 # ---- Figures the report uses ----
 figs <- c("fig01_free_play_spread", "fig03_share_of_wagering", "fig04_free_play_by_operator", "fig09_no_tax_by_year_and_type", "fig10_free_play_by_age_and_type", "fig12_correlation_heatmap",

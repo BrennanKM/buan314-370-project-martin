@@ -185,3 +185,6 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 ### Added 14:35: the report compiled
 - Overleaf compile on 2026-12-02: 0 errors, 0 warnings, 24 pages, saved as `report/free_play_report_martin.pdf`. Two Model 1 figures with cut-off text were fixed first (D-033), and the slides were rebuilt.
 - Open: the body is 17 pages against the course aim of 10 to 14; one more compile for the recording link. The Overleaf account now holds projects (3), (4) and (5); only (5) is current.
+
+### Added 14:47: the report tightened
+- The body is now 14 pages (was 17); the PDF has 21 pages. Layout only (D-034). Only Overleaf project "overleaf_upload (7)" is current; (3) to (6) are older copies.

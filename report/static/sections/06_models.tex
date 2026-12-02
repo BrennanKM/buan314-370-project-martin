@@ -2,7 +2,6 @@
 
 The predictive statement asks for two estimates at the start of a month. Both models here are ordinary linear regressions fitted to every row that has the needed values, and both are judged on those same rows. Each uses three predictors I chose from the correlation matrix. None of them uses a figure from the month being predicted, which is what ``known before the month starts'' means in this report. Last month's totals still have to be reported before anyone can use them, and the project's files do not say when the Board receives them, so in practice the estimates may come some days into the month. I recorded the direction I expected for each slope before either model was fitted.
 
-\FloatBarrier
 \subsection*{The regression problem: free play per \$100 wagered}
 
 \textbf{Target and predictors.} The target is free play deducted per \$100 wagered. The predictors are last month's free play per \$100 (\V{r_fp_prior}, the strongest correlation among the variables known beforehand), the number of months the sportsbook has been active (\V{r_fp_months}), and operator type, which enters as 1 for a commercial sportsbook and 0 for a tribal one.
@@ -30,11 +29,10 @@ free play per \$100 $=$ \V{m1_b0} $+$ \V{m1_b1} $\times$ (last month's free play
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.75\linewidth]{figures/fig_m1_errors_vs_predicted.pdf}
+\includegraphics[width=0.68\linewidth]{figures/fig_m1_errors_vs_predicted.pdf}
 \caption{Model 1: prediction errors against predicted values. Source: Michigan Gaming Control Board; \V{m1_rows} sportsbook-months, the rows used to fit.}\label{fig:m1b}
 \end{figure}
 
-\FloatBarrier
 \subsection*{The classification problem: paying no state tax}
 
 \textbf{Target and predictors.} The target is 1 if the sportsbook paid no state tax or payment in the month and 0 if it paid something. A linear regression on a 0-and-1 target is a linear probability model, and its prediction is read as the probability of a yes. The predictors are whether the sportsbook paid no tax last month (\V{r_nt_prior}), the size of last month's wagering on a log scale, where one unit is a tenfold increase (\V{r_nt_priorsize}), and operator type.
@@ -62,11 +60,10 @@ probability of no tax $=$ \V{m2_b0} $+$ \V{m2_b1} $\times$ (paid no tax last mon
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.75\linewidth]{figures/fig_m2_predicted_probability.pdf}
+\includegraphics[width=0.68\linewidth]{figures/fig_m2_predicted_probability.pdf}
 \caption{Model 2: predicted probability of paying no state tax, shown separately for months that did and did not. Source: Michigan Gaming Control Board; \V{m2_rows} sportsbook-months, the rows used to fit.}\label{fig:m2}
 \end{figure}
 
-\FloatBarrier
 \subsection*{Three cases}
 
 Table~\ref{tab:cases} gives both predictions for three sportsbooks the Board might ask about. None of the values lies outside the range seen in the data. The first model uses last month's free play per \$100, months active and operator type; the second uses last month's tax status, last month's dollars wagered and operator type.
@@ -78,9 +75,9 @@ Table~\ref{tab:cases} gives both predictions for three sportsbooks the Board mig
 \end{itemize}
 
 \begin{table}[!htbp]
-\centering
+\centering\small
 \caption{Scenario predictions from both models. Source: output/tables/model\_scenarios.}\label{tab:cases}
-\resizebox{\linewidth}{!}{\input{tables/scenarios}}
+\input{tables/scenarios}
 \end{table}
 
 Both models describe association in these months, not cause. Fit was measured on the rows the models were fitted to, so these figures are a best case; on new months the models would probably do somewhat worse.
