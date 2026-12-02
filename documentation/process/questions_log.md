@@ -115,3 +115,4 @@ Every question the assistant put to Brennan, with the options offered and his an
 | Q-107 | 2026-12-02, answered before 13:22 | May I correct the 10 problems in my model text, in the report and wherever the web page repeats them? It would stay labeled as the assistant's text. | Yes, fix them (recommended) · Leave the text | "Yes, fix them" |
 | Q-108 | 2026-12-02, asked with Q-107 | Can you sign in to Overleaf in the open Chrome tab, and may I then upload, compile and download the PDF into `report/`? | Signed in, go ahead · Later | "Signed in, go ahead" (answered before 14:32) |
 | Q-109 | 2026-12-02, answered before 14:45 | Shall I tighten the layout toward 14 pages, without changing the wording, and then upload, compile and download the PDF again? | Yes, tighten it · Leave it | "Yes, tighten it" |
+| Q-110 | 2026-12-02, answered before 14:49 | May I move the four older Overleaf copies, (3) to (6), to the trash? | Yes, trash them · Keep them | "Yes, trash them" |
