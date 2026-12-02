@@ -173,3 +173,11 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 *Written by the AI assistant as a study note for Brennan. It describes method only.*
 
 **The writing pass.** The assistant had written a draft of every passage the course asks the student to write, except the postmortem. Each one was put to Brennan as a question, with what he had expected beforehand where there was an expectation. He kept all of them, so the wording stays the assistant's and the project says so wherever the text appears. The script run afterward checked that no number had changed. Rows changed: none.
+
+### Added 13:25: the model text corrected
+- Brennan approved it (Q-107, D-032). The ten problems in the assistant's model text are corrected in the LaTeX source and on the page. The 16 problems in the three statements are his and unchanged. No data row or column changed; no model was refitted differently.
+- A drop-down that made the page too wide on a phone is fixed.
+- Master run: 13 scripts, 447 numbers checked, 0 mismatches, 0 without a source.
+- Not done: the Overleaf compile (O-014), so the new LaTeX is untested.
+
+**Plain-English explanation (study note by the assistant).** Take two sportsbooks alike in age and type. If one deducted $1 more per $100 last month, the model predicts it will deduct about 50 cents more this month. That number was right before; the sentence around it claimed more than it says.

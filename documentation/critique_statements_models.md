@@ -1,6 +1,6 @@
 # Problems listed in the statements and the model reading (course Prompts 1.4 and 8.5)
 
-Run on 2026-12-02 by a separate AI reviewer (prompt: `process/agent_prompts/004_p8_critique_statements_and_models.md`), condensed here by the lead agent. Problems only; nothing is rewritten. The text reviewed is the AI assistant's, kept unchanged by Brennan (D-030). **Nothing below has been fixed yet.**
+Run on 2026-12-02 by a separate AI reviewer (prompt: `process/agent_prompts/004_p8_critique_statements_and_models.md`), condensed here by the lead agent. Problems only; nothing is rewritten. The text reviewed is the AI assistant's, kept unchanged by Brennan (D-030). **Part 1 (the statements) has not been changed: those are Brennan's to rewrite. Part 2 was corrected by the assistant on 2026-12-02 with Brennan's approval (D-032); see the last section.**
 
 ## Part 1. The three problem statements (README)
 
@@ -44,3 +44,19 @@ All six slopes are stated with the right number and units: 0.4975, -0.0323, 0.13
 5. "the sportsbook has no month before it in the data": true for 15 of 17 rows; the other two are first months after a pause (Hannahville, December 2025; Little Traverse Bay Bands, April 2026). *(Checked.)*
 6. "the strongest correlation" (0.59): lump deduction is higher at 0.76; true only among variables known beforehand. *(Checked: eda_12c.)*
 7. "all known before the month starts": last month's figures are not complete until after it ends and is reported. No reporting date was found in the project's files.
+
+## What was done about Part 2 (added 2026-12-02)
+
+| Problem | Correction |
+|---|---|
+| "the same history" (2) | Now names the two predictors held fixed |
+| "not with type itself" | Now says the model cannot rule type out, and why |
+| "carries over" / "not followed by a pullback" | Now says about half of a difference shows up again |
+| "fits the launch pattern" | Now limited to the tribal sportsbooks; the commercial medians are given |
+| "shows no difference between the types" | Now says the model cannot tell |
+| The three cases | Each sentence now names the inputs that model uses, read from `model_scenarios.csv` |
+| "no month before it in the data" | Now "no row in the month just before (its first month, or its first month after a pause)" |
+| "the strongest correlation" | Now "among the variables known beforehand" |
+| "all known before the month starts" | Now defined as using no figure from the predicted month, with the reporting delay stated. The phrase itself stays in the heat map's title, its text and one table, with that meaning. |
+
+Not changed, because it is a recommendation and not model text: `07_findings.tex`, item 3, expects heavy free play from any new operator, while the pattern behind it was seen for tribal sportsbooks only.

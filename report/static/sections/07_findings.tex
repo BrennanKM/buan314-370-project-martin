@@ -12,7 +12,7 @@
 
 \subsection*{What the models add}
 
-Both targets carry over from one month to the next. That makes the no-tax outcome easy to anticipate: knowing last month's tax status and size is enough to call \V{m2_correct_pct}\% of months correctly on the data in hand. It does not make free play per \$100 easy to anticipate. The first model's typical miss of \$\V{m1_rmse} is larger than the median itself, and \V{m1_above10_lump} of its \V{m1_above10} largest misses are lump-deduction months, which nothing in the model points to beforehand.
+Each target is related to its own value the month before, paying no tax (\V{r_nt_prior}) more closely than free play per \$100 (\V{r_fp_prior}). That makes the no-tax outcome easy to anticipate: knowing last month's tax status and size is enough to call \V{m2_correct_pct}\% of months correctly on the data in hand. It does not make free play per \$100 easy to anticipate. The first model's typical miss of \$\V{m1_rmse} is larger than the median itself, and \V{m1_above10_lump} of its \V{m1_above10} largest misses are lump-deduction months, which nothing in the model points to beforehand.
 
 \subsection*{What the Board should do or look at next}
 

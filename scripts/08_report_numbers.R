@@ -178,7 +178,9 @@ add("m1_no_prior", e$Rows[e$Model == "model1" & grepl("^No prior", e[[2]])], f, 
 add("m2_no_prior", e$Rows[e$Model == "model2" & grepl("^No prior", e[[2]])], f, "model2, no prior month")
 e <- tb("model_scenarios"); f <- "output/tables/model_scenarios.csv"
 for (k in 1:3) { add(paste0("case", k, "_m1"), d2(e[[8]][k]), f, paste0("case ", k, ", model 1 prediction")); add(paste0("case", k, "_m2"), d4(e[[9]][k]), f, paste0("case ", k, ", model 2 prediction"))
-  add(paste0("case", k, "_m2_pct"), i0(100 * e[[9]][k]), f, paste0("case ", k, ", model 2 prediction x 100, rounded")) }
+  add(paste0("case", k, "_m2_pct"), i0(100 * e[[9]][k]), f, paste0("case ", k, ", model 2 prediction x 100, rounded"))
+  add(paste0("case", k, "_fp"), i0(e[[2]][k]), f, paste0("case ", k, ", input: prior month free play per $100")); add(paste0("case", k, "_age"), i0(e[[3]][k]), f, paste0("case ", k, ", input: months active"))
+  add(paste0("case", k, "_size"), formatC(as.numeric(gsub(",", "", as.character(e[[6]][k]))), format = "f", digits = 0, big.mark = ","), f, paste0("case ", k, ", input: prior month dollars wagered")) }
 e <- tb("model_hand_predictions"); add("hand_checks", nrow(e), "output/tables/model_hand_predictions.csv", "number of rows"); add("hand_equal", sum(e[["Prediction by hand"]] == e[["Prediction from the script"]]), "output/tables/model_hand_predictions.csv", "rows where the two predictions are equal")
 e <- tb("validation_results"); add("tests_run", nrow(e), "output/tables/validation_results.csv", "number of rows")
 e <- tb("figure_checks"); add("figure_checks", nrow(e), "output/tables/figure_checks.csv", "number of rows")

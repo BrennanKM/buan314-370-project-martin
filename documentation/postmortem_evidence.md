@@ -128,3 +128,10 @@ The counts and totals above cover entries 1 to 56, except the row "Preparing the
 - Entry 61, 2026-12-02 (both reports, run by the assistant): "Passed on the first try."
 
 Still true for entries 57 to 61: the record contains no entry in which Brennan caught an error of the assistant's.
+
+Addendum for entries 62 to 64 (2026-12-02):
+
+- Entry 63 (refining the statements, regression models): "**Errors of the assistant's found in its own draft text**, caught by the reviewer subagent and confirmed on the data by the lead agent". Brennan had already kept that text.
+- Entry 64 (regression models, both reports): "**Failed on first try**: the number audit found two typed digits". Also: "The phone-width defect had been live since an earlier version and was missed by the earlier phone-width check".
+
+Still true for entries 62 to 64: the record contains no entry in which Brennan caught an error of the assistant's.

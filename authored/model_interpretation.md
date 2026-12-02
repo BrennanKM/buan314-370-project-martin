@@ -1,6 +1,6 @@
 # Model interpretation
 
-Form for text written by Brennan Martin. **Empty: on 2026-12-02 he kept the AI assistant's drafts unchanged instead of writing his own (decision D-030).** The kept text, labeled as the assistant's, is in `documentation/process/assistant_drafts.md`, sections C and D. Anything he writes here later replaces it.
+Form for text written by Brennan Martin. **Empty: on 2026-12-02 he kept the AI assistant's drafts unchanged instead of writing his own (decision D-030).** The kept text, labeled as the assistant's, is in `documentation/process/assistant_drafts.md`, sections C and D. Section C was corrected by the assistant afterward, with his approval (D-032). Anything he writes here later replaces it.
 
 Where the numbers are: `output/tables/model1_estimates.csv`, `model2_estimates.csv`, `model_equations.csv`, `model_fit.csv`, `model2_classification_table.csv`, `model_rows_left_out.csv`, `model_hand_predictions.csv`. The directions you expected are in `authored/eda_expectations.md`.
 
