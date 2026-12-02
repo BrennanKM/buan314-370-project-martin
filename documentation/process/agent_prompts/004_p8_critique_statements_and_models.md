@@ -14,4 +14,4 @@ Saved before launch, 2026-12-02. Course Prompts 1.4 and 8.5, adapted: the text w
 
 ## Result
 
-(added after the run)
+Finished 2026-12-02 by 11:38. Checkpoint passed: counts per statement (7, 4, 5) and the estimate behind every slope quoted. The lead agent rechecked four of its data claims and all held. Saved condensed in `documentation/critique_statements_models.md`.
