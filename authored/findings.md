@@ -1,6 +1,6 @@
 # What I found
 
-Written by Brennan Martin, after the exploration tables were computed.
+Form for text written by Brennan Martin. **Empty: on 2026-12-02 he kept the AI assistant's drafts unchanged instead of writing his own (decision D-030).** The kept text, labeled as the assistant's, is in `documentation/eda_plan.md` and `documentation/process/assistant_drafts.md`, sections A and B. Anything he writes here later replaces it.
 
 How to fill this in: for each sub-question, one or two sentences with a number, a comparison and the count behind it, taken from the table named. Then say whether it matched what you expected (your picks are in `authored/eda_expectations.md`). The AI assistant does not write these; after you do, it lists the three strongest alternative explanations for any finding you choose (course Prompt 6.3) without rewriting your words.
 

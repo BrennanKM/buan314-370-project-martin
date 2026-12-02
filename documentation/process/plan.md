@@ -2,7 +2,9 @@
 
 Target: everything finished and checked by **Tue 2026-12-01**. Dates are targets. If one slips, the fallback in the last column applies and Brennan is told the same day.
 
-Last updated: 2026-11-24, session 2. On 2026-11-24 Brennan changed the order of work (decision D-024): the assistant drafts every passage that is his, labels it, and builds both reports with the drafts; he does all his writing in one pass at the end. Phases 6 and 8 therefore ran ahead of phase 7.
+Last updated: 2026-12-02, session 4. **The 2026-12-01 target was missed.** Done: the writing pass (every draft kept unchanged, D-030), both reports' source, the slides. Left: Overleaf recompile, postmortem, slide 17, rehearsal, recording, Brennan's checks (O-004, O-005, O-006), the final independent check, and his Canvas submission.
+
+Earlier note, 2026-11-24: On 2026-11-24 Brennan changed the order of work (decision D-024): the assistant drafts every passage that is his, labels it, and builds both reports with the drafts; he does all his writing in one pass at the end. Phases 6 and 8 therefore ran ahead of phase 7.
 
 | Phase | Course parts | Target date | Owner | Brennan needed for | Status | Fallback if it slips |
 |---|---|---|---|---|---|---|

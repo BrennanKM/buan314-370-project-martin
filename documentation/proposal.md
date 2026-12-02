@@ -1,6 +1,6 @@
 # Proposal: three problem statements and the viability scorecard
 
-Milestone 1 (Parts 1 and 2 of the course instructions). Status on 2026-11-23: question, decision-maker and both targets chosen by Brennan; statements are still the assistant's working drafts; scorecard filled in from a read-only screen; **Brennan's decision: go** (section 5).
+Milestone 1 (Parts 1 and 2 of the course instructions). Status on 2026-11-23: question, decision-maker and both targets chosen by Brennan; statements in the assistant's wording, kept unchanged by Brennan at his final pass (D-030); scorecard filled in from a read-only screen; **Brennan's decision: go** (section 5).
 
 ## 1. Research question and decision-maker
 
@@ -11,15 +11,15 @@ Milestone 1 (Parts 1 and 2 of the course instructions). Status on 2026-11-23: qu
 
 ## 2. The three problem statements
 
-> **Not final.** The text below is the AI assistant's wording (draft A, revised to version 2 after Brennan decided on 2026-11-23 what the estimates are for, who sets the cap, the objective and the constraints). The course requires the final wording to be his own. His rewrite goes in `authored/problem_statements.md` and then replaces this section (open question O-001).
+> **Whose words.** The text below is the AI assistant's wording (draft A, revised to version 2 after Brennan decided on 2026-11-23 what the estimates are for, who sets the cap, the objective and the constraints). Brennan kept it unchanged at his final pass (decision D-030). The course asks for the final wording to be his own; if he writes his version in `authored/problem_statements.md`, it replaces this section (open question O-001).
 
-| Version | Working draft (assistant-written) |
+| Version | Text (assistant-written, kept unchanged by Brennan) |
 |---|---|
 | Descriptive: what happened? | The Michigan Gaming Control Board needs to see how much free play the state's online sportsbooks deducted for every $100 wagered, and how often a sportsbook paid no state tax in a month, across the 15 licensed operators, commercial and tribal, month by month from January 2021 to October 2026, to learn which sportsbooks lean hardest on free-bet promotions and whether that reliance is fading. |
 | Predictive: what could happen? | At the start of each month, using only what each sportsbook reported in earlier months, the Board wants two estimates for that sportsbook's month ahead: the free play it will deduct per $100 wagered (a percent), and whether it will pay no state tax that month (yes or no), so that staff can review the free-play claims of the flagged sportsbooks first. |
 | Prescriptive: what should be done? | Given those estimates, what cap on the monthly free-play deduction, as a percent of a sportsbook's gross sports betting receipts, should the Board recommend that the Legislature write into law, to collect the most state and city tax, with one cap for every operator and no cap below the share of gross receipts that the median sportsbook-month actually deducted? |
 
-### Five-part check of the working drafts
+### Five-part check
 
 | Part | Descriptive | Predictive | Prescriptive |
 |---|---|---|---|

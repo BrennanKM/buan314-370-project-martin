@@ -13,7 +13,7 @@
 //   NODE_PATH=scratch/slides_build/node_modules node presentation/build_slides.js
 //
 // Wording: slide titles are short forms of the findings in documentation/figure_titles.csv,
-// which are the AI assistant's drafts until Brennan keeps or changes them (decision D-024).
+// which are the AI assistant's wording, kept unchanged by Brennan (decisions D-024, D-030).
 
 const fs = require("fs");
 const path = require("path");

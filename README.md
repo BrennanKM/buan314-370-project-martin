@@ -4,7 +4,7 @@
 
 **Brennan Martin** · BUAN 314-370, Descriptive Analytics & Data Management · Dr. Steven Levkoff · University of San Diego · Fall 2026
 
-> **Status, 2026-11-24:** data collected, audited, cleaned and tested; exploration, nine figures and both models done; both reports are built. **The wording of both reports, the figure titles and the problem statements is still the AI assistant's draft**, marked as such wherever it appears, until Brennan Martin has revised it. The static report was compiled in Overleaf on 2026-11-24 (23 pages) and carries a draft notice on every page. The interactive report is live at https://brennankm.github.io/buan314-370-project-martin/ and carries the same draft notice.
+> **Status, 2026-12-02:** data collected, audited, cleaned and tested; exploration, nine figures and both models done; both reports are built. **Who wrote the text:** the wording of both reports, the figure titles and the problem statements was written by the AI assistant; Brennan Martin went through its drafts one batch at a time and chose to keep them unchanged (decision D-030). The compiled PDF in `report/` is still the 2026-11-24 version with the old draft notice until the next Overleaf compile. The interactive report is live at https://brennankm.github.io/buan314-370-project-martin/ and says the same.
 
 ## Deliverables
 
@@ -22,7 +22,7 @@ How much do Michigan's online sportsbooks rely on promotional free play, and wha
 
 ### The three problem statements
 
-*Working drafts in the AI assistant's wording; the content choices are Brennan Martin's. He rewrites them in his own words (`authored/problem_statements.md`).*
+*Wording by the AI assistant, kept unchanged by Brennan Martin. The content choices (decision-maker, targets, what the estimates are for, who sets the cap, the objective and the constraints) are his.*
 
 - **Descriptive.** The Michigan Gaming Control Board needs to see how much free play the state's online sportsbooks deducted for every $100 wagered, and how often a sportsbook paid no state tax in a month, across the 15 licensed operators, commercial and tribal, month by month from January 2021 to October 2026, to learn which sportsbooks lean hardest on free-bet promotions and whether that reliance is fading.
 - **Predictive.** At the start of each month, using only what each sportsbook reported in earlier months, the Board wants two estimates for that sportsbook's month ahead: the free play it will deduct per $100 wagered (a percent), and whether it will pay no state tax that month (yes or no), so that staff can review the free-play claims of the flagged sportsbooks first.
@@ -69,6 +69,10 @@ Run in this order by `scripts/run_all.R`.
 | 13 | `scripts/10_number_audit.R` | Audits every number in both reports and the figure titles against its source; changes nothing | `report/static/sections/*.tex`, `docs/index.html`, `documentation/figure_titles.csv`, `output/tables/report_numbers.csv` | `output/tables/number_audit.csv`, `documentation/number_audit.md` | none |
 
 The static report is compiled separately: upload `report/overleaf_upload.zip` (written by script 11) to Overleaf and press Recompile.
+
+## AI-use statement
+
+This project was carried out with Claude Code (models Claude Fable 5.2 and Claude Opus 5.5). The assistant wrote and ran all of the R code, proposed the cleaning plan, the sub-questions and the candidate predictors, and built the tables, figures, reports, slides and logs. It also wrote the text of both reports, including the three problem statements, the findings and the recommendations; Brennan Martin went through its drafts one batch at a time and chose to keep them unchanged. Brennan chose the topic, the decision-maker and the targets, downloaded the data by hand, decided every cleaning step, chose the predictors, and picked what he expected before the analysis ran, from options the assistant offered. Checks on the assistant's work: expected counts stated before each data step, tests on the cleaned data, hand-worked predictions, and a number audit. The record is in the [prompt log](documentation/prompt_log.md) and the [decision log](documentation/process/decision_log.md).
 
 ## Folder map
 

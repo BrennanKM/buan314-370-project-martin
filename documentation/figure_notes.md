@@ -1,6 +1,6 @@
 # Figure notes
 
-One entry per report figure (course Prompts 7.2 and 7.3): the sub-question it serves, what is mapped to what, the table it was checked against, and the review. Titles state a finding; every title is the AI assistant's draft until Brennan keeps or changes it (`process/assistant_drafts.md`, decision D-024). Written 2026-11-24.
+One entry per report figure (course Prompts 7.2 and 7.3): the sub-question it serves, what is mapped to what, the table it was checked against, and the review. Titles state a finding; every title is the AI assistant's wording, kept unchanged by Brennan (`process/assistant_drafts.md`, decisions D-024 and D-030). Written 2026-11-24.
 
 All figures: 6.5 inches wide, PNG and PDF in `output/figures/`, drawn from `data/processed/mgcb_operator_months.csv` only, in the one style and palette of `scripts/00_style.R`. Commercial is blue (#0072B2) and tribal is orange (#E69F00) in every figure; "paid no tax" is vermillion (#D55E00) and "paid tax" is grey (#999999). The palette was checked under simulated color-vision deficiency (`output/tables/palette_cvd_check.csv`).
 

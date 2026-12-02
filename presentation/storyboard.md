@@ -2,7 +2,7 @@
 
 Course Prompt 12.1, run by the AI assistant on 2026-11-30. One idea per slide; every figure is a file from `output/figures`, the same files the report uses. This is an outline, not a script: it does not say what Brennan should say.
 
-Slides: `presentation/free_play_slides_martin.pptx`, built by `presentation/build_slides.js`. Slide titles are short forms of the draft findings (`documentation/figure_titles.csv`); the wording is the assistant's until Brennan keeps or changes it. Slide 17 is left for Brennan to fill in from his own postmortem.
+Slides: `presentation/free_play_slides_martin.pptx`, built by `presentation/build_slides.js`. Slide titles are short forms of the draft findings (`documentation/figure_titles.csv`); the wording is the assistant's, kept unchanged by Brennan (D-030). Slide 17 is left for Brennan to fill in from his own postmortem.
 
 | Slide | Title (states a finding) | Figure | Seconds | Course segment |
 |---|---|---|---|---|

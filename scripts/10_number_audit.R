@@ -25,10 +25,10 @@ tokens <- function(x) { m <- regmatches(x, gregexpr("(?<![A-Za-z0-9_])[0-9][0-9,
 # Digits that may be typed, and why. Anything else typed in the text is reported as having no source.
 allowed <- c("2021" = "year", "2022" = "year", "2023" = "year", "2024" = "year", "2025" = "year", "2026" = "year",
              "100" = "the unit: free play per $100 wagered", "314-370" = "course number", "314" = "course number", "370" = "course number", "381" = "course number (BUAN 381)",
-             "22" = "date: internet sports betting began on 22 January 2021 (provenance record)", "23" = "date of download, 23 November 2026 (provenance record)", "24" = "date of this draft, 24 November 2026",
+             "22" = "date: internet sports betting began on 22 January 2021 (provenance record)", "23" = "date of download, 23 November 2026 (provenance record)",
              "1" = "a label: the $1 band, $1 more, $1 million, or the coding 1 = yes", "0" = "a label: the coding 0 = no, or the range 0 to 1",
              "10" = "Brennan's recorded expectation (under 10%), authored/eda_expectations.md", "50" = "Brennan's recorded expectation (50% to 70%), authored/eda_expectations.md",
-             "70" = "Brennan's recorded expectation (50% to 70%), authored/eda_expectations.md", "5.2" = "name of the AI model (Claude Fable 5.2)",
+             "70" = "Brennan's recorded expectation (50% to 70%), authored/eda_expectations.md", "5.2" = "name of an AI model (Claude Fable 5.2)", "5.5" = "name of an AI model (Claude Opus 5.5)",
              "16" = "a step number in the wrangling log (16a, 16b)", "20" = "a label on a control of the page (the $0 to $20 frame)")
 # Names that carry a number but are not numbers in the text: "sub-questions 5, 6, 7 and 10", "Model 1", "Section 2".
 labels_out <- function(x) gsub("(sub-questions?|Sub-questions?|Models?|Sections?|Steps?|Appendix)\\s+[0-9]+[ab]?((,| and|,? or)\\s+[0-9]+[ab]?)*", " ", x, perl = TRUE)

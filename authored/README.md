@@ -1,6 +1,6 @@
 # authored/
 
-Text written by Brennan Martin, kept exactly as he wrote it. Each file is headed "Written by Brennan Martin".
+Text written by Brennan Martin, kept exactly as he wrote it. A file that says "Empty" holds no text of his: he kept the AI assistant's drafts there (decision D-030).
 
 The AI assistant may offer drafts or options elsewhere and may list problems with a draft, but it does not write or polish the final wording in this folder. Other files (the proposal, the reports, the HTML page) copy from here word for word.
 

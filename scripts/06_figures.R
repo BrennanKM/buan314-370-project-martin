@@ -7,8 +7,8 @@
 # the script stops if a number in a figure differs from its table.
 #
 # TITLES: each title states a finding and is read from
-# documentation/figure_titles.csv. The wording there is the AI assistant's draft
-# (decision D-024) until Brennan keeps or changes it.
+# documentation/figure_titles.csv. The wording there is the AI assistant's,
+# kept unchanged by Brennan (decisions D-024 and D-030).
 #
 # Reads:  data/processed/mgcb_operator_months.csv, output/tables/eda_*.csv,
 #         documentation/figure_titles.csv

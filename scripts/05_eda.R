@@ -185,7 +185,7 @@ p12 <- ggplot(hm, aes(x, y, fill = Freq)) + geom_tile(colour = "white", linewidt
   scale_fill_gradient2(low = project_colors$diverging[["negative"]], mid = project_colors$diverging[["zero"]], high = project_colors$diverging[["positive"]],
                        midpoint = 0, limits = c(-1, 1), name = "Correlation", na.value = "#F2F2F2") +
   scale_x_discrete(position = "top", labels = function(v) str_wrap(v, 16)) + scale_y_discrete(labels = function(v) str_wrap(v, 30)) +
-  # Title: a finding, read from documentation/figure_titles.csv (the AI assistant's draft wording until Brennan keeps or changes it).
+  # Title: a finding, read from documentation/figure_titles.csv (the AI assistant's wording, kept unchanged by Brennan).
   labs(title = wrap_title(fig_title("fig12"), 74),
        subtitle = "Straight-line correlation, -1 to 1; orange is positive, blue is negative",
        x = NULL, y = NULL,

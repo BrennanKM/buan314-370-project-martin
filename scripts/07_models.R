@@ -102,7 +102,7 @@ save_tbl(fit_tbl, "model_fit")
 
 # ---- Figures (project style) ----
 # Titles state a finding and are read from documentation/figure_titles.csv (the AI
-# assistant's draft wording until Brennan keeps or changes it). The numbers in the
+# assistant's wording, kept unchanged by Brennan). The numbers in the
 # titles are checked against the tables by scripts/10_number_audit.R.
 u1 <- used$model1; u1$predicted <- fitted(fits$model1); u1$error <- resid(fits$model1)
 r2_1 <- summary(fits$model1)$r.squared; rmse_1 <- sqrt(mean(u1$error^2))
