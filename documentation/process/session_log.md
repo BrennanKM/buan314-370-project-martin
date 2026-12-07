@@ -190,3 +190,22 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 - The body is now 14 pages (was 17); the PDF has 21 pages. Layout only (D-034). Only Overleaf project "overleaf_upload (7)" is current; (3) to (6) are older copies.
 - 14:49: projects (3) to (6) moved to the Overleaf trash with Brennan's approval (Q-110). Only (7) is left in the list.
 - 14:52: blank worksheet for the three statements and the postmortem given to Brennan (entry 68). His answers will be copied word for word.
+
+## Session 5: Mon 2026-12-07, about 14:20 to 15:10 PT
+
+### Done
+- Brennan reported the class was told full AI use is allowed (decision D-035; the announcement itself is UNVERIFIED by the assistant). From now on the assistant proposes wording and Brennan approves or edits each passage; the AI-use statements say so.
+- The paper worksheet answers were lost in the app's side panel (entries 74, 75). The pass was redone by questions instead: 28 proposals, all approved (Q-112 to Q-139). Two facts in approved rows were corrected to match the log (Q-139).
+- Written in: the three problem statements (README, both reports, proposal, `authored/problem_statements.md`), the authorship notes (title page, Appendix C, top of the page and its AI section, README), `documentation/postmortem.md` (15 rows, six answers of 697 words, the count check) and slide 17.
+- Master run: 13 scripts, 450 numbers checked, 0 mismatches, 0 without a source. Slides rebuilt and the PDF exported. Committed and pushed (196a15f).
+
+### Not done
+- Overleaf signed Brennan out, so the PDF in `report/` still has the 2026-12-02 text. It needs his sign-in, then one upload and compile.
+- The question-and-answer rehearsal (Prompt 12.3), which Brennan accepted for after the statements (Q-111).
+- Brennan's: confirm the due date on Canvas, O-004, O-005, O-006, the phone and private-window check, recording and its link, Canvas.
+
+### First step next time
+Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`, compiles, reads the PDF and saves it.
+
+### Plain-English explanation (study note by the assistant)
+**The approval pass.** The class rules changed, so instead of Brennan writing the statements and postmortem from scratch, the assistant proposed each passage and he approved it, one question at a time. Every proposal was tied to a specific entry in the prompt log, so each claim can be checked. While writing them in, the assistant re-read two rows against the log and found they said slightly more than the log does; Brennan approved correcting them. The new text was then copied into every place it appears, and the number audit was rerun so no typed number slipped in (it caught two, which were replaced). No data rows or columns changed in this session.
