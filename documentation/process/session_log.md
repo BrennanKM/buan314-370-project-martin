@@ -209,3 +209,7 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 
 ### Plain-English explanation (study note by the assistant)
 **The approval pass.** The class rules changed, so instead of Brennan writing the statements and postmortem from scratch, the assistant proposed each passage and he approved it, one question at a time. Every proposal was tied to a specific entry in the prompt log, so each claim can be checked. While writing them in, the assistant re-read two rows against the log and found they said slightly more than the log does; Brennan approved correcting them. The new text was then copied into every place it appears, and the number audit was rerun so no typed number slipped in (it caught two, which were replaced). No data rows or columns changed in this session.
+
+### Added 15:15: the report compiled
+- Overleaf project "overleaf_upload (8)": 0 errors, 0 warnings, 21 pages. The PDF has the approved statements and authorship notes; saved as `report/free_play_report_martin.pdf`. Overleaf now holds (7), which is older, and (8), which is current.
+- First step next time: the question-and-answer rehearsal (Prompt 12.3).
