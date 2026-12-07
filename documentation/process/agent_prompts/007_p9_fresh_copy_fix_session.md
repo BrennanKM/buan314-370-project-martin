@@ -13,3 +13,7 @@ See the session's opening prompt; it is copied below.
 **Constraints.** Change only `renv.lock`, `renv/` settings, `README.md` (run instructions) and `documentation/fresh_copy_test.md` (add a third-run section with what failed, why and the fix, and a fourth-run section with the result table). Do not edit any log in `documentation/process/` or `documentation/prompt_log.md`: put the rows you would add (prompt log, decision log as D-036 if the lockfile changes) in your final report instead. Commit on your own branch with plain-English messages ending `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Do not push, do not merge into main. If the only fix needs a system-wide install, stop and report instead.
 
 **Verify.** Write the expected result before the rerun (every output identical, PDF dates aside). Report: the cause, the fix, the commit, the comparison counts by kind of output, and any file that differs.
+
+## Result
+
+Finished 2026-12-07 on branch `claude/fresh-copy-fix-dc68a6` (commits ad5b408, 5bda3e4). Checkpoint passed: expected result written first; fourth fresh-copy run, 92 outputs, 0 different. Reviewed and merged with Brennan's approval (Q-140).
