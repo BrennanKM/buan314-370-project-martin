@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "report-preview", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8314", "--bind", "127.0.0.1", "--directory", "docs"], "port": 8314 }
+    { "name": "report-preview", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8314", "--bind", "127.0.0.1", "--directory", "docs"], "port": 8314 },
+    { "name": "offline-test", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8314", "--bind", "127.0.0.1", "--directory", "scratch/offline_test"], "port": 8314 }
   ]
 }

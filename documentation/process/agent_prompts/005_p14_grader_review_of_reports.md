@@ -14,4 +14,4 @@ Saved before launch, 2026-12-07. Course Prompts 10.5 and 11.6 (critique by listi
 
 ## Result
 
-(added after it finishes)
+Finished 2026-12-07. Checkpoint passed: counts per group (10, 11, 11, 12; 44 in all) and the table and cell for every number claim. The lead agent rechecked claims 2.2 and 2.4 against the data; both held. Saved in `documentation/review_2026-12-07.md`.
