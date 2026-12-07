@@ -48,6 +48,8 @@ Target: everything finished by Tue 2026-12-01, at A level.
 - Checkpoints are acceptance tests: write the expected number first, then run, then compare. Never explain a failed checkpoint away.
 
 ## Brennan's own words stay his
+**Changed 2026-12-07 (decision D-035):** Brennan reports that the class was told full AI use is now allowed and grading rests mainly on the outcome. From then on the assistant may propose the wording of everything below, including the postmortem; Brennan reads each passage, checks it is correct, and approves or edits it, one question at a time. Approved text counts as his. The AI-use statements must still say truthfully how the text was made. The rules below applied before that date.
+
 The rubric grades these as the student's work. You may offer drafts, options, outlines and evidence. The final text must be Brennan's, collected through a question or a file he writes, saved in `authored/`, and used verbatim. Never polish his wording. Mark anything unclear with a comment and let him fix it. Critique by listing problems only (course Prompts 1.4, 6.3, 8.5, 13.2); never rewrite.
 - The three final problem statements.
 - "What I expect" in the EDA plan (written before any analysis runs) and "what I found".
