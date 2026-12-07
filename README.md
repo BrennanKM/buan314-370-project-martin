@@ -42,7 +42,7 @@ Software: R 4.6.1 (with RStudio if you like). Package versions are locked in `re
 
 1. Download or clone this repository and open the folder as the working directory.
 2. Download the six raw workbooks by hand into `data/raw` (steps above).
-3. In R, run `renv::restore()` to install the package versions this project used. (Opening R in the folder installs `renv` itself the first time.)
+3. In R, run `renv::restore()` to install the package versions this project used. (Opening R in the folder installs `renv` itself the first time.) The packages come from Posit Package Manager's copy of CRAN as it stood on 2026-12-01, which still offers every locked version ready-built for Macs, so no compiler or extra system libraries are needed. (CRAN itself offers ready-built Mac packages only for the newest version of each package, so restoring from CRAN would try to build any package updated since then from its source code.)
 4. Run `Rscript scripts/run_all.R` from the project folder, or `source("scripts/run_all.R")` in R.
 5. Outputs appear in `data/processed`, `documentation`, `output`, `report/static` and `docs/index.html`. Expected run time: about 15 seconds for the 13 scripts. The last script is a number audit; it should report 0 mismatches and 0 numbers with no source.
 

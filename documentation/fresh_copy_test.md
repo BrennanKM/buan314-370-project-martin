@@ -43,6 +43,25 @@ A second fresh copy, same steps: 42 packages restored, 13 scripts in 13.7 second
 
 File-by-file list: `output/tables/fresh_copy_comparison.csv`.
 
+## Third run (commit a539699, 2026-12-07): failed
+
+The final fresh-copy test, same steps, from a new `git clone` of GitHub.
+
+What failed: `renv::restore(prompt = FALSE)` installed 39 packages as ready-built (binary) packages, but `systemfonts` 1.3.4 was built from its source code and failed at the link step (`ld: library 'freetype' not found`). `textshaping` and `ragg` depend on it and failed too, so renv rolled the whole restore back. `Rscript scripts/run_all.R` then stopped at `01_verify_raw.R` with "there is no package called 'digest'". No outputs were made, so there was nothing to compare.
+
+Why: CRAN published `systemfonts` 1.3.5 on 2026-12-03, four days before the run. CRAN offers ready-built Mac packages only for the newest version of each package (checked 2026-12-07: its Mac index for R 4.6, `bin/macosx/sonoma-arm64/contrib/4.6`, lists `systemfonts` 1.3.5 only). The older 1.3.4 that `renv.lock` pins is kept only as source code in CRAN's archive, so renv had to build it, and building it needs the FreeType library, which a standard Mac does not have. The project's own library works because it installed the CRAN binary of 1.3.4 on 2026-11-21, while that was still the newest version.
+
+The fix (commit on branch `claude/fresh-copy-fix-dc68a6`): `renv.lock` now names Posit Package Manager's dated copy of CRAN, `https://packagemanager.posit.co/cran/2026-12-01`, instead of `https://cloud.r-project.org`. Nothing else in the lockfile changed: same 43 packages, same versions. Checked before the change:
+
+- That copy's Mac index for R 4.6 lists all 43 locked packages at exactly the locked versions, for both Apple-silicon Macs (`sonoma-arm64`) and Intel Macs (`big-sur-x86_64`). 0 mismatches on either. (The 2026-11-21 copy was one short: it did not yet have `systemfonts` 1.3.4.)
+- The three packages it serves (`systemfonts_1.3.4.tgz`, `textshaping_1.1.0.tgz`, `ragg_1.5.2.tgz`) are ready-built: each holds its compiled library, and those libraries link only to libraries that ship with macOS (FreeType is built in).
+
+The README's run step 3 now says where the packages come from and that no compiler is needed.
+
+## Fourth run (branch `claude/fresh-copy-fix-dc68a6`): result pending
+
+Expected result, written before the run: the restore installs all 43 locked packages without building anything from source; all 13 scripts run; 11 of 11 data tests pass; the number audit reports 0 mismatches and 0 without a source; and the same 92 output files as the second run compare as 73 identical, 19 PDF figures identical except their stored creation date, 0 different, 0 missing. One risk, stated in advance: the three drawing packages now come from Posit's build rather than CRAN's, so the 10 PNG figures could differ if the two builds draw text differently. If they do, that is a failed checkpoint, not a pass.
+
 ## What this test does not show
 
 - It ran on the same computer as the project (same R, same operating system). A different computer has not been tried.
