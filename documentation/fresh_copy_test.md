@@ -58,9 +58,31 @@ The fix (commit on branch `claude/fresh-copy-fix-dc68a6`): `renv.lock` now names
 
 The README's run step 3 now says where the packages come from and that no compiler is needed.
 
-## Fourth run (branch `claude/fresh-copy-fix-dc68a6`): result pending
+## Fourth run (commit ad5b408, branch `claude/fresh-copy-fix-dc68a6`, 2026-12-07): passed
 
 Expected result, written before the run: the restore installs all 43 locked packages without building anything from source; all 13 scripts run; 11 of 11 data tests pass; the number audit reports 0 mismatches and 0 without a source; and the same 92 output files as the second run compare as 73 identical, 19 PDF figures identical except their stored creation date, 0 different, 0 missing. One risk, stated in advance: the three drawing packages now come from Posit's build rather than CRAN's, so the 10 PNG figures could differ if the two builds draw text differently. If they do, that is a failed checkpoint, not a pass.
+
+Method: the branch was cloned with `git clone` into a new temporary folder outside the project, and the six raw workbooks were copied in from the project's `data/raw` (all six matched their recorded checksums). Then `renv::restore(prompt = FALSE)` and `Rscript scripts/run_all.R` were run, with no edits. The project's package cache is switched off (`use.cache: false`), so every package was downloaded into the copy's own library.
+
+Result: matches the expected result.
+
+- Restore: `renv` 1.3.1 installed itself, then 42 packages were downloaded and installed, every one of them as `[installed binary]`. 0 were built from source, including `systemfonts` 1.3.4, `textshaping` 1.1.0 and `ragg` 1.5.2. The restore took about 9 seconds.
+- Run: all 13 scripts finished, in 15.8 seconds. 11 of 11 data tests passed. The number audit checked 450 numbers: 0 do not match their source, 0 have no source.
+
+| Kind of output | Files | Result |
+|---|---|---|
+| Processed data (`data/processed`) | 1 | identical |
+| Tables (`output/tables`) | 41 | identical |
+| Figures as PNG (`output/figures`) | 10 | identical |
+| Figures as PDF (`output/figures` and the copies in `report/static/figures`) | 19 | identical except the creation date stored inside the file |
+| Web page and its data (`docs/index.html`, `output/page_data.json`, `output/palette.json`) | 3 | identical |
+| LaTeX numbers and tables (`report/static`) | 12 | identical |
+| Generated documentation (audit, wrangling log, codebook, codebook rules, checksum record, number audit) | 6 | identical |
+| **Total** | **92** | **73 identical; 19 identical except a stored date; 0 different; 0 missing** |
+
+The file-by-file result is the same as the second run's, so `output/tables/fresh_copy_comparison.csv` still holds it. A second check covered every file in the repository, not just the 92: after the run, Git found 19 files in the copy that differed from the commit (the 19 PDF figures) and no new files that Git tracks. Two things the run makes are kept out of Git and were not compared: the packages in `renv/library` and `report/overleaf_upload.zip`. The zip holds the PDF figures, so its bytes change with their dates.
+
+The risk stated in advance did not happen. The PNG figures are byte-identical even though their drawing packages came from Posit's build, not CRAN's.
 
 ## What this test does not show
 
