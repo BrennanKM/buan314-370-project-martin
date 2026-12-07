@@ -1,8 +1,6 @@
 # Postmortem: the AI assistant as a partner
 
-**Written by Brennan Martin.** The ratings and the six answers are his own. The six answers are written without the assistant open. The assistant does not draft or edit any text in this file; it only tallies evidence beforehand (`postmortem_evidence.md`, Prompt 13.1) and lists problems afterward (Prompt 13.2).
-
-Status: not started. It is written when the reports are finished and the talk is rehearsed, before recording.
+**By Brennan Martin. How this text was made:** on 2026-12-07 the class was told that full AI use is allowed (Brennan's report; decision D-035). The AI assistant proposed every rating, row and answer below from the prompt log and the evidence tally (`postmortem_evidence.md`). Brennan read each one, checked it, and approved it, one question at a time (questions log Q-116 to Q-139); approved text counts as his. Two facts in rows he had approved were corrected at his request to match the log exactly (Q-139). The six answers were therefore not written without the assistant open, as the course form planned.
 
 ## 1. Task table
 
@@ -10,32 +8,56 @@ Rating is one of: strong partner · useful with supervision · left more to be d
 
 | Task | Rating | Evidence (one specific moment from the prompt log) | What I had to supply or catch |
 |---|---|---|---|
-| Brainstorming research questions | | | |
-| Refining the problem statements | | | |
-| Searching for data | | | |
-| Checking data viability | | | |
-| Collecting data and recording provenance | | | |
-| Cleaning and preprocessing | | | |
-| Building the codebook | | | |
-| Exploratory analysis | | | |
-| Prototyping the visualizations | | | |
-| The interactive HTML report | | | |
-| Regression models | | | |
-| Version control and GitHub | | | |
-| The replication package | | | |
-| The static report in LaTeX | | | |
-| Preparing the presentation | | | |
+| Brainstorming research questions | strong partner | Entry 6 (Nov 23). The assistant interviewed me with five questions, one at a time, then proposed eight candidate research questions, each with who would use it, the outcome, what one row would be and its most likely reason to fail. | The area (predatory gambling promotions) and the final choice of question. I first named the bettor as the decision-maker and then changed it to the regulator (entry 13). I did hand the shortlist itself to the assistant (entry 7). |
+| Refining the problem statements | left more to be desired | Entry 63 (Dec 2). A separate reviewer found 16 problems in the three statements the assistant had drafted and I had kept twice (Nov 23 and Dec 2): vague words such as "lean hardest" and "fading", no clear moment of prediction, no rule for which sportsbooks are "flagged". The statements were only corrected on Dec 7. | The content decisions behind them: what the estimates are for, who sets the cap, the objective and the constraints (entry 35), and checking and approving the final wording. I did not catch the 16 problems myself. |
+| Searching for data | useful with supervision | Entry 11 (Nov 23). The assistant ran three web checks at once. Two could not open the publisher's key page (the site blocked them), and they said so and flagged their own quotes for checking instead of guessing. | Downloading the six Michigan workbooks by hand myself (entry 23), since the site's terms do not allow automated access. |
+| Checking data viability | useful with supervision | Entries 9 and 10 (Nov 23). The screen expected 1,038 records from the kickoff notes and found 1,068. The assistant traced the 30-row gap to November and December 2026, which had not been reported yet, and checked it against the files instead of assuming. | The go decision on the Michigan data. I overrode the assistant's recommendation to email the Board and the instructor first (entry 19), so the license concern has no written permission behind it. |
+| Collecting data and recording provenance | left more to be desired | Entry 12 (Nov 23). The assistant fetched the Michigan page and all six workbooks by script before it read the site's terms, which forbid access "through any automated means". It caught this itself about 25 minutes later, stopped all scripted access, and deleted its copies once mine were in place. | Downloading the workbooks by hand (entry 23). Three fields of the provenance record (version date, citation form, a second reading of the quoted legal text) are still mine to verify. I did not catch the terms problem. |
+| Cleaning and preprocessing | strong partner | Entry 27 (Nov 23). The assistant wrote the expected row counts down before running the cleaning script (1,956 to 1,068 to 1,038 to 924 to 923, plus the flag counts) and every one matched. The accounting closes and 11 of 11 validation tests passed. | A decision on each of the 17 cleaning steps (entry 26). All 12 of my answers matched the assistant's recommended option, so the judgment was mostly its own. |
+| Building the codebook | useful with supervision | Entry 27 (Nov 23). A script wrote the codebook from the processed data: 28 variables, each definition cited to the workbooks or to state law, ranges computed from the file, nothing marked UNDOCUMENTED. | Nothing so far. Reading every row against the data myself is still on my list (open question O-006), so I cannot yet say it is right. |
+| Exploratory analysis | useful with supervision | Entries 31, 33 and 34 (Nov 23). When I answered "up to you" for what I expected, the assistant declined three times to guess for me and kept every calculation blocked until I had picked all 12 expectations. It then computed 21 tables, and its expected counts matched (entry 36). | The 12 expectations, picked from options it wrote, before any table was run. I did not edit its list of sub-questions (entry 30). |
+| Prototyping the visualizations | useful with supervision | Entry 42 (Nov 24). The first versions of the figures had clipped legends, a clipped axis label and labels on top of lines; the assistant caught them by looking at the images. But two model figures still had text cut off at the edge, which passed its earlier reviews and sat in the report and slides until it read the compiled PDF on Dec 2 (entry 65). | Nothing I caught myself. Every number in a figure was checked against its table by a script (15 of 15). |
+| The interactive HTML report | useful with supervision | Entry 46 (Nov 24). The first build of the hand-written page had five faults: a faulty comparison, totals rounded to whole dollars, fractions on count axes, a misplaced minus sign, and text cut off at phone width. A script or the assistant caught each one. A drop-down that made the page too wide on a phone was missed by that check and only fixed on Dec 2 (entry 64). | Approving the public page on GitHub Pages (entry 49). I have not yet opened it on my own phone or in a private window. |
+| Regression models | useful with supervision | Entry 39 (Nov 23). The models themselves were right: 900 and 906 rows, as written down beforehand, and 6 of 6 hand-worked predictions matched the script. But its reading of the models overstated them: a reviewer found 10 problems on Dec 2 (entry 63), such as saying the model "shows no difference between the types" when it could not tell. | The three predictors for each model and the direction I expected for each slope, before fitting (entry 38), and the go-ahead to correct the text (entry 64). I did not catch the overstatements. |
+| Version control and GitHub | strong partner | Entries 3 and 4 (Nov 23). The assistant set up the repository with rules that refuse force-pushes and reads of my other project folders, tested those rules, and used a private commit email. After that it committed and pushed after every checked step, so the history shows the project being built over two weeks. | Approving a public repository and the private commit email (entry 4), and GitHub Pages (entry 49). |
+| The replication package | strong partner | Entry 48 (Nov 24). The fresh-copy test failed on the first try: all 10 PNG figures differed, because the lockfile did not record the drawing package in use. The test itself caught it; the package was pinned, and on the rerun 0 of 92 output files differed (19 differed only in a stored date). | Approving the deletion of the test's temporary folder (entry 51). A last fresh-copy check after the final changes is still to run. |
+| The static report in LaTeX | useful with supervision | Entries 52, 53 and 66. The report compiled in Overleaf with no errors on the first upload (Nov 24), but a table ran past the right margin and it took three more uploads to fix. The body stayed at 16 to 17 pages, above the course's 10 to 14, until I asked for it to be tightened on Dec 2; it is now 14. | Signing in to Overleaf, which the assistant does not do (entries 55 and 56), and the go-ahead to tighten the layout (entry 66). Every number in it is read from a results file and checked by a script. |
+| Preparing the presentation | useful with supervision | Entry 59 (Nov 30). The assistant wrote a storyboard that adds up to 20 minutes, built the 17-slide deck from the report's own figures and numbers, and wrote cue words and eight hard questions without answers. Its own check caught one cue that ran to five words. | The choice of slides tool (entry 58), the postmortem slide, and rehearsing and delivering the talk. |
 
-## 2. Six short answers (about 500 to 800 words in all)
+## 2. Six short answers
 
-1. Where was the assistant the strongest partner, and what about that task made it so?
+**1. Where was the assistant the strongest partner, and what about that task made it so?**
 
-2. Where did it leave the most to be desired, and what did that cost you: time, a wrong turn, an error that nearly reached a report?
+The assistant was the strongest partner in cleaning and preprocessing. For each of the 17 steps it gave me at least two options with a reason and the rows each would remove, and before running the script it wrote down the counts it expected, so a mistake would have shown up as a mismatch. Every count matched, from 1,956 rows down to 923, the accounting closed, and 11 of 11 validation tests passed (entry 27). What made it work is that cleaning has answers you can check with arithmetic: the rows either add up or they do not. My part was deciding each step (entry 26), although every one of my answers matched its recommendation.
 
-3. Describe one mistake by the assistant that you caught, and how you caught it. Then describe one you nearly missed.
+**2. Where did it leave the most to be desired, and what did that cost you: time, a wrong turn, an error that nearly reached a report?**
 
-4. Show one prompt from early in the project and one from late, for similar tasks. What changed in how you ask?
+It left the most to be desired in writing about its own results. Its sentences read well, so I kept them, but some said more than the numbers do: it wrote that the model "shows no difference between the types" when the estimate was too imprecise to tell, and that heavy free play "carries over" when only about half of it does. Those sentences were in the report and on the public page from November 24 to December 2, and a separate reviewer found 10 such problems in the model text and 16 in my problem statements (entry 63). It cost a rewrite of both, another round of compiling the report, and two weeks in which the framing of the whole project was weaker than it should have been.
 
-5. Which part of this project could you now do without an assistant? Which part could you not?
+**3. Describe one mistake by the assistant that you caught, and how you caught it. Then describe one you nearly missed.**
 
-6. In three sentences, what would you tell a student starting this project next term?
+I did not catch a mistake of the assistant's myself. The prompt log has no entry where I did: every error in it was caught by a script check, a separate reviewer, or the assistant rereading its own work. The clearest one I nearly missed was in the model text. On December 2 I read its sentences about the two models and kept them unchanged (entry 60), and the same day a reviewer showed that ten of them overstated the results, for example calling the difference between commercial and tribal sportsbooks zero when the model could not tell (entry 63). If that review had not been run, those sentences would have gone into the final report under my name.
+
+**4. Show one prompt from early in the project and one from late, for similar tasks. What changed in how you ask?**
+
+Early (November 24, entry 41): "we're gonna do the writing portion differently. I will do all the writing at the end, you will give me your response or how you would respond and I will decide to keep/change it based on the final output"
+
+Late (December 7, entry 76): "Please use the askuser tool to finish going over the questions that need to be my own words, suggest the best response, and I will either approve the sentence to be written as my own words or edit the sentence."
+
+Both ask the assistant to propose wording. The early prompt pushed all checking to the end, and at the end I kept every draft as it was. The late one asks for one passage at a time and says I will read and verify each before it goes in, so the check happens at every step instead of once, after the problems are already in the report.
+
+**5. Which part of this project could you now do without an assistant? Which part could you not?**
+
+Without an assistant I could now frame a decision as the three problem statements with all five parts, break the descriptive one into sub-questions, decide whether to drop, flag or keep unusual rows, and read the slopes of a linear regression in their units, including a linear probability model. I could check a row-count log or a classification table against the data. I could not yet write the R scripts that clean the data, draw the figures and fit the models, build the LaTeX report or the hand-written web page with its own charts, or set up the tools that let a stranger rebuild every output from scratch.
+
+**6. In three sentences, what would you tell a student starting this project next term?**
+
+Choose a question with a real decision-maker, and test the data against it before you get attached to it. Write your problem statements and your expectations yourself, early, because the assistant's drafts read well and still had problems that a reviewer found much later. Ask the assistant to write down the numbers it expects before it runs anything, and read every sentence it writes about your results against the numbers.
+
+## 3. Checking the evidence tally
+
+At my request the assistant checked three counts in the tally against the prompt log; the entries are listed so I can check them myself.
+
+1. Exploratory analysis, prompts or answers from me: the tally says 6 (entries 30, 31, 33, 34, 40 and 41). The log matches.
+2. Prototyping the visualizations, checkpoints failed on the first try: the tally says 2 (entries 32 and 42). The log matches.
+3. Errors of the assistant's that I caught: the tally says none. The log has no such entry through entry 76.

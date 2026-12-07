@@ -6,7 +6,7 @@ How to read it: a number that comes from the analysis is never typed. The static
 
 | Where | Numbers read from a results file | Typed, allowed (not results) | Mismatches | No source |
 |---|---|---|---|---|
-| Static report (`report/static/sections`) | 253 | 45 | 0 | 0 |
+| Static report (`report/static/sections`) | 256 | 45 | 0 | 0 |
 | Web page (`docs/index.html`) | 100 | 18 | 0 | 0 |
 | Figure titles (`documentation/figure_titles.csv`) | 22 | 9 | 0 | 0 |
 
@@ -20,7 +20,7 @@ How to read it: a number that comes from the analysis is never typed. The static
 
 ## The web page as one file
 
-- Size: 131,144 bytes.
+- Size: 131,358 bytes.
 - Things the page loads from outside itself: none.
 - Report figures with no chart in the page: none (all 9 are drawn by the page's own JavaScript; the page contains no image).
 - Figure titles not used in the page: none (all 9 titles are the same strings the figure scripts use).

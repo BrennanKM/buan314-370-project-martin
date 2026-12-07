@@ -14,6 +14,8 @@ Where each draft is used while it waits for him: figure titles in `scripts/06_fi
 
 **Result of the pass (recorded 2026-12-02, decision D-030): Brennan went through every section by answering questions and kept every draft unchanged. No passage below was rewritten by him. The wording is therefore the assistant's, and both reports say so.**
 
+**2026-12-07 (decision D-035):** Brennan reports the class was told full AI use is allowed. The three problem statements were re-proposed and approved by him (Q-112 to Q-114); they replace the kept drafts and are in `authored/problem_statements.md`. The rest of this file is unchanged.
+
 **Afterward (decision D-032):** a reviewer listed 10 problems in the model text (`documentation/critique_statements_models.md`, Part 2). Brennan approved the assistant correcting them. The new sentences in section C below and in the two reports are the assistant's and were not read by Brennan one by one before they went in. The earlier wording is in commit 780fa4e.
 
 ## A. "What I found" for the 12 sub-questions

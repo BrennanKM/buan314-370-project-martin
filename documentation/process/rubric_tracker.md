@@ -20,13 +20,13 @@ Last updated: 2026-11-30, 14:47 PT.
 | R7 | Static report | 10% | "Written for the decision-maker; organized by question; every number sourced; limitations stated plainly; no code; typeset in LaTeX and compiled in Overleaf." | in progress | report/free_play_report_martin.pdf (21 pages); report/static; Overleaf project "overleaf_upload (7)"; documentation/number_audit.md | Brennan writes; agent typesets; Brennan compiles | Compiled 2026-12-02 and saved. Body is 14 numbered pages after the title page (course aim: 10 to 14), D-034. The recording link is still to be added, so one more compile is needed. Text is the assistant's, kept by Brennan (D-030), model text then corrected (D-032). |
 | R8 | Interactive report | 10% | "One hand-written HTML file with its own CSS and JavaScript that works offline and at a public address; the report's visualizations rebuilt in the page, at least three of them interactive, and an explorer, each interaction used for a reason; numbers and colors consistent with the static report; data written into the page by a script." | in progress | https://brennankm.github.io/buan314-370-project-martin/ (live 2026-11-24, identical to docs/index.html); scripts/09_export_html_data.R; documentation/number_audit.md | agent (Brennan's wording) | Live. Nine charts, four interactive, explorer. Text is the assistant's, kept unchanged by Brennan (D-030); the page says so. |
 | R9 | Presentation | 10% | "Twenty minutes, plus or minus two; a clear line from decision to recommendation; closes with limitations, next steps and a candid discussion of the postmortem; delivered to the camera without reading; the student can explain every choice; slides handed in as a PDF with the prototyped visualizations." | in progress | presentation/free_play_slides_martin.pptx (17 slides), storyboard.md (1,200 seconds), cue_cards.md, hard_questions.md | Brennan (agent makes slides and cue cards) | Slides, storyboard and cue cards are ready. Brennan fills in slide 17, rehearses and records. Nothing is recorded yet. |
-| R10 | Postmortem | 5% | "Every task rated, with a specific moment from the prompt log behind each rating; separates what the assistant did from what the student had to supply or catch; candid about strengths and shortfalls alike; written by the student." | todo | documentation/postmortem_evidence.md (evidence tally, 2026-11-30) | Brennan only | The tally is ready. The ratings and six answers are Brennan's alone and are not started. |
+| R10 | Postmortem | 5% | "Every task rated, with a specific moment from the prompt log behind each rating; separates what the assistant did from what the student had to supply or catch; candid about strengths and shortfalls alike; written by the student." | met (D-035) | documentation/postmortem.md; questions_log Q-116 to Q-139 | Brennan only | All 15 tasks rated (4 strong partner, 9 useful with supervision, 2 left more to be desired), each with a prompt-log entry and what Brennan supplied. Proposed by the assistant and approved by Brennan passage by passage on 2026-12-07 under D-035; the file says so. |
 
 ## B. Deliverables and submission checklist
 
 | # | Group | Requirement (quoted) | Status | Evidence | Owner | Notes |
 |---|---|---|---|---|---|---|
-| C1 | Framing and data | "Three problem statements (descriptive, predictive, prescriptive) in my own words, in the README and both reports." | at risk | | Brennan | In the README and both reports, but not in his own words: the assistant's wording, kept unchanged (D-030, O-001) |
+| C1 | Framing and data | met (D-035) | authored/problem_statements.md; README.md; report/static/sections/02_problem.tex; docs/index.html | | Brennan | Final wording proposed by the assistant, approved by Brennan on 2026-12-07 (Q-112 to Q-114, D-035); same text in README and both reports. PDF to be recompiled. |
 | C2 | Framing and data | "Viability scorecard with no fails, in documentation/proposal.md." | met | documentation/proposal.md section 5 | agent | 0 fails; 3 concerns |
 | C3 | Framing and data | "Data meet the requirements: about 500 observations or more (or the instructor's approval), at least three numeric and two categorical variables." | met | documentation/data_audit.md section 1 and 2 | agent | 923 rows; 4 numeric, 5 categorical as published |
 | C4 | Framing and data | "Provenance record complete, with nothing marked UNVERIFIED." | todo | | agent + Brennan | |
@@ -43,7 +43,7 @@ Last updated: 2026-11-30, 14:47 PT.
 | C15 | Reproducibility | "README with links to every deliverable, run instructions, script table and AI-use statement." | in progress | README.md: script table now lists all 13 scripts | agent | Links to the deliverables, the three statements and the AI-use statement still to finish. |
 | C16 | Reproducibility | "Fresh-copy test passed: the master script regenerates every output." | in progress | documentation/fresh_copy_test.md; output/tables/fresh_copy_comparison.csv | agent | Passed on the second run, 2026-11-24, on the same computer. Counts as met only after the final repeat on the finished repository. |
 | C17 | Reproducibility | "Prompt log covering every part, including each loop back from Part 2." | todo | | agent | |
-| C18 | Reproducibility | "Postmortem in documentation/postmortem.md: all fifteen tasks rated with evidence, six answers in my own words, linked from the README." | todo | | Brennan | |
+| C18 | Reproducibility | met (D-035) | documentation/postmortem.md (linked from the README deliverables table) | | Brennan | 15 tasks rated with evidence; six answers, 697 words; approved by Brennan under D-035. |
 | C19 | The three deliverables | "Static report: PDF compiled from LaTeX in Overleaf, saved in report/, no code, number audit clean." | in progress | report/free_play_report_martin.pdf; report/static; documentation/number_audit.md | agent + Brennan | PDF compiled in Overleaf and saved. No code. Counts as met after the writing pass and a final compile. |
 | C20 | The three deliverables | "Interactive report: one hand-written HTML file with its own CSS and JavaScript, works offline, live on GitHub Pages." | in progress | https://brennankm.github.io/buan314-370-project-martin/; documentation/number_audit.md | agent | Live on GitHub Pages 2026-11-24 and identical to the file in the repository. Counts as met after the writing pass and the offline-copy test. |
 | C21 | The three deliverables | "Presentation: 20 minutes, plus or minus two (18 to 22), slides and camera both visible, ends with the postmortem discussion, link works when signed out." | todo | | Brennan | |
@@ -69,7 +69,7 @@ Last updated: 2026-11-30, 14:47 PT.
 | P1.3 | "The predictive statement has both sub-specifications, a regression problem (numeric target) and a classification problem (yes-or-no target), and names the moment of prediction. The prescriptive statement names a decision, an objective and a constraint." | in progress | documentation/proposal.md section 2; targets D-014, D-015 | agent | Working draft only; the prescriptive draft does not say who controls the cap |
 | P1.4 | "All three are about the same decision-maker and could use the same data." | in progress | documentation/proposal.md section 2 | agent | Same decision-maker and data in all three drafts |
 | P1.5 | "You can say the descriptive statement aloud in 20 seconds, and a classmate can tell you what one row of the ideal data set is." | todo |  | Brennan |  |
-| P1.6 | "The final wording is yours." | at risk | questions_log Q-018 to Q-020 | Brennan | The three statements are the assistant's, kept unchanged a second time on the final pass (Q-080 to Q-082). The checkpoint is not met unless he rewrites them (O-001) |
+| P1.6 | "The final wording is yours." | met (D-035) | authored/problem_statements.md; questions_log Q-112 to Q-114 | Brennan | Under D-035 approved text counts as Brennan's. The statements now name the statistic, the review rule (0.5, highest first) and how the median is defined. |
 
 ### Part 2. Find a viable data source
 
@@ -172,7 +172,7 @@ Last updated: 2026-11-30, 14:47 PT.
 | # | Requirement (quoted) | Status | Evidence | Owner | Notes |
 |---|---|---|---|---|---|
 | P12.1 | "The recording runs between 18 and 22 minutes, with slides and your camera image visible for the whole of it." | todo |  | Brennan |  |
-| P12.2 | "The closing segment covers your recommendation, the limitations, the next steps and your postmortem." | todo |  | Brennan |  |
+| P12.2 | "The closing segment covers your recommendation, the limitations, the next steps and your postmortem." | in progress | presentation/build_slides.js slides 15 to 17 | Brennan | Recommendation, limits and next steps, and the postmortem slide are built; not yet delivered. |
 | P12.3 | "The link opens for someone who is not signed in to your account." | todo |  | Brennan |  |
 | P12.4 | "Every number you say aloud matches the report." | todo |  | Brennan |  |
 
@@ -180,12 +180,12 @@ Last updated: 2026-11-30, 14:47 PT.
 
 | # | Requirement (quoted) | Status | Evidence | Owner | Notes |
 |---|---|---|---|---|---|
-| P13.1 | "All fifteen tasks are rated, and every rating points to a specific moment in the prompt log." | todo |  | Brennan |  |
-| P13.2 | "The ratings are not all the same. At least one task is rated a strong partner and at least one left more to be desired, or you explain why not." | todo |  | Brennan |  |
-| P13.3 | "Every row says what you supplied or caught." | todo |  | Brennan |  |
-| P13.4 | "The six answers are in your words, written without the assistant." | todo |  | Brennan |  |
-| P13.5 | "documentation/postmortem.md is committed, pushed and linked from the top of your README." | todo |  | agent |  |
-| P13.6 | "Your presentation ends with a discussion of it." | todo |  | Brennan |  |
+| P13.1 | "All fifteen tasks are rated, and every rating points to a specific moment in the prompt log." | met (D-035) | documentation/postmortem.md section 1 | Brennan | Each row cites prompt-log entries. |
+| P13.2 | "The ratings are not all the same. At least one task is rated a strong partner and at least one left more to be desired, or you explain why not." | met (D-035) | documentation/postmortem.md section 1 | Brennan | 4 strong partner, 9 useful with supervision, 2 left more to be desired. |
+| P13.3 | "Every row says what you supplied or caught." | met (D-035) | documentation/postmortem.md section 1 | Brennan | Last column of every row. |
+| P13.4 | "The six answers are in your words, written without the assistant." | changed (D-035) | documentation/postmortem.md section 2; questions_log Q-132 to Q-137 | Brennan | Not written without the assistant: proposed by it and approved by Brennan after the class was told full AI use is allowed (D-035). The file's header says so. |
+| P13.5 | "documentation/postmortem.md is committed, pushed and linked from the top of your README." | in progress | README deliverables table links documentation/postmortem.md | agent | Committed and pushed with this session's commit. |
+| P13.6 | "Your presentation ends with a discussion of it." | in progress | presentation/build_slides.js slide 17 | Brennan | Slide 17 carries his three approved lines (Q-138); the talk is not recorded yet. |
 
 ## D. Non-negotiables that cost points if missed late
 

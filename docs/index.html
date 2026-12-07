@@ -11,8 +11,8 @@
   the text (elements marked data-n) and every figure title (data-title) are
   written into this file by scripts/09_export_html_data.R from the project's
   results files, so nothing is typed by hand.
-  WHOSE WORDS: the text was written by the AI assistant and kept unchanged by
-  Brennan (decisions D-030, D-031), then corrected in the model section (D-032); the top of the page and the AI-use section say so.
+  WHOSE WORDS: the text was drafted by the AI assistant and kept by Brennan (D-030, D-031), corrected in the
+  model section (D-032); the problem statements were re-proposed and approved on 2026-12-07 (D-035). The top of the page and the AI-use section say so.
 -->
 <style>
   :root { --commercial:#0072B2; --tribal:#E69F00; --notax:#D55E00; --tax:#999999; --ink:#222222; --soft:#555555; --grid:#E5E5E5; --band:#F2F2F2; --main:#0072B2; }
@@ -72,7 +72,7 @@
 <header class="top">
   <h1>Free play and tax in Michigan's online sports betting market</h1>
   <p class="byline">Brennan Martin · BUAN 314-370, University of San Diego · Fall 2026 · Interactive report</p>
-  <div class="draft" role="note"><strong>Who wrote the text.</strong> The text, including the three problem statements, the findings and the recommendations, was written by the AI assistant. Brennan Martin went through its drafts one batch at a time and chose to keep them unchanged. A later review found ten problems in the text about the two models, and the assistant corrected them with his approval. The numbers, tables and figures are produced by the project's scripts. See the <a href="#ai">AI-use statement</a>.</div>
+  <div class="draft" role="note"><strong>How the text was made.</strong> The text was drafted with an AI assistant, which proposed most of the wording; Brennan Martin checked each passage against the results and approved or edited it. See the <a href="#ai">AI-use statement</a>.</div>
   <nav aria-label="Contents">
     <strong>Contents</strong>
     <ol>
@@ -95,11 +95,11 @@
   <p>Michigan lets online sportsbooks subtract the free bets they hand out before tax is figured. The tax or payment to the State is <span data-n="tax_rate">8.4</span>% of what is left, so a sportsbook that gives away enough free play in a month can owe nothing. This page, written for the Michigan Gaming Control Board, shows how much free play is deducted, who deducts the most, and how often a sportsbook pays the State nothing.</p>
   <dl class="statements">
     <dt>Descriptive</dt>
-    <dd>The Michigan Gaming Control Board needs to see how much free play the state's online sportsbooks deducted for every $100 wagered, and how often a sportsbook paid no state tax in a month, across the <span data-n="n_operators">15</span> licensed operators, commercial and tribal, month by month from January 2021 to October 2026, to learn which sportsbooks lean hardest on free-bet promotions and whether that reliance is fading.</dd>
+    <dd>The Michigan Gaming Control Board needs to see the median free play deducted per $100 wagered, and the share of months with no state tax or payment, for each of Michigan's <span data-n="n_operators">15</span> licensed online sportsbooks (<span data-n="n_commercial">3</span> commercial, <span data-n="n_tribal">12</span> tribal), by sportsbook, operator type and year from January 2021 to October 2026, so it can decide which sportsbooks' deductions to review first and whether the median has fallen since 2021.</dd>
     <dt>Predictive</dt>
-    <dd>At the start of each month, using only what each sportsbook reported in earlier months, the Board wants two estimates for that sportsbook's month ahead: the free play it will deduct per $100 wagered (a percent), and whether it will pay no state tax that month (yes or no), so that staff can review the free-play claims of the flagged sportsbooks first.</dd>
+    <dd>As soon as each sportsbook's previous month is reported, the Board wants two estimates for each of Michigan's <span data-n="n_operators">15</span> licensed online sportsbooks for the current month, using only earlier months: the free play it will deduct per $100 wagered (in dollars), and whether it will pay no state tax or payment (yes or no), so that staff review first every sportsbook with a predicted probability of no tax of <span data-n="def_cutoff">0.5</span> or more, highest first.</dd>
     <dt>Prescriptive</dt>
-    <dd>Given those estimates, what cap on the monthly free-play deduction, as a percent of a sportsbook's gross sports betting receipts, should the Board recommend that the Legislature write into law, to collect the most state and city tax, with one cap for every operator and no cap below the share of gross receipts that the median sportsbook-month actually deducted?</dd>
+    <dd>Given the 2021 to 2026 record and how sportsbooks' wagering and promotions would respond, what single cap on the monthly free-play deduction, as a percent of gross sports betting receipts, should the Board recommend to the Michigan Legislature to collect the most state and Detroit city tax per year, with one cap for every operator and no cap below the share the median sportsbook-month deducted from 2021 to 2026 (months with positive gross receipts only)?</dd>
   </dl>
   <p>This report takes up the first two. The third is not solved here.</p>
 </section>
@@ -275,7 +275,7 @@
   <h2>AI-use statement</h2>
   <p>This project was carried out with an AI coding assistant, Claude Code (models Claude Fable 5.2 and Claude Opus 5.5), working in the project folder under my direction. Every prompt is recorded in the repository's prompt log and every decision in its decision log.</p>
   <p>The assistant wrote and ran all of the R code, proposed the cleaning plan, the sub-questions and the candidate predictors, and built the tables, figures, this page and the PDF report. I chose the topic, the decision-maker and the targets, downloaded the data myself, decided every cleaning step, chose the predictors, and chose what I expected for each sub-question and each slope before the analysis ran, by picking from options the assistant offered.</p>
-  <p>The text of this page, including the three problem statements, the findings and the recommendations, was written by the AI assistant. I went through its drafts one batch at a time and chose to keep them unchanged. A later review found ten problems in the text about the two models, and the assistant corrected them with my approval.</p>
+  <p>The text of this page was drafted with an AI assistant (Claude Code), which proposed most of the wording. I read each passage, checked it against the results, and approved or edited it. Every decision about the question, data, cleaning and models is recorded in the decision log with who made it. A later review found ten problems in the text about the two models, and the assistant corrected them with my approval.</p>
 </section>
 
 <section id="links">

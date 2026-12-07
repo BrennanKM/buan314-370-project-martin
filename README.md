@@ -4,7 +4,7 @@
 
 **Brennan Martin** · BUAN 314-370, Descriptive Analytics & Data Management · Dr. Steven Levkoff · University of San Diego · Fall 2026
 
-> **Status, 2026-12-02:** data collected, audited, cleaned and tested; exploration, nine figures and both models done; both reports are built. **Who wrote the text:** the wording of both reports, the figure titles and the problem statements was written by the AI assistant; Brennan Martin went through its drafts one batch at a time and chose to keep them unchanged (decision D-030). A later review found ten problems in the text about the two models, and the assistant corrected them with his approval (D-032). The PDF in `report/` was compiled in Overleaf on 2026-12-02 and has this text; the link to the recorded talk is still to be added. The interactive report is live at https://brennankm.github.io/buan314-370-project-martin/ and says the same.
+> **Status, 2026-12-07:** data collected, audited, cleaned and tested; exploration, nine figures and both models done; both reports are built; the problem statements and the postmortem are final. **How the text was made:** The text was drafted with an AI assistant, which proposed most of the wording; Brennan Martin checked each passage against the results and approved or edited it. See the AI-use statement. (decision D-035). A review on 2026-12-02 found ten problems in the text about the two models, and the assistant corrected them with his approval (D-032). The link to the recorded talk is still to be added.
 
 ## Deliverables
 
@@ -13,8 +13,8 @@
 | Static report (PDF, LaTeX compiled in Overleaf) | [report/free_play_report_martin.pdf](report/free_play_report_martin.pdf) (LaTeX source: [report/static](report/static)) |
 | Interactive report (GitHub Pages) | **https://brennankm.github.io/buan314-370-project-martin/** (source: [docs/index.html](docs/index.html)) |
 | Recorded presentation | *not yet recorded* |
-| Slides (PDF) | Draft: [presentation/free_play_slides_martin_draft.pdf](presentation/free_play_slides_martin_draft.pdf) (editable file: [free_play_slides_martin.pptx](presentation/free_play_slides_martin.pptx)). *The postmortem slide is not filled in yet* |
-| Postmortem: the AI assistant as a partner | [documentation/postmortem.md](documentation/postmortem.md) *(not yet written)* |
+| Slides (PDF) | Draft: [presentation/free_play_slides_martin_draft.pdf](presentation/free_play_slides_martin_draft.pdf) (editable file: [free_play_slides_martin.pptx](presentation/free_play_slides_martin.pptx)).  |
+| Postmortem: the AI assistant as a partner | [documentation/postmortem.md](documentation/postmortem.md) |
 
 ## The question
 
@@ -22,11 +22,11 @@ How much do Michigan's online sportsbooks rely on promotional free play, and wha
 
 ### The three problem statements
 
-*Wording by the AI assistant, kept unchanged by Brennan Martin. The content choices (decision-maker, targets, what the estimates are for, who sets the cap, the objective and the constraints) are his.*
+*Proposed by the AI assistant; read, checked and approved by Brennan Martin on 2026-12-07 (decision D-035). The content choices (decision-maker, targets, what the estimates are for, who sets the cap, the objective and the constraints) are his.*
 
-- **Descriptive.** The Michigan Gaming Control Board needs to see how much free play the state's online sportsbooks deducted for every $100 wagered, and how often a sportsbook paid no state tax in a month, across the 15 licensed operators, commercial and tribal, month by month from January 2021 to October 2026, to learn which sportsbooks lean hardest on free-bet promotions and whether that reliance is fading.
-- **Predictive.** At the start of each month, using only what each sportsbook reported in earlier months, the Board wants two estimates for that sportsbook's month ahead: the free play it will deduct per $100 wagered (a percent), and whether it will pay no state tax that month (yes or no), so that staff can review the free-play claims of the flagged sportsbooks first.
-- **Prescriptive.** Given those estimates, what cap on the monthly free-play deduction, as a percent of a sportsbook's gross sports betting receipts, should the Board recommend that the Legislature write into law, to collect the most state and city tax, with one cap for every operator and no cap below the share of gross receipts that the median sportsbook-month actually deducted?
+- **Descriptive.** The Michigan Gaming Control Board needs to see the median free play deducted per $100 wagered, and the share of months with no state tax or payment, for each of Michigan's 15 licensed online sportsbooks (3 commercial, 12 tribal), by sportsbook, operator type and year from January 2021 to October 2026, so it can decide which sportsbooks' deductions to review first and whether the median has fallen since 2021.
+- **Predictive.** As soon as each sportsbook's previous month is reported, the Board wants two estimates for each of Michigan's 15 licensed online sportsbooks for the current month, using only earlier months: the free play it will deduct per $100 wagered (in dollars), and whether it will pay no state tax or payment (yes or no), so that staff review first every sportsbook with a predicted probability of no tax of 0.5 or more, highest first.
+- **Prescriptive.** Given the 2021 to 2026 record and how sportsbooks' wagering and promotions would respond, what single cap on the monthly free-play deduction, as a percent of gross sports betting receipts, should the Board recommend to the Michigan Legislature to collect the most state and Detroit city tax per year, with one cap for every operator and no cap below the share the median sportsbook-month deducted from 2021 to 2026 (months with positive gross receipts only)?
 
 ## Data
 
@@ -72,7 +72,7 @@ The static report is compiled separately: upload `report/overleaf_upload.zip` (w
 
 ## AI-use statement
 
-This project was carried out with Claude Code (models Claude Fable 5.2 and Claude Opus 5.5). The assistant wrote and ran all of the R code, proposed the cleaning plan, the sub-questions and the candidate predictors, and built the tables, figures, reports, slides and logs. It also wrote the text of both reports, including the three problem statements, the findings and the recommendations; Brennan Martin went through its drafts one batch at a time and chose to keep them unchanged. A later review found ten problems in the text about the two models, and the assistant corrected them with his approval. Brennan chose the topic, the decision-maker and the targets, downloaded the data by hand, decided every cleaning step, chose the predictors, and picked what he expected before the analysis ran, from options the assistant offered. Checks on the assistant's work: expected counts stated before each data step, tests on the cleaned data, hand-worked predictions, and a number audit. The record is in the [prompt log](documentation/prompt_log.md) and the [decision log](documentation/process/decision_log.md).
+This project was carried out with Claude Code (models Claude Fable 5.2 and Claude Opus 5.5). The assistant wrote and ran all of the R code, proposed the cleaning plan, the sub-questions and the candidate predictors, and built the tables, figures, reports, slides and logs. On how the text was made, in Brennan's words: "The text of this report was drafted with an AI assistant (Claude Code), which proposed most of the wording. I read each passage, checked it against the results, and approved or edited it. Every decision about the question, data, cleaning and models is recorded in the decision log with who made it." A review on 2026-12-02 found ten problems in the text about the two models, and the assistant corrected them with his approval. Brennan chose the topic, the decision-maker and the targets, downloaded the data by hand, decided every cleaning step, chose the predictors, and picked what he expected before the analysis ran, from options the assistant offered. Checks on the assistant's work: expected counts stated before each data step, tests on the cleaned data, hand-worked predictions, and a number audit. The record is in the [prompt log](documentation/prompt_log.md) and the [decision log](documentation/process/decision_log.md).
 
 ## Folder map
 

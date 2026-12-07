@@ -7,7 +7,7 @@
 // - No number is typed here: each one is read from output/tables/report_numbers.csv,
 //   the same list both reports use.
 // - There is no script for the talk in this file or in the speaker notes.
-// - The last slide (postmortem) is left for Brennan to fill in; the assistant does not write it.
+// - The last slide (postmortem) carries Brennan's approved lines (questions log Q-138, decision D-035).
 //
 // How to run (needs Node.js and the pptxgenjs package; not part of scripts/run_all.R):
 //   NODE_PATH=scratch/slides_build/node_modules node presentation/build_slides.js
@@ -199,10 +199,13 @@ s.addText("How far to trust it, and what comes next", { placeholder: "title" });
 
 s = pres.addSlide({ masterName: "Finding", sectionTitle: "What to do" });
 s.addText("Working with the AI assistant: my postmortem", { placeholder: "title" });
-[["Strong partner", BLUE], ["Left more to be desired", VERMILLION], ["What I would do differently", ORANGE]].forEach((c, i) => {
+[
+ ["Strong partner", "Cleaning: every row count written down first, and all matched", BLUE],
+ ["Left more to be desired", "Writing about the results: sentences that claimed more than the numbers", VERMILLION],
+ ["What I would do differently", "Write the statements myself, early, and check every claim against the numbers", ORANGE]].forEach((c, i) => {
   const x = MX + i * 4.1; card(s, x, 2.1, 3.8, 3.9);
-  text(s, c[0], { x: x + 0.3, y: 2.35, w: 3.2, h: 0.9, fontSize: 22, bold: true, color: c[1] });
-  text(s, "[Brennan: the task, and the moment from the prompt log]", { x: x + 0.3, y: 3.4, w: 3.2, h: 2.2, fontSize: 16, color: SOFT, italic: true });
+  text(s, c[0], { x: x + 0.3, y: 2.35, w: 3.2, h: 0.9, fontSize: 22, bold: true, color: c[2] });
+  text(s, c[1], { x: x + 0.3, y: 3.4, w: 3.2, h: 2.2, fontSize: 18, color: INK });
 });
 
 const out = path.join("presentation", "free_play_slides_martin.pptx");
