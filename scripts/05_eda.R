@@ -6,7 +6,7 @@
 # group with fewer than 30 rows is flagged.
 #
 # Reads:  data/processed/mgcb_operator_months.csv
-# Writes: output/tables/eda_01 ... eda_12 (CSV files, named by sub-question)
+# Writes: output/tables/eda_01 ... eda_12 (CSV files, named by sub-question), eda_13 and eda_14 (added 2026-12-07)
 #         output/figures/fig12_correlation_heatmap.png and .pdf
 
 suppressPackageStartupMessages({library(dplyr); library(tidyr); library(stringr); library(ggplot2)})
@@ -97,6 +97,28 @@ t9 <- d %>% group_by(Year = year, `Operator type` = operator_type) %>%
   summarise(`Months (rows)` = n(), `Months with no state tax paid` = sum(paid_no_tax), `Share with no state tax paid (percent)` = r2(100 * mean(paid_no_tax)), .groups = "drop") %>%
   mutate(`Fewer than 30 rows` = small(`Months (rows)`))
 save_tbl(t9, "eda_09_no_tax_by_year_and_type")
+
+# ---- 13. No tax paid by sportsbook (added 2026-12-07, decision D-037) ----
+# The descriptive statement asks for the share of months with no state tax for each sportsbook.
+t13 <- d %>% group_by(Operator = operator_short, `Latest platform provider` = platform_latest, `Operator type` = operator_type) %>%
+  summarise(`Months (rows)` = n(), `Months with no state tax paid` = sum(paid_no_tax),
+            `Share with no state tax paid (percent)` = r2(100 * mean(paid_no_tax)), .groups = "drop") %>%
+  mutate(`Fewer than 30 rows` = small(`Months (rows)`)) %>% arrange(desc(`Share with no state tax paid (percent)`), Operator)
+save_tbl(t13, "eda_13_no_tax_by_operator")
+
+# ---- 14. Free play as a share of gross receipts (added 2026-12-07, decision D-037) ----
+# The prescriptive statement sets a floor for any cap: the share of gross receipts that the
+# median sportsbook-month deducted, counting only months with positive gross receipts.
+fp_share <- d %>% filter(gross_receipts > 0, !is.na(free_play_deduction)) %>%
+  mutate(share = 100 * free_play_deduction / gross_receipts)
+share_row <- function(df, group) tibble(Group = group, `Months with positive gross receipts` = nrow(df),
+  `Lower quartile (percent of gross receipts)` = r2(quantile(df$share, 0.25)), `Median (percent of gross receipts)` = r2(median(df$share)),
+  `Upper quartile (percent of gross receipts)` = r2(quantile(df$share, 0.75)), `Months with free play of 100% or more of gross receipts` = sum(df$share >= 100),
+  `Fewer than 30 rows` = small(nrow(df)))
+t14 <- bind_rows(share_row(fp_share, "All sportsbook-months"),
+                 share_row(filter(fp_share, operator_type == "commercial"), "Commercial"),
+                 share_row(filter(fp_share, operator_type == "tribal"), "Tribal"))
+save_tbl(t14, "eda_14_free_play_share_of_gross_receipts")
 
 # ---- 10. Free play per $100 by age of the sportsbook within operator type ----
 t10 <- d %>% mutate(`Months the operator has been active` = cut(months_active, c(0, 6, 12, 24, 48, Inf), labels = c("1 to 6", "7 to 12", "13 to 24", "25 to 48", "49 or more"))) %>%

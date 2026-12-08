@@ -30,12 +30,30 @@ This project was carried out with an AI coding assistant, Claude Code (models Cl
 
 \section{Detail tables}
 
-The three tables behind Figures~\ref{fig:share}, \ref{fig:operators}, \ref{fig:notax} and \ref{fig:heatmap}, referred to in Section~\ref{sec:eda}.
+The tables behind Figures~\ref{fig:share}, \ref{fig:operators}, \ref{fig:notax} and \ref{fig:heatmap}, referred to in Section~\ref{sec:eda}, and three that answer the final problem statements: free play by year, months with no tax by sportsbook, and the review list for the coming month.
 
 \begin{table}[H]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Free play per \$100 wagered and share of all dollars wagered, by operator. Lower and Upper are the lower and upper quartiles, in dollars per \$100; Share is the share of all dollars wagered. Source: output/tables/eda\_03 and eda\_04.}\label{tab:operators}
 \input{tables/by_operator}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Free play per \$100 wagered by year: months with a value, quartiles and median, in dollars per \$100. 2026 covers January to October. Source: output/tables/eda\_05.}\label{tab:year}
+\input{tables/by_year}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Months with no state tax paid, by sportsbook, all months 2021 to 2026. No sportsbook has fewer than \V{def_small_group} months. Source: output/tables/eda\_13.}\label{tab:notaxop}
+\input{tables/no_tax_by_operator}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Review list for November 2026, from the October 2026 reports of the \V{rev_total} sportsbooks that reported. Free play is Model 1's estimate in dollars per \$100; probability is Model 2's; a sportsbook is on the list at \V{def_cutoff} or more, highest first. \V{rev_beyond} rows have a months-active value one month beyond the fitted data. The slopes were fitted on all months, October included. Source: output/tables/model\_next\_month\_review\_list.}\label{tab:review}
+\input{tables/review_list}
 \end{table}
 
 \begin{table}[H]

@@ -15,7 +15,8 @@
 # Writes: output/tables/model1_estimates.csv, model2_estimates.csv, model_equations.csv,
 #         model_fit.csv, model_rows_left_out.csv, model2_classification_table.csv,
 #         model_hand_predictions.csv, model1_error_summary.csv,
-#         model_scenarios.csv, model_scenario_arithmetic.csv (course Prompt 8.4)
+#         model_scenarios.csv, model_scenario_arithmetic.csv (course Prompt 8.4),
+#         model_next_month_review_list.csv, model2_vs_last_month.csv (added 2026-12-07)
 #         output/figures/fig_m1_predicted_vs_actual, fig_m1_errors_vs_predicted,
 #         fig_m2_predicted_probability (PNG and PDF each)
 
@@ -171,6 +172,43 @@ arith <- tibble(Model = c("Model 1", "Model 2"), Case = cases$Case[k],
                              b2[1] + b2[2] * cases$prior_paid_no_tax[k] + b2[3] * cases$prior_log10_handle[k] + b2[4] * cases$commercial[k])),
   `Prediction from the script` = c(round(unname(predict(fits$model1, newdata = cases)[k]), 4), round(unname(predict(fits$model2, newdata = cases)[k]), 4)))
 save_tbl(arith, "model_scenario_arithmetic")
+
+# ---- Review list for the next month (added 2026-12-07, decision D-037) ----
+# The predictive statement: as soon as last month is reported, estimate both targets for
+# every sportsbook for the coming month, and review first every sportsbook with a predicted
+# probability of no tax of 0.5 or more, highest first. Here the last reported month is
+# October 2026, so the list is for November 2026. Each predictor is a value known once
+# October is reported. The slopes themselves were fitted on all months, October included.
+last_month <- max(d$month_date)
+nxt <- d[d$month_date == last_month, ] %>%
+  transmute(Operator = operator_short, `Operator type` = operator_type, commercial,
+            prior_free_play_per_100 = free_play_per_100, months_active = months_active + 1,
+            prior_paid_no_tax = paid_no_tax, prior_log10_handle = log10_handle)
+nxt$p1 <- predict(fits$model1, newdata = nxt); nxt$p2 <- predict(fits$model2, newdata = nxt)
+nxt_beyond <- vapply(seq_len(nrow(nxt)), function(i) {
+  out <- c(if (!is.na(nxt$prior_free_play_per_100[i]) && !in_range(nxt$prior_free_play_per_100[i], used$model1$prior_free_play_per_100)) "last month's free play per $100",
+           if (!in_range(nxt$months_active[i], used$model1$months_active)) "months active",
+           if (!in_range(nxt$prior_log10_handle[i], used$model2$prior_log10_handle)) "last month's size")
+  if (length(out)) paste("Beyond the data:", paste(out, collapse = ", ")) else "No"
+}, character(1))
+review <- nxt %>% mutate(`Reaches beyond the data?` = nxt_beyond) %>% arrange(desc(p2), Operator) %>%
+  transmute(Rank = row_number(), Operator, `Operator type`,
+            `Month predicted` = format(as.Date(last_month) + 31, "%B %Y"),
+            `Last month: paid no state tax` = ifelse(prior_paid_no_tax == 1, "yes", "no"),
+            `Last month: free play per $100 wagered` = round(prior_free_play_per_100, 2),
+            `Model 1: predicted free play per $100 wagered (dollars)` = round(p1, 2),
+            `Model 2: predicted probability of paying no state tax` = round(p2, 4),
+            `On the review list (0.5 or more)` = ifelse(p2 >= 0.5, "yes", "no"),
+            `Reaches beyond the data?`)
+save_tbl(review, "model_next_month_review_list")
+
+# ---- Model 2 against "same as last month" (added 2026-12-07, decision D-037) ----
+# A reviewer noticed that at the 0.5 cutoff Model 2's calls may equal last month's status.
+call_m2 <- p2 >= 0.5; call_last <- u2$prior_paid_no_tax == 1
+save_tbl(tibble(Measure = c("Months used by Model 2", "Months where Model 2's call at 0.5 equals last month's status",
+                            "Months where they differ", "Months called correctly by Model 2", "Months called correctly by last month's status"),
+                Value = c(length(p2), sum(call_m2 == call_last), sum(call_m2 != call_last),
+                          sum(call_m2 == (u2$paid_no_tax == 1)), sum(call_last == (u2$paid_no_tax == 1)))), "model2_vs_last_month")
 
 message(sprintf("07_models: model 1 used %d rows (R-squared %.3f, RMSE %.2f); model 2 used %d rows (R-squared %.3f, %d predictions outside 0 to 1).",
                 nrow(u1), summary(fits$model1)$r.squared, sqrt(mean(resid(fits$model1)^2)), nrow(u2), summary(fits$model2)$r.squared, sum(p2 < 0 | p2 > 1)))

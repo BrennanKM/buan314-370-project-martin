@@ -1,4 +1,4 @@
-# Free play and tax in Michigan's online sports betting market (working title)
+# Free play and tax in Michigan's online sports betting market
 
 **Interactive report: https://brennankm.github.io/buan314-370-project-martin/**
 
@@ -13,12 +13,12 @@
 | Static report (PDF, LaTeX compiled in Overleaf) | [report/free_play_report_martin.pdf](report/free_play_report_martin.pdf) (LaTeX source: [report/static](report/static)) |
 | Interactive report (GitHub Pages) | **https://brennankm.github.io/buan314-370-project-martin/** (source: [docs/index.html](docs/index.html)) |
 | Recorded presentation | *not yet recorded* |
-| Slides (PDF) | Draft: [presentation/free_play_slides_martin_draft.pdf](presentation/free_play_slides_martin_draft.pdf) (editable file: [free_play_slides_martin.pptx](presentation/free_play_slides_martin.pptx)).  |
+| Slides (PDF) | [presentation/free_play_slides_martin_draft.pdf](presentation/free_play_slides_martin_draft.pdf) (editable file: [free_play_slides_martin.pptx](presentation/free_play_slides_martin.pptx)).  |
 | Postmortem: the AI assistant as a partner | [documentation/postmortem.md](documentation/postmortem.md) |
 
 ## The question
 
-How much do Michigan's online sportsbooks rely on promotional free play, and what does that do to the tax they pay? The decision-maker is a regulator protecting bettors (the Michigan Gaming Control Board, or a state lawmaker) deciding whether to cap or limit free-play deductions.
+How much do Michigan's online sportsbooks rely on promotional free play, and what does that do to the tax they pay? The decision-maker is the Michigan Gaming Control Board, deciding which sportsbooks' free-play deductions to review first and what cap on the deduction to recommend to the Michigan Legislature.
 
 ### The three problem statements
 

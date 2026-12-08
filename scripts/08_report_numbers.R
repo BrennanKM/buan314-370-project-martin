@@ -181,6 +181,40 @@ for (k in 1:3) { add(paste0("case", k, "_m1"), d2(e[[8]][k]), f, paste0("case ",
   add(paste0("case", k, "_m2_pct"), i0(100 * e[[9]][k]), f, paste0("case ", k, ", model 2 prediction x 100, rounded"))
   add(paste0("case", k, "_fp"), i0(e[[2]][k]), f, paste0("case ", k, ", input: prior month free play per $100")); add(paste0("case", k, "_age"), i0(e[[3]][k]), f, paste0("case ", k, ", input: months active"))
   add(paste0("case", k, "_size"), formatC(as.numeric(gsub(",", "", as.character(e[[6]][k]))), format = "f", digits = 0, big.mark = ","), f, paste0("case ", k, ", input: prior month dollars wagered")) }
+# ---- Added 2026-12-07 (decision D-037): tables that answer the final problem statements ----
+e <- tb("eda_13_no_tax_by_operator"); f <- "output/tables/eda_13_no_tax_by_operator.csv"
+for (k in seq_len(nrow(e))) { add(paste0("ntop", k, "_n"), e[["Months with no state tax paid"]][k], f, paste0("row ", k, " (", e$Operator[k], "), months with no state tax paid"))
+  add(paste0("ntop", k, "_rows"), e[["Months (rows)"]][k], f, paste0("row ", k, " (", e$Operator[k], "), months (rows)"))
+  add(paste0("ntop", k, "_pct"), d2(e[["Share with no state tax paid (percent)"]][k]), f, paste0("row ", k, " (", e$Operator[k], "), share")) }
+add("ntop_majority", sum(e[["Share with no state tax paid (percent)"]] > 50), f, "number of sportsbooks with a share above 50 percent")
+e <- tb("eda_14_free_play_share_of_gross_receipts"); f <- "output/tables/eda_14_free_play_share_of_gross_receipts.csv"
+for (r in 1:3) { p <- c("gr_all", "gr_com", "gr_tri")[r]
+  add(paste0(p, "_months"), i0(e[["Months with positive gross receipts"]][r]), f, paste0(e$Group[r], ", months with positive gross receipts"))
+  add(paste0(p, "_median"), d2(e[["Median (percent of gross receipts)"]][r]), f, paste0(e$Group[r], ", median"))
+  add(paste0(p, "_q1"), d2(e[["Lower quartile (percent of gross receipts)"]][r]), f, paste0(e$Group[r], ", lower quartile"))
+  add(paste0(p, "_q3"), d2(e[["Upper quartile (percent of gross receipts)"]][r]), f, paste0(e$Group[r], ", upper quartile"))
+  add(paste0(p, "_100plus"), e[["Months with free play of 100% or more of gross receipts"]][r], f, paste0(e$Group[r], ", months at 100% or more")) }
+e <- tb("model_next_month_review_list"); f <- "output/tables/model_next_month_review_list.csv"
+add("rev_total", nrow(e), f, "number of rows (sportsbooks that reported in the last month)"); add("rev_on_list", sum(e[["On the review list (0.5 or more)"]] == "yes"), f, "rows on the review list")
+for (k in seq_len(nrow(e))) { add(paste0("rev", k, "_p"), d4(e[["Model 2: predicted probability of paying no state tax"]][k]), f, paste0("rank ", k, " (", e$Operator[k], "), Model 2"))
+  add(paste0("rev", k, "_m1"), d2(e[["Model 1: predicted free play per $100 wagered (dollars)"]][k]), f, paste0("rank ", k, " (", e$Operator[k], "), Model 1")) }
+add("rev_beyond", sum(e[["Reaches beyond the data?"]] != "No"), f, "rows that reach beyond the data")
+e <- tb("model2_vs_last_month"); f <- "output/tables/model2_vs_last_month.csv"; g <- function(m) e$Value[e$Measure == m]
+add("m2_same_calls", g("Months where Model 2's call at 0.5 equals last month's status"), f, "months where the calls are equal")
+add("m2_diff_calls", g("Months where they differ"), f, "months where the calls differ")
+add("last_correct_n", g("Months called correctly by last month's status"), f, "months called correctly by last month's status")
+e <- tb("model2_classification_table"); f <- "output/tables/model2_classification_table.csv"; add("m2_pred_yes", e[3, 2], f, "Total row, predicted yes")
+e <- tb("eda_01b_free_play_bins"); f <- "output/tables/eda_01b_free_play_bins.csv"; add("fp_n_1to2", e[[2]][2], f, "$1 to under $2, operator-months"); add("fp_n_2to3", e[[2]][3], f, "$2 to under $3, operator-months")
+e <- tb("eda_11_unusual_months"); f <- "output/tables/eda_11_unusual_months.csv"
+add("without_lump_months", e[["Months with a value"]][grepl("^Without the 21 lump", e[[1]])], f, "Without the 21 lump-deduction months, months with a value")
+top <- regmatches(e[["Three operators with the highest median"]][e[[1]] == "Without both"], gregexpr("[0-9]+\\.[0-9]+", e[["Three operators with the highest median"]][e[[1]] == "Without both"]))[[1]]
+for (k in 1:3) add(paste0("without_top", k), top[k], f, paste0("Without both, three operators with the highest median, value ", k))
+e <- tb("eda_11b_unusual_month_list"); f <- "output/tables/eda_11b_unusual_month_list.csv"
+for (mo in c("2026-04-01", "2026-05-01")) add(paste0("ltbb_", substr(mo, 6, 7)), d2(e[["Free play per $100 wagered"]][e$Operator == "Little Traverse Bay Bands" & e$Month == mo]), f, paste0("Little Traverse Bay Bands, ", mo, ", free play per $100"))
+e <- tb("eda_12c_correlations_with_each_target"); f <- "output/tables/eda_12c_correlations_with_each_target.csv"
+r <- e[grepl("Free play", e$Target, fixed = TRUE) & e$Variable == "Prior month: size (log10 dollars wagered)", ]
+add("r_fp_priorsize", d2(r$Correlation), f, "free play, prior month: size"); add("r_fp_priorsize_rows", r[["Rows used"]], f, "same pair, rows used")
+
 e <- tb("model_hand_predictions"); add("hand_checks", nrow(e), "output/tables/model_hand_predictions.csv", "number of rows"); add("hand_equal", sum(e[["Prediction by hand"]] == e[["Prediction from the script"]]), "output/tables/model_hand_predictions.csv", "rows where the two predictions are equal")
 e <- tb("validation_results"); add("tests_run", nrow(e), "output/tables/validation_results.csv", "number of rows")
 e <- tb("figure_checks"); add("figure_checks", nrow(e), "output/tables/figure_checks.csv", "number of rows")
@@ -253,6 +287,16 @@ sc <- tb("model_scenarios")
 sc_rows <- rbind(d2(sc[[2]]), as.character(sc[[3]]), sc[[4]], sc[[5]], format(sc[[6]], big.mark = ",", trim = TRUE, scientific = FALSE), d2(sc[[8]]), d4(sc[[9]]), sub("^No:.*$", "No", sc[[11]]))
 tex_table(data.frame(c("Free play last month ($ per $100)", "Months active", "Type", "No tax last month", "Wagered last month ($)", "Model 1 ($ per $100)", "Model 2 (probability)", "Beyond the data?"), sc_rows), "scenarios.tex",
           "@{}p{0.28\\linewidth}p{0.20\\linewidth}p{0.20\\linewidth}p{0.22\\linewidth}@{}", c("Case", sc$Case))
+
+# Added 2026-12-07 (decision D-037)
+tex_table(tb("eda_05_free_play_by_year") %>% transmute(Year = as.character(Year), Months = `Months with a value`, `Lower quartile` = d2(`Lower quartile`), Median = d2(`Median free play per $100 wagered`), `Upper quartile` = d2(`Upper quartile`)),
+          "by_year.tex", "@{}lrrrr@{}")
+tex_table(tb("eda_13_no_tax_by_operator") %>% transmute(Operator, Brand = `Latest platform provider`, Type = `Operator type`, Months = `Months (rows)`, `No tax` = `Months with no state tax paid`, `Share (%)` = d2(`Share with no state tax paid (percent)`)),
+          "no_tax_by_operator.tex", "@{}p{0.24\\linewidth}p{0.28\\linewidth}lrrr@{}")
+rv <- tb("model_next_month_review_list")
+tex_table(rv %>% transmute(Rank, Operator, Type = `Operator type`, `No tax last month` = `Last month: paid no state tax`, `Free play ($ per $100)` = d2(`Model 1: predicted free play per $100 wagered (dollars)`),
+                           `Probability of no tax` = d4(`Model 2: predicted probability of paying no state tax`), `On the list` = `On the review list (0.5 or more)`),
+          "review_list.tex", "@{}rp{0.24\\linewidth}lp{0.11\\linewidth}rrl@{}")
 
 # ---- Figures the report uses ----
 figs <- c("fig01_free_play_spread", "fig03_share_of_wagering", "fig04_free_play_by_operator", "fig09_no_tax_by_year_and_type", "fig10_free_play_by_age_and_type", "fig12_correlation_heatmap",

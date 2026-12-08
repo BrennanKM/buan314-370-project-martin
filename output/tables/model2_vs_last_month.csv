@@ -1,0 +1,6 @@
+"Measure","Value"
+"Months used by Model 2",906
+"Months where Model 2's call at 0.5 equals last month's status",906
+"Months where they differ",0
+"Months called correctly by Model 2",813
+"Months called correctly by last month's status",813

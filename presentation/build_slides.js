@@ -158,7 +158,7 @@ figureSlide("Findings", "Three sportsbooks take " + n("share_top3_round") + "% o
   [[n("share_top3_total") + "%", "FanDuel, DraftKings and BetMGM together", BLUE], [n("share_bottom9") + "%", "the nine smallest together", SOFT]]);
 figureSlide("Findings", "The biggest brands are not the heaviest users of free play", "fig04_free_play_by_operator", 6.5, 5.4,
   [["$" + n("op_lvd_median"), "highest median: Fanatics (Lac Vieux Desert)", ORANGE], ["$" + n("op_fanduel_median"), "FanDuel, beside the overall median", BLUE]]);
-figureSlide("Findings", "For tribal sportsbooks, free play fades as they get older", "fig10_free_play_by_age_and_type", 6.5, 4.6,
+figureSlide("Findings", "For tribal sportsbooks, free play fell with age (and with the calendar)", "fig10_free_play_by_age_and_type", 6.5, 4.6,
   [["$" + n("age_tri_b1_median"), "per $100 in the first six months", ORANGE], ["$" + n("age_tri_b5_median"), "per $100 after four years", ORANGE]]);
 figureSlide("Findings", "Tribal months with no tax fell from " + n("tri_2021_notax_round") + "% to " + n("tri_2026_notax_round") + "%", "fig09_no_tax_by_year_and_type", 6.5, 4.5,
   [[n("tri_2021_notax_pct") + "%", "of tribal months in 2021", ORANGE], [n("tri_2026_notax_pct") + "%", "of tribal months in 2026 (January to October)", ORANGE]]);
@@ -169,9 +169,9 @@ figureSlide("Models", "Last month is the best clue to this month", "fig12_correl
   [[n("r_fp_prior"), "free play per $100 with its value the month before", BLUE], [n("r_nt_prior"), "paying no tax with paying none the month before", VERMILLION]]);
 figureSlide("Models", "Model 1 misses free play by $" + n("m1_rmse") + " on a median of $" + n("fp_median"), "fig_m1_predicted_vs_actual", 6.5, 6.2,
   [[n("m1_r2_pct") + "%", "of the differences accounted for", BLUE], ["$" + n("m1_rmse"), "typical miss, judged on the months it was fitted to", VERMILLION]]);
-s = figureSlide("Models", "Model 2 calls " + n("m2_correct_pct") + "% of months correctly", "fig_m2_predicted_probability", 6.5, 5.0,
+s = figureSlide("Models", "Model 2 calls " + n("m2_correct_pct") + "% of months, the same calls as \"same as last month\"", "fig_m2_predicted_probability", 6.5, 5.0,
   [[n("m2_correct_pct") + "%", "right at the " + n("def_cutoff") + " cutoff; always guessing \"paid tax\" gets " + n("m2_baseline_pct") + "%", VERMILLION],
-   [n("case2_m2"), "predicted for a small tribal sportsbook that paid no tax last month", ORANGE]]);
+   [n("m2_same_calls"), "of " + n("m2_rows") + " calls equal last month's status; size and type set the order", ORANGE]]);
 
 // ---- 14. live look ----
 pres.addSection({ title: "Live look" });
@@ -182,8 +182,8 @@ s.addText("How much free play did tribal sportsbooks deduct in 2021?\nbrennankm.
 // ---- 15 to 17. recommendation, limits, postmortem ----
 pres.addSection({ title: "What to do" });
 s = pres.addSlide({ masterName: "Finding", sectionTitle: "What to do" });
-s.addText("Review first the small sportsbooks that paid no tax last month", { placeholder: "title" });
-[["1", "Order the review of free-play claims by last month's result", BLUE], ["2", "Track lump deductions as their own item", ORANGE], ["3", "Collect free play issued by month before studying a cap", VERMILLION]].forEach((r, i) => {
+s.addText("November 2026: " + n("rev_on_list") + " of " + n("rev_total") + " sportsbooks to review first", { placeholder: "title" });
+[["1", "Review first: probability of no tax " + n("def_cutoff") + " or more, highest first", BLUE], ["2", "Track lump deductions as their own item", ORANGE], ["3", "Collect free play issued by month before studying a cap", VERMILLION]].forEach((r, i) => {
   const y = 2.2 + i * 1.35; card(s, MX, y, W - 2 * MX, 1.1); badge(s, MX + 0.3, y + 0.25, r[0], r[2]);
   text(s, r[1], { x: MX + 1.2, y, w: W - 2 * MX - 1.5, h: 1.1, fontSize: 22, valign: "middle" });
 });

@@ -14,4 +14,4 @@ Saved before launch, 2026-12-07. Under decision D-035 the assistant proposes wor
 
 ## Result
 
-(added after it finishes)
+Finished 2026-12-07. Checkpoint passed: 48 passages checked (23 keep, 25 corrected, 3 new sentences), with the table and cell for every corrected number. Saved in `documentation/process/approval_pass_drafts_2026-12-07.md`.
