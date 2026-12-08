@@ -213,3 +213,13 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 ### Added 15:15: the report compiled
 - Overleaf project "overleaf_upload (8)": 0 errors, 0 warnings, 21 pages. The PDF has the approved statements and authorship notes; saved as `report/free_play_report_martin.pdf`. Overleaf now holds (7), which is older, and (8), which is current.
 - First step next time: the question-and-answer rehearsal (Prompt 12.3).
+
+### Added 16:50: audits, side sessions and the second approval pass
+- Grader-style review: 44 problems (`documentation/review_2026-12-07.md`). Two central claims rechecked against the data and held: Model 2's calls equal last month's status in all 906 months; Hannahville drops out of the top three without the flagged months.
+- Side sessions, merged with Brennan's approval (Q-140): the fresh-copy fix (packages from a dated snapshot, D-036; fourth run 0 of 92 outputs different) and the tracker update (61 rows).
+- Secrets scan clean (182 files). The page copied alone works offline (12 charts, no outside loads).
+- Approval pass (Q-141 to Q-156, D-037): four new outputs (no-tax share by sportsbook, every year's median, free play as a share of gross receipts, the November 2026 review list) and corrected text in both reports, the slides and `eda_plan.md`.
+- Number audit: 666 numbers, 0 mismatches, 0 without a source. Report: Overleaf project (10), 0 errors, 0 warnings, 0 notes, 23 pages (body 14).
+- Not done from the review: smaller consistency items ("operator-months" inside figure images, legend wording in two model figures, captions that show file paths, the heat map showing 12 of 19 variables, "BUAN 381"). Listed in the review file; none changes a number.
+- Overleaf now holds (7), (8), (9) and (10); only (10) is current.
+- First step next time: the question-and-answer rehearsal (Prompt 12.3).

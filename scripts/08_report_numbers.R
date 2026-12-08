@@ -296,7 +296,7 @@ tex_table(tb("eda_13_no_tax_by_operator") %>% transmute(Operator, Brand = `Lates
 rv <- tb("model_next_month_review_list")
 tex_table(rv %>% transmute(Rank, Operator, Type = `Operator type`, `No tax last month` = `Last month: paid no state tax`, `Free play ($ per $100)` = d2(`Model 1: predicted free play per $100 wagered (dollars)`),
                            `Probability of no tax` = d4(`Model 2: predicted probability of paying no state tax`), `On the list` = `On the review list (0.5 or more)`),
-          "review_list.tex", "@{}rp{0.24\\linewidth}lp{0.11\\linewidth}rrl@{}")
+          "review_list.tex", "@{}rp{0.22\\linewidth}p{0.10\\linewidth}p{0.10\\linewidth}p{0.13\\linewidth}p{0.13\\linewidth}p{0.08\\linewidth}@{}")
 
 # ---- Figures the report uses ----
 figs <- c("fig01_free_play_spread", "fig03_share_of_wagering", "fig04_free_play_by_operator", "fig09_no_tax_by_year_and_type", "fig10_free_play_by_age_and_type", "fig12_correlation_heatmap",
