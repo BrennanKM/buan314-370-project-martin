@@ -84,6 +84,12 @@ The file-by-file result is the same as the second run's, so `output/tables/fresh
 
 The risk stated in advance did not happen. The PNG figures are byte-identical even though their drawing packages came from Posit's build, not CRAN's.
 
+## Fifth run (commit ec35489, 2026-12-12)
+
+Expected result, written before the run: a `git clone` of commit ec35489 into a new temporary folder, with the six raw workbooks copied in from the project's `data/raw`, restores every locked package ready-built (nothing compiled); all 14 scripts run with no edits; 11 of 11 data tests pass; the number audit reports 736 numbers, 0 mismatches and 0 without a source; and afterwards Git in the copy finds no tracked file changed except PDF figures whose only difference is the creation date they store. Anything else is a failed checkpoint.
+
+Result: **passed**, as expected. `renv::restore()` installed all 42 packages as ready-built binaries ("Successfully installed 42 packages"); all 14 scripts ran with no edits in 17.2 seconds; 11 of 11 data tests passed; the number audit reported 736 numbers, 0 mismatches, 0 without a source. Git in the copy then found 19 tracked files changed, all PDF figures, and with their stored creation and modification dates set aside all 19 are identical to the commit; no other tracked file changed and no new tracked file appeared. The temporary folder is kept until Brennan says it may be deleted.
+
 ## What this test does not show
 
 - It ran on the same computer as the project (same R, same operating system). A different computer has not been tried.
