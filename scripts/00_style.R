@@ -13,8 +13,8 @@ project_colors <- list(
   operator_type = c(commercial = "#0072B2", tribal = "#E69F00"),      # blue, orange
   paid_no_tax   = c(`Paid no tax` = "#D55E00", `Paid tax` = "#999999"), # vermillion, grey
   flagged       = c(`Flagged month` = "#000000", `Other months` = "#999999"),     # black, grey
-  single        = c(main = "#0072B2", accent = "#D55E00", muted = "#999999"),
-  diverging     = c(negative = "#0072B2", zero = "#FFFFFF", positive = "#D55E00"),
+  single        = c(main = "#3F3F3F", accent = "#D55E00", muted = "#999999"),   # neutral grey, so it is not read as "commercial"
+  diverging     = c(negative = "#762A83", zero = "#FFFFFF", positive = "#1B7837"),   # purple, green: not used for any category
   text          = c(dark = "#222222", grid = "#E5E5E5")
 )
 
@@ -49,7 +49,7 @@ wrap_text <- function(x, width) paste(strwrap(x, width = width), collapse = "\n"
 wrap_title <- function(x, width = 68) wrap_text(x, width)
 caption_source <- function(n_rows, extra = NULL, width = 105) {
   wrap_text(paste0("Source: Michigan Gaming Control Board, internet sports betting revenues and taxes, 2021 to 2026. ",
-                   "Rows shown: ", formatC(n_rows, format = "d", big.mark = ","), " operator-months.",
+                   "Rows shown: ", formatC(n_rows, format = "d", big.mark = ","), " sportsbook-months.",
                    if (!is.null(extra)) paste0(" ", extra) else ""), width = width)
 }
 

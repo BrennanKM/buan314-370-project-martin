@@ -16,7 +16,7 @@ Milestone 1 (Parts 1 and 2 of the course instructions). Status on 2026-11-23: qu
 | Version | Text (proposed by the assistant, approved by Brennan on 2026-12-07) |
 |---|---|
 | Descriptive: what happened? | The Michigan Gaming Control Board needs to see the median free play deducted per $100 wagered, and the share of months with no state tax or payment, for each of Michigan's 15 licensed online sportsbooks (3 commercial, 12 tribal), by sportsbook, operator type and year from January 2021 to October 2026, so it can decide which sportsbooks' deductions to review first and whether the median has fallen since 2021. |
-| Predictive: what could happen? | As soon as each sportsbook's previous month is reported, the Board wants two estimates for each of Michigan's 15 licensed online sportsbooks for the current month, using only earlier months: the free play it will deduct per $100 wagered (in dollars), and whether it will pay no state tax or payment (yes or no), so that staff review first every sportsbook with a predicted probability of no tax of 0.5 or more, highest first. |
+| Predictive: what could happen? | As soon as each sportsbook's previous month is reported, the Board wants two estimates for each licensed online sportsbook that reported the month before, for the current month, using only earlier months: the free play it will deduct per $100 wagered (in dollars), and whether it will pay no state tax or payment (yes or no), so that staff review first every sportsbook with a predicted probability of no tax of 0.5 or more, highest first. |
 | Prescriptive: what should be done? | Given the 2021 to 2026 record and how sportsbooks' wagering and promotions would respond, what single cap on the monthly free-play deduction, as a percent of gross sports betting receipts, should the Board recommend to the Michigan Legislature to collect the most state and Detroit city tax per year, with one cap for every operator and no cap below the share the median sportsbook-month deducted from 2021 to 2026 (months with positive gross receipts only)? |
 
 ### Five-part check
@@ -25,7 +25,7 @@ Milestone 1 (Parts 1 and 2 of the course instructions). Status on 2026-11-23: qu
 |---|---|---|---|
 | Decision-maker | The Michigan Gaming Control Board | the Board | the Board, recommending to the Legislature, which sets the cap in law |
 | Decision or need | see how much free play was deducted and how often no tax was paid | two estimates for the month ahead | the level of a cap on the free-play deduction |
-| Outcome measure (with units) | free play per $100 wagered (percent); paid no state tax (yes or no) | the same two, for the month ahead | state and city tax collected (dollars) |
+| Outcome measure (with units) | free play per $100 wagered (dollars); paid no state tax (yes or no) | the same two, for the month ahead | state and city tax collected (dollars) |
 | Scope (one row; population, place, period) | one sportsbook in one month; 15 licensed operators; Michigan; January 2021 to October 2026 | one sportsbook in the month ahead | every licensed operator, monthly |
 | Value | which sportsbooks lean hardest on free play, and whether it is fading | which sportsbooks' free-play claims staff should review first | how much more tax a cap would collect, and at what level |
 
@@ -35,7 +35,7 @@ Prescriptive parts: decision = the cap on the monthly free-play deduction, as a 
 
 ## 3. Shortlist of candidate data sources
 
-Only pages opened in this project's search on 2026-11-23 are listed. "Not stated" means the page does not say. "Opened by" says who actually loaded the page; **Brennan still has to open each link himself** (course rule for Milestone 1).
+Only pages opened in this project's search on 2026-11-23 are listed. "Not stated" means the page does not say. "Opened by" says who actually loaded the page; **Brennan still has to open each link himself** (course rule for Milestone 1; open question O-004, still open on 2026-12-12).
 
 | # | Name | Original publisher | Page address | Opened by | Format | Rows × columns | What one row is | Period | License | Data dictionary | What it lacks |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@ Read-only, in memory, run 2026-11-23 on copies kept outside the repository. Noth
 | Paid no state tax | Prior month's free-play dollars (log) | -0.31 | 881 |
 | Paid no state tax | Commercial operator (1 = yes) | -0.30 | 923 |
 
-Checks on the strongest relationships: the 0.59 does not rest on a few rows (it is 0.64 with the most extreme 1 percent at each end set aside, and 0.80 by rank). Warning from the course card on correlations near 1: adjusted receipts and tax are built from gross receipts and deductions in the same month, so same-month versions of the targets are not used as drivers.
+**Note added 2026-12-12:** in this screen "no tax paid the month before" meant adjusted receipts of zero or below in the month before. The final variable uses the tax column itself (D-015), and on the cleaned data the correlation of paying no tax with paying none the month before is 0.79 (906 rows), against 0.42 with the screen's definition (`output/tables/eda_15_alternative_checks.csv`, rows 33 and 34). Checks on the strongest relationships: the 0.59 does not rest on a few rows (it is 0.64 with the most extreme 1 percent at each end set aside, and 0.80 by rank). Warning from the course card on correlations near 1: adjusted receipts and tax are built from gross receipts and deductions in the same month, so same-month versions of the targets are not used as drivers.
 
 Things the screen turned up that will need a decision in Part 5: one month with negative dollars wagered; 50 active rows with negative gross receipts; 2 with negative deductions; ratios become extreme in months with almost no wagering (free play per $100 ranges from -10.6 to 121.8); in 232 active rows adjusted receipts are positive but no tax was paid, which fits the rule that negative receipts carry forward; a sportsbook can claim free play in a later month as a lump (the Board's 18 July 2024 release describes a $48.2 million deduction "taken by one of the operators").
 
@@ -104,7 +104,7 @@ Score each line pass, concern or fail, with evidence. One fail means the source 
 
 | Criterion | Score | Evidence | What would resolve a concern |
 |---|---|---|---|
-| Access | **Concern** | The page and all six workbooks load in a browser without payment or sign-in. But "you have downloaded it yourself" is not yet true: Brennan has not downloaded a file. The site's terms bar scripted access, so the download must be by hand. | Brennan downloads the six workbooks in a browser into `data/raw` and the checksums are recorded. |
+| Access | **Concern** | The page and all six workbooks load in a browser without payment or sign-in. At the time of the gate (2026-11-23, morning) Brennan had not yet downloaded a file; he downloaded all six workbooks by hand the same day at 14:00 PT (`documentation/data_provenance.md`). The site's terms bar scripted access, so the download must be by hand. | Brennan downloads the six workbooks in a browser into `data/raw` and the checksums are recorded. |
 | License | **Concern** (on a strict reading, close to a fail) | https://www.michigan.gov/som/footer/policies, "Updated: December 2021": "You may not modify, copy, distribute, display, reproduce, publish, license, create derivative works from, sell, or transfer information [...] obtained from Michigan.gov unless the law otherwise provides or the State gives you prior written permission." Also: "You specifically agree not to access [...] any of the website through any automated means (including, but not limited to, use of scripts, web crawlers or screen scrapers)". Commercial use is barred; academic use is not mentioned. No separate terms for Gaming Control Board data were found. | (1) Keep the State's workbooks out of the public repository and give exact manual download steps plus checksums instead (the course treats "no reposting" as a pass; a download script is not possible here because the terms bar scripts). (2) Brennan asks the Board in writing whether a student may use and repost the files for a class project. (3) Brennan asks Dr. Levkoff whether manual steps plus checksums satisfy the replication requirement. |
 | Relevance | **Pass** | Both targets and several drivers are in the files or derived from them (section 4 mapping). | |
 | Granularity | **Pass** | One row is one licensed operator in one month, which is the unit in the statements. | |

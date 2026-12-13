@@ -87,6 +87,7 @@ if (!identical(cb$name, names(d))) {
 type_words <- c(number = "Number", whole = "Whole number", category = "Category", flag = "Category (0 or 1)", date = "Date", text = "Text")
 observed <- function(nm, kind) {
   v <- d[[nm]]; v <- v[!is.na(v) & v != ""]
+  if (nm == "year") return(sprintf("%d to %d", min(as.integer(v)), max(as.integer(v))))   # a year is not written with a thousands comma
   if (kind %in% c("number", "whole")) { v <- as.numeric(v); return(sprintf("%s to %s", fmt(min(v), if (kind == "whole") 0 else 2), fmt(max(v), if (kind == "whole") 0 else 2))) }
   if (kind == "date") return(sprintf("%s to %s", min(v), max(v)))
   sprintf("%d distinct values", length(unique(v)))

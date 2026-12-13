@@ -24,7 +24,7 @@ Course minimum: six figures in four or more chart forms, two or more showing thr
 
 ## The four questions, figure by figure
 
-**fig01.** Axes: the outcome is on the horizontal axis because a histogram counts how often each value occurs; the count goes on the vertical axis. Color, size, shape: one color, since there is one variable. Panels or overlay: neither. Types: free play per $100 is numeric and is cut into $1 bands of equal width; the last bar gathers every month at $20 or more and is set apart with a gap and its own label so it is not read as a $1 band.
+**fig01.** Axes: the outcome is on the horizontal axis because a histogram counts how often each value occurs; the count goes on the vertical axis. Color, size, shape: one neutral dark grey, since there is one variable (blue until 2026-12-12, when it was changed so it is not read as "commercial"). Panels or overlay: neither. Types: free play per $100 is numeric and is cut into $1 bands of equal width; the last bar gathers every month at $20 or more and is set apart with a gap and its own label so it is not read as a $1 band.
 
 **fig03.** Axes: operators are categories, so bars; share on the numeric axis; ordered largest first so the top three sit together. Color: operator type, the same blue and orange as everywhere. Panels or overlay: one panel, the comparison is between bars. Types: share is numeric, operator and type are unordered categories.
 
@@ -34,7 +34,7 @@ Course minimum: six figures in four or more chart forms, two or more showing thr
 
 **fig10.** Axes: age band left to right in order, outcome vertical. Color: operator type, plus one panel per type. Shape: a hollow point marks a group under 30 months. Panels or overlay: panels, because each type has its own pattern (flat against falling) and the bars for the middle half would hide each other if overlaid. Types: months active is numeric but is shown in the five bands of table eda_10 so each point has a count behind it; the bands are ordered.
 
-**fig12.** Axes: the same 12 variables on both. Color: correlation on a scale centered on zero, orange positive and blue negative, with the value printed in every cell. Panels or overlay: neither. Types: correlation is numeric and gets a continuous scale. Cells that cannot be computed show "n/a".
+**fig12.** Axes: all 19 numeric variables on both (12 until 2026-12-12, D-040), numbered and grouped: the two targets, then what is known before the month starts, then the month's own amounts. Color: correlation on a scale centered on zero, green positive and purple negative (changed 2026-12-12 from orange and blue, which were close to the operator-type colors), with the value printed in every cell. Panels or overlay: neither. Types: correlation is numeric and gets a continuous scale. Cells that cannot be computed show "n/a".
 
 **Model figures.** fig_m1_predicted_vs_actual puts the prediction on the horizontal axis and the actual value on the vertical, on equal scales with a 45-degree line. fig_m1_errors_vs_predicted puts the error on the vertical axis around a zero line. fig_m2_predicted_probability shows the predicted probability separately for months that did and did not pay tax (two panels on a shared scale), with the 0.5 cutoff as a dashed line and the regions below 0 and above 1 shaded.
 

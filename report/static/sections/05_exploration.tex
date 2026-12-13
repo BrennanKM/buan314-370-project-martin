@@ -48,12 +48,12 @@ Taking all months together, the two operator types are close: a median of \$\V{c
 
 \subsection*{How often is no tax paid, and by whom? (sub-questions 8 and 9)}
 
-Tribal sportsbooks paid nothing to the State in \V{tri_notax_n} of \V{tri_rows} months (\V{tri_notax_pct}\%), commercial ones in \V{com_notax_n} of \V{com_rows} (\V{com_notax_pct}\%), as I expected. Figure~\ref{fig:notax} adds time. For tribal sportsbooks the share fell from \V{tri_2021_notax_pct}\% in 2021 (\V{tri_2021_notax_n} of \V{tri_2021_rows} months) to \V{tri_2026_notax_pct}\% in 2026 (\V{tri_2026_notax_n} of \V{tri_2026_rows}), with a bump back to \V{tri_2024_notax_pct}\% in 2024. For the commercial sportsbooks it swung: \V{com_2022_notax_round}\% in 2022, \V{com_2024_notax_pct}\% in 2024 (\V{com_2024_notax_n} of \V{com_2024_rows} months), \V{com_2025_notax_pct}\% in 2025 and \V{com_2026_notax_round}\% in 2026. The 2026 figures cover January to October. I expected the share to rise. Table~\ref{tab:notax} in Appendix~D gives every count.
+Tribal sportsbooks paid nothing to the State in \V{tri_notax_n} of \V{tri_rows} months (\V{tri_notax_pct}\%), commercial ones in \V{com_notax_n} of \V{com_rows} (\V{com_notax_pct}\%), as I expected. Figure~\ref{fig:notax} adds time. For tribal sportsbooks the share fell from \V{tri_2021_notax_pct}\% in 2021 (\V{tri_2021_notax_n} of \V{tri_2021_rows} months) to \V{tri_2026_notax_pct}\% in 2026 (\V{tri_2026_notax_n} of \V{tri_2026_rows}), with a bump back to \V{tri_2024_notax_pct}\% in 2024 (\V{tri_2024_notax_n} of \V{tri_2024_rows}). For the commercial sportsbooks it swung: \V{com_2022_notax_round}\% in 2022 (\V{com_2022_notax_n} of \V{com_2022_rows} months), \V{com_2024_notax_pct}\% in 2024 (\V{com_2024_notax_n} of \V{com_2024_rows} months), \V{com_2025_notax_pct}\% in 2025 (\V{com_2025_notax_n} of \V{com_2025_rows}) and \V{com_2026_notax_round}\% in 2026 (\V{com_2026_notax_n} of \V{com_2026_rows}) (these shares rest on \V{n_commercial} commercial sportsbooks). The 2026 figures cover January to October. I expected the share to rise. Table~\ref{tab:notax} in Appendix~D gives every count.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.72\linewidth]{figures/fig09_no_tax_by_year_and_type.pdf}
-\caption{Share of sportsbook-months with no state tax paid, by year and operator type (sub-question 9). Source: Michigan Gaming Control Board; \V{rows_final} sportsbook-months.}\label{fig:notax}
+\caption{Share of sportsbook-months with no state tax paid, by year and operator type (sub-question 9). The commercial shares rest on \V{n_commercial} sportsbooks. Source: Michigan Gaming Control Board; \V{rows_final} sportsbook-months.}\label{fig:notax}
 \end{figure}
 
 \subsection*{Do the unusual months change the picture? (sub-question 11)}
@@ -62,12 +62,16 @@ Leaving out the \V{lump_months} lump-deduction months and the \V{first_months} f
 
 \subsection*{Which variables move together? (sub-question 12)}
 
-Figure~\ref{fig:heatmap} is the correlation matrix of the two targets and the variables around them. Among things known before a month starts, free play per \$100 is most closely related to its own value the month before (\V{r_fp_prior}, \V{r_fp_prior_rows} months) and then to months active (\V{r_fp_months}). Paying no tax is most closely related to paying none the month before (\V{r_nt_prior}, \V{r_nt_prior_rows} months), to the size of the previous month (\V{r_nt_priorsize}) and to operator type (\V{r_nt_commercial} for commercial). My guess was that size would matter most for free play; its correlation is \V{r_fp_size}. Table~\ref{tab:corr} in Appendix~D lists the correlations with each target.
+Figure~\ref{fig:heatmap} is the correlation matrix of every numeric variable in the cleaned data. Variables \V{hm_same_first} to \V{hm_same_last} are the month's own amounts, which are not known before the month starts, so they cannot be used to predict it. Among things known before a month starts, free play per \$100 is most closely related to its own value the month before (\V{r_fp_prior}, \V{r_fp_prior_rows} months) and then to months active (\V{r_fp_months}). Paying no tax is most closely related to paying none the month before (\V{r_nt_prior}, \V{r_nt_prior_rows} months), to the size of the previous month (\V{r_nt_priorsize}) and to operator type (\V{r_nt_commercial} for commercial). My guess was that size would matter most for free play; its correlation is \V{r_fp_size}. Table~\ref{tab:corr} in Appendix~D lists the correlations with each target.
 
 The lump-deduction flag has the highest correlation with free play per \$100 of all (\V{r_fp_lump}), but it is built from the same month's deduction, so it is another version of the target and cannot be used to predict it. A correlation shows that two things move together in a straight line. It does not show that one causes the other.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\linewidth]{figures/fig12_correlation_heatmap.pdf}
-\caption{Correlation matrix of the two targets and related variables (sub-question 12). Source: Michigan Gaming Control Board; \V{m1_rows} to \V{rows_final} sportsbook-months per pair.}\label{fig:heatmap}
+\includegraphics[width=0.85\linewidth]{figures/fig12_correlation_heatmap.pdf}
+\caption{Correlation matrix of every numeric variable (sub-question 12). Variables \V{hm_tgt_first} and \V{hm_tgt_last} are the targets, \V{hm_before_first} to \V{hm_before_last} are known before the month starts and \V{hm_same_first} to \V{hm_same_last} are the month's own amounts. Source: Michigan Gaming Control Board; \V{hm_rows_min} to \V{hm_rows_max} sportsbook-months per pair.}\label{fig:heatmap}
 \end{figure}
+
+\subsection*{Do other explanations account for the findings?}
+
+For each main finding I listed the strongest other explanations and ran one check on the data for each; Table~\ref{tab:alt} in Appendix~D gives all \V{alt_checks_n}. Most findings hold; two need a qualifier. Appendix~D sets out what each check showed.

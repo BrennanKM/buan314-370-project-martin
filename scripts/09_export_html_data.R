@@ -42,11 +42,15 @@ e9 <- tb("eda_09_no_tax_by_year_and_type"); e10 <- tb("eda_10_free_play_by_age_a
 fig09 <- lapply(seq_len(nrow(e9)), function(i) list(year = e9$Year[i], type = e9[["Operator type"]][i], months = e9[["Months (rows)"]][i], no_tax = e9[["Months with no state tax paid"]][i], share = e9[["Share with no state tax paid (percent)"]][i]))
 fig10 <- lapply(seq_len(nrow(e10)), function(i) list(type = e10[["Operator type"]][i], band = e10[[2]][i], months = e10[["Months with a value"]][i], q1 = e10[["Lower quartile"]][i], median = e10[["Median free play per $100 wagered"]][i], q3 = e10[["Upper quartile"]][i]))
 
-# Figure 12: the 12 variables of the prototype, with the rows used for each pair
-hm <- c(free_play_per_100 = "Free play per $100 wagered", paid_no_tax = "Paid no state tax (1 = yes)", prior_free_play_per_100 = "Prior month: free play per $100",
-        prior_paid_no_tax = "Prior month: paid no tax (1 = yes)", prior_kept_per_100 = "Prior month: kept per $100", prior_log10_handle = "Prior month: size (log10 dollars wagered)",
-        kept_per_100 = "Kept per $100 wagered", log10_handle = "Size (log10 dollars wagered)", months_active = "Months active", commercial = "Commercial operator (1 = yes)",
-        first_active_month = "First active month (1 = yes)", lump_deduction = "Lump deduction (1 = yes)")
+# Figure 12: all 19 numeric variables, in the prototype's order (scripts/05_eda.R), with the rows used for each pair
+hm <- c(free_play_per_100 = "Free play per $100 wagered", paid_no_tax = "Paid no state tax (1 = yes)",
+        prior_free_play_per_100 = "Prior month: free play per $100", prior_paid_no_tax = "Prior month: paid no tax (1 = yes)",
+        prior_kept_per_100 = "Prior month: kept per $100", prior_log10_handle = "Prior month: size (log10 dollars wagered)",
+        months_active = "Months active", commercial = "Commercial operator (1 = yes)", first_active_month = "First active month (1 = yes)",
+        year = "Year", month = "Month of the year (1 to 12)",
+        handle = "Dollars wagered", gross_receipts = "Gross receipts", adjusted_gross_receipts = "Adjusted gross receipts",
+        state_tax_or_payment = "State tax or payment", free_play_deduction = "Free play deducted (dollars)",
+        kept_per_100 = "Kept per $100 wagered", log10_handle = "Size (log10 dollars wagered)", lump_deduction = "Lump deduction (1 = yes)")
 X <- d[names(hm)]
 cmat <- suppressWarnings(cor(X, use = "pairwise.complete.obs"))   # undefined for a first month against a prior-month variable; shown as n/a
 nmat <- crossprod(!is.na(as.matrix(X)))
@@ -66,7 +70,8 @@ m2bins <- lapply(sort(unique(bin2)), function(b) list(lower = round(b * 0.05, 2)
 num <- tb("report_numbers"); titles <- read.csv(file.path("documentation", "figure_titles.csv"), stringsAsFactors = FALSE)
 page <- list(numbers = as.list(setNames(num$value, num$key)), titles = as.list(setNames(titles$title, titles$figure)),
              palette = fromJSON(file.path("output", "palette.json")), operators = op_tbl, rows = rows, fig01 = fig01, fig09 = fig09, fig10 = fig10, fig12 = fig12,
-             m1 = m1pts, m2 = list(rows = length(p2), bins = m2bins))
+             m1 = m1pts, m2 = list(rows = length(p2), bins = m2bins),
+             alt = read.csv(file.path("output", "tables", "eda_15b_alternative_checks_display.csv"), stringsAsFactors = FALSE))
 json <- toJSON(page, auto_unbox = TRUE, dataframe = "columns", digits = NA, na = "null")
 json <- gsub("</", "<\\/", json, fixed = TRUE)
 writeLines(json, file.path("output", "page_data.json"))

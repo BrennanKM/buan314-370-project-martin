@@ -138,6 +138,11 @@ add("r_fp_months", d2(cr("Free play", "Months active")), f, "free play, months a
 add("r_fp_commercial", d2(cr("Free play", "Commercial operator (1 = yes)")), f, "free play, commercial operator")
 add("r_nt_prior", d2(cr("Paid no", "Prior month: paid no tax (1 = yes)")), f, "paid no tax, prior month: paid no tax"); add("r_nt_prior_rows", cr("Paid no", "Prior month: paid no tax (1 = yes)", "Rows used"), f, "same pair, rows used")
 add("r_nt_priorsize", d2(cr("Paid no", "Prior month: size (log10 dollars wagered)")), f, "paid no tax, prior month: size"); add("r_nt_commercial", d2(cr("Paid no", "Commercial operator (1 = yes)")), f, "paid no tax, commercial operator")
+e12f <- tb("eda_12f_rows_used_per_pair"); f12f <- "output/tables/eda_12f_rows_used_per_pair.csv"; nn12 <- data.matrix(e12f[, -1])
+g12 <- tb("eda_12g_heatmap_order"); f12g <- "output/tables/eda_12g_heatmap_order.csv"
+for (gr in list(c("Target", "hm_tgt"), c("Known before the month starts", "hm_before"), c("The month's own amounts", "hm_same"))) {
+  nums <- g12$Number[g12$Group == gr[1]]; add(paste0(gr[2], "_first"), min(nums), f12g, paste0(gr[1], ", first number")); add(paste0(gr[2], "_last"), max(nums), f12g, paste0(gr[1], ", last number")) }
+add("hm_rows_min", i0(min(nn12)), f12f, "smallest count in the matrix"); add("hm_rows_max", i0(max(nn12)), f12f, "largest count in the matrix")
 add("r_nt_months", d2(cr("Paid no", "Months active")), f, "paid no tax, months active"); add("r_nt_fp", d2(cr("Paid no", "Free play per $100 wagered")), f, "paid no tax, free play per $100")
 
 # ---- Models ----
@@ -187,6 +192,25 @@ for (k in seq_len(nrow(e))) { add(paste0("ntop", k, "_n"), e[["Months with no st
   add(paste0("ntop", k, "_rows"), e[["Months (rows)"]][k], f, paste0("row ", k, " (", e$Operator[k], "), months (rows)"))
   add(paste0("ntop", k, "_pct"), d2(e[["Share with no state tax paid (percent)"]][k]), f, paste0("row ", k, " (", e$Operator[k], "), share")) }
 add("ntop_majority", sum(e[["Share with no state tax paid (percent)"]] > 50), f, "number of sportsbooks with a share above 50 percent")
+# ---- Checks of other explanations (scripts/05b_alternative_checks.R, added 2026-12-12, D-039) ----
+alt <- tb("eda_15_alternative_checks"); fa <- "output/tables/eda_15_alternative_checks.csv"
+fmt_alt <- function(v, measure) { x <- suppressWarnings(as.numeric(v)); if (is.na(x)) return(NA)
+  if (grepl("^Share", measure)) d2(x) else if (grepl("correlation", measure, ignore.case = TRUE)) d2(x) else if (grepl("dollars", measure)) d2(x) else i0(x) }
+for (i in seq_len(nrow(alt))) {
+  m <- alt$Measure[i]
+  for (col in list(c("As published", "pub"), c("Under the check", "chk"))) { v <- fmt_alt(alt[[col[1]]][i], m); if (!is.na(v)) add(sprintf("alt%d_%s", i, col[2]), v, fa, sprintf("row %d, %s", i, col[1])) }
+  for (col in list(c("Rows behind it", "pubn"), c("Rows under the check", "chkn"))) { v <- suppressWarnings(as.numeric(alt[[col[1]]][i])); if (!is.na(v)) add(sprintf("alt%d_%s", i, col[2]), i0(v), fa, sprintf("row %d, %s", i, col[1])) }
+  k <- regmatches(alt$`Under the check`[i], regexec("^([0-9]+) of ([0-9]+)$", alt$`Under the check`[i]))[[1]]
+  if (length(k) == 3) { add(sprintf("alt%d_k", i), k[2], fa, sprintf("row %d, Under the check (first number)", i)); add(sprintf("alt%d_of", i), k[3], fa, sprintf("row %d, Under the check (second number)", i)) }
+}
+num_in <- function(x, pattern) as.integer(sub(pattern, "\\1", x[grepl(pattern, x)][1]))
+add("alt_n_ops", num_in(alt$Check, ".*all ([0-9]+) operators.*"), fa, "Check text: all N operators")
+add("alt_full_months", num_in(alt$Note, "^([0-9]+) months qualify.*"), fa, "Note: N months qualify")
+add("alt_all6_ops", num_in(alt$Check, "^Only the ([0-9]+) tribal operators.*"), fa, "Check text: only the N tribal operators")
+add("alt_late_ops", num_in(alt$Check, ".*after 2021 \\(([0-9]+) operators?\\).*"), fa, "Check text: started after 2021 (N operators)")
+add("alt_checks_n", nrow(alt), fa, "number of rows")
+add("alt5_count", i0(round(as.numeric(alt$`Under the check`[5]) * as.numeric(alt$`Rows under the check`[5]) / 100)), fa, "row 5: share x rows / 100 (months at $10 or more, largest size band)")
+
 e <- tb("eda_14_free_play_share_of_gross_receipts"); f <- "output/tables/eda_14_free_play_share_of_gross_receipts.csv"
 for (r in 1:3) { p <- c("gr_all", "gr_com", "gr_tri")[r]
   add(paste0(p, "_months"), i0(e[["Months with positive gross receipts"]][r]), f, paste0(e$Group[r], ", months with positive gross receipts"))
@@ -226,7 +250,8 @@ for (x in list(c("def_cutoff", "0.5", "the cutoff the course sets for the linear
                c("def_fp_mid", "5", "threshold used in eda_01_free_play_spread.csv"), c("def_fp_high", "10", "threshold used in eda_01_free_play_spread.csv"),
                c("def_frame", "20", "frame of figure 4 and last bar of figure 1 (scripts/06_figures.R)"),
                c("def_big_miss", "10", "error band used in model1_error_summary.csv"), c("n_columns", "28", "documentation/codebook.md: one row per variable"),
-               c("tax_rate", "8.4", "documentation/codebook.md, state_tax_or_payment (MCL 432.414)"), c("tax_rate_state_commercial", "5.88", "documentation/codebook.md, operator_type (label of the tax column)")))
+               c("tax_rate", "8.4", "documentation/codebook.md, state_tax_or_payment (MCL 432.414)"), c("tax_rate_state_commercial", "5.88", "documentation/codebook.md, operator_type (label of the tax column)"),
+               c("tax_share_state_commercial", "70", "documentation/codebook.md, operator_type: workbook note, commercial operators pay 70% to the State"), c("tax_share_detroit", "30", "documentation/codebook.md, operator_type: workbook note, 30% to the City of Detroit")))
   add(x[1], x[2], "definition", x[3])
 
 num <- bind_rows(N)
@@ -249,10 +274,13 @@ tex_table <- function(df, file, align, head = names(df)) {
   writeLines(c("% Written by scripts/08_report_numbers.R from output/tables. Do not edit by hand.", paste0("\\begin{tabular}{", ragged(align), "}"), "\\toprule",
                paste0(paste(esc(head), collapse = " & "), " \\\\"), "\\midrule", body, "\\bottomrule", "\\end{tabular}"), file.path("report", "static", "tables", file))
 }
-long_table <- function(df, file, align, head = names(df)) {
+long_table <- function(df, file, align, head = names(df), caption, label) {
   body <- apply(df, 1, function(r) paste0(paste(esc(trimws(as.character(r))), collapse = " & "), " \\\\"))
   hl <- paste0(paste(sprintf("\\textbf{%s}", esc(head)), collapse = " & "), " \\\\")
-  writeLines(c("% Written by scripts/08_report_numbers.R. Do not edit by hand.", paste0("\\begin{longtable}{", ragged(align), "}"), "\\toprule", hl, "\\midrule", "\\endhead", "\\bottomrule", "\\endfoot", body, "\\end{longtable}"),
+  # Numbered caption on the first page; "continued" on later pages (does not take a new number)
+  writeLines(c("% Written by scripts/08_report_numbers.R. Do not edit by hand.", paste0("\\begin{longtable}{", ragged(align), "}"),
+               paste0("\\caption{", caption, "}\\label{", label, "}\\\\"), "\\toprule", hl, "\\midrule", "\\endfirsthead",
+               "\\caption[]{(continued)}\\\\", "\\toprule", hl, "\\midrule", "\\endhead", "\\bottomrule", "\\endfoot", body, "\\end{longtable}"),
              file.path("report", "static", "tables", file))
 }
 # Codebook rows (the codebook is itself written by 03b_codebook.R from the processed data)
@@ -262,10 +290,23 @@ cb$Label <- gsub("\\*\\*", "", cb$Label)
 if (nrow(cb) != 28) stop("Expected 28 codebook rows, found ", nrow(cb))
 key_vars <- c("operator", "operator_type", "month_date", "handle", "gross_receipts", "adjusted_gross_receipts", "state_tax_or_payment", "free_play_per_100", "paid_no_tax", "months_active", "lump_deduction", "first_active_month")
 kv <- cb[match(key_vars, cb$Name), c("Name", "Label", "Units")]
-tex_table(kv, "key_variables.tex", "@{}p{0.24\\linewidth}p{0.50\\linewidth}p{0.20\\linewidth}@{}", c("Variable", "What it is", "Units"))
-long_table(cb, "codebook.tex", "@{}p{0.22\\linewidth}p{0.33\\linewidth}p{0.10\\linewidth}p{0.13\\linewidth}p{0.10\\linewidth}@{}")
-wl <- ws %>% transmute(Step = step, `What changed` = what_changed, Why = why, Before = i0(rows_before), After = i0(rows_after))
-long_table(wl, "wrangling_log.tex", "@{}p{0.05\\linewidth}p{0.38\\linewidth}p{0.31\\linewidth}rr@{}")
+tex_table(kv, "key_variables.tex", "@{}p{0.24\\linewidth}p{0.50\\linewidth}p{0.20\\linewidth}@{}", c("Name in the data", "What it is", "Units"))
+long_table(cb, "codebook.tex", "@{}p{0.22\\linewidth}p{0.33\\linewidth}p{0.10\\linewidth}p{0.13\\linewidth}p{0.10\\linewidth}@{}",
+           caption = "Codebook: one row per variable in the cleaned data. Missing is the share and count of rows with no value. Source: the project codebook, written by script from the cleaned data.", label = "tab:codebook")
+wl <- ws %>% transmute(Order = as.character(seq_len(n())), Decision = step, `What changed` = what_changed, Why = why, Before = i0(rows_before), After = i0(rows_after))
+long_table(wl, "wrangling_log.tex", "@{}p{0.06\\linewidth}p{0.09\\linewidth}p{0.31\\linewidth}p{0.26\\linewidth}rr@{}",
+           caption = "Wrangling log: every cleaning step in the order it ran (Order), with the number of the cleaning decision it carries out (Decision), its reason and the row count before and after. Source: the project wrangling log.", label = "tab:wrangling")
+
+# Checks of other explanations (Appendix D)
+show_val <- function(v, n, measure) { x <- fmt_alt(v, measure); paste0(ifelse(is.na(x), v, x), ifelse(is.na(n) | n == "", "", paste0(" (", i0(n), ")"))) }
+at <- data.frame(Finding = alt$Finding, Check = alt$Check, Measure = alt$Measure,
+                 Published = ifelse(alt$`As published` == "" | is.na(alt$`As published`), "", mapply(show_val, alt$`As published`, alt$`Rows behind it`, alt$Measure)),
+                 Checked = paste0(mapply(show_val, alt$`Under the check`, alt$`Rows under the check`, alt$Measure), ifelse(alt$`Fewer than 30 rows` == "yes", " *", "")),
+                 Note = ifelse(is.na(alt$Note), "", alt$Note), stringsAsFactors = FALSE)
+write.csv(at, file.path("output", "tables", "eda_15b_alternative_checks_display.csv"), row.names = FALSE)   # the same table for the web page
+long_table(at, "alternative_checks.tex", "@{}p{0.08\\linewidth}p{0.18\\linewidth}p{0.15\\linewidth}p{0.13\\linewidth}p{0.13\\linewidth}p{0.19\\linewidth}@{}",
+           head = c("Finding", "Check", "Measure", "As published (rows)", "Under the check (rows)", "Note"),
+           caption = "Checks of other explanations for the main findings. Each row is one check run on the cleaned data; the number in brackets is the rows behind the value. * marks a value resting on fewer than 30 rows. Source: output/tables/eda\\_15\\_alternative\\_checks.", label = "tab:alt")
 tex_table(ws %>% filter(step %in% c("1", "2", "3", "4", "5")) %>% transmute(Step = step, `What was done` = sub("\\s*\\(.*$", "", what_changed), `Rows before` = i0(rows_before), `Rows after` = i0(rows_after)),
           "row_accounting.tex", "@{}p{0.07\\linewidth}p{0.61\\linewidth}rr@{}")
 e3 <- tb("eda_03_size_by_operator"); e4 <- tb("eda_04_free_play_by_operator")

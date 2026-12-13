@@ -1,5 +1,6 @@
 // build_slides.js
-// Builds the slide deck for the recorded talk: presentation/free_play_slides_martin.pptx
+// Builds the slide deck: presentation/free_play_slides_martin.pptx (a supporting file since the
+// recorded talk was dropped by the instructor, D-038)
 //
 // Rules this file follows (course Part 12):
 // - Slides carry the figures and very few words. No code on any slide.
@@ -95,7 +96,7 @@ s.addText("Brennan Martin  ·  BUAN 314-370, University of San Diego  ·  Fall 2
 // ---- 2. the decision and why it matters ----
 s = pres.addSlide({ masterName: "Finding", sectionTitle: "The decision" });
 s.addText("Give away enough free bets, and a sportsbook owes the State nothing", { placeholder: "title" });
-[[n("tax_rate") + "%", "tax or payment on what is left after free play is subtracted", INK],
+[[n("tax_rate") + "%", "tax on what is left after free play is subtracted (Detroit casinos: " + n("tax_rate_state_commercial") + "% of it to the State)", INK],
  [n("notax_pct") + "%", "of sportsbook-months ended with no state tax paid", VERMILLION],
  ["$" + n("total_wagered_billion") + " billion", "wagered online, January 2021 to October 2026", BLUE]].forEach((c, i) => {
   const x = MX + i * 4.1; card(s, x, 2.1, 3.8, 3.2);
@@ -165,7 +166,7 @@ figureSlide("Findings", "Tribal months with no tax fell from " + n("tri_2021_not
 
 // ---- 11 to 13. models ----
 pres.addSection({ title: "Models" });
-figureSlide("Models", "Last month is the best clue to this month", "fig12_correlation_heatmap", 6.5, 6.3,
+figureSlide("Models", "Last month is the best clue to this month", "fig12_correlation_heatmap", 6.5, 7.8,
   [[n("r_fp_prior"), "free play per $100 with its value the month before", BLUE], [n("r_nt_prior"), "paying no tax with paying none the month before", VERMILLION]]);
 figureSlide("Models", "Model 1 misses free play by $" + n("m1_rmse") + " on a median of $" + n("fp_median"), "fig_m1_predicted_vs_actual", 6.5, 6.2,
   [[n("m1_r2_pct") + "%", "of the differences accounted for", BLUE], ["$" + n("m1_rmse"), "typical miss, judged on the months it was fitted to", VERMILLION]]);
@@ -173,11 +174,11 @@ s = figureSlide("Models", "Model 2 calls " + n("m2_correct_pct") + "% of months,
   [[n("m2_correct_pct") + "%", "right at the " + n("def_cutoff") + " cutoff; always guessing \"paid tax\" gets " + n("m2_baseline_pct") + "%", VERMILLION],
    [n("m2_same_calls"), "of " + n("m2_rows") + " calls equal last month's status; size and type set the order", ORANGE]]);
 
-// ---- 14. live look ----
-pres.addSection({ title: "Live look" });
-s = pres.addSlide({ masterName: "Opening", sectionTitle: "Live look" });
-s.addText("Live: one question, answered in the explorer", { placeholder: "title" });
-s.addText("How much free play did tribal sportsbooks deduct in 2021?\nbrennankm.github.io/buan314-370-project-martin", { placeholder: "body" });
+// ---- 14. the interactive report (no live talk since D-038, so this slide points the reader to it) ----
+pres.addSection({ title: "Interactive report" });
+s = pres.addSlide({ masterName: "Opening", sectionTitle: "Interactive report" });
+s.addText("The interactive report lets the Board ask its own questions", { placeholder: "title" });
+s.addText("For example: how much free play did tribal sportsbooks deduct in 2021?\nbrennankm.github.io/buan314-370-project-martin", { placeholder: "body" });
 
 // ---- 15 to 17. recommendation, limits, postmortem ----
 pres.addSection({ title: "What to do" });

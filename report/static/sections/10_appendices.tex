@@ -1,6 +1,6 @@
 \section{Codebook}
 
-One row per variable in the cleaned data (\V{rows_final} rows, \V{n_columns} columns). The complete codebook, with allowed values, observed ranges, where each variable comes from and how it was transformed, is \nolinkurl{documentation/codebook.md} in the repository.
+Table~\ref{tab:codebook} has one row per variable in the cleaned data (\V{rows_final} rows, \V{n_columns} columns). The complete codebook, with allowed values, observed ranges, where each variable comes from and how it was transformed, is \nolinkurl{documentation/codebook.md} in the repository.
 
 {\footnotesize
 \input{tables/codebook}
@@ -8,7 +8,7 @@ One row per variable in the cleaned data (\V{rows_final} rows, \V{n_columns} col
 
 \section{Wrangling log}
 
-Every cleaning step in the order it ran, with the reason and the row count before and after. Steps 16a and 16b are the two parts of step 16.
+Table~\ref{tab:wrangling} lists every cleaning step in the order it ran, with the reason and the row count before and after. The steps are numbered by the cleaning decision they carry out, which is why the decision numbers are not in order; decisions 16a and 16b are the two parts of decision 16.
 
 {\footnotesize
 \input{tables/wrangling_log}
@@ -30,7 +30,7 @@ This project was carried out with an AI coding assistant, Claude Code (models Cl
 
 \section{Detail tables}
 
-The tables behind Figures~\ref{fig:share}, \ref{fig:operators}, \ref{fig:notax} and \ref{fig:heatmap}, referred to in Section~\ref{sec:eda}, and three that answer the final problem statements: free play by year, months with no tax by sportsbook, and the review list for the coming month.
+The tables behind Figures~\ref{fig:share}, \ref{fig:operators}, \ref{fig:notax} and \ref{fig:heatmap}, referred to in Section~\ref{sec:eda}, and three that answer the final problem statements: free play by year, months with no tax by sportsbook, and the review list for the coming month. The last table lists every check of other explanations run for Section~\ref{sec:eda}.
 
 \begin{table}[H]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -67,3 +67,21 @@ The tables behind Figures~\ref{fig:share}, \ref{fig:operators}, \ref{fig:notax} 
 \caption{Correlation of each target with the variables known before the month starts. Source: output/tables/\allowbreak eda\_12c.}\label{tab:corr}
 \input{tables/correlations_known}
 \end{table}
+
+\subsection*{What the checks of other explanations showed}
+
+The long tail of free play is partly late claims and small months. Leaving out the flagged months lowers the share at \$10 or more per \$100 from \V{alt1_pub}\% (\V{alt1_pubn} months) to \V{alt1_chk}\% (\V{alt1_chkn}). Months under \$1 million wagered reach \$10 or more in \V{alt2_chk}\% of \V{alt2_chkn} months; months of \$100 million or more never do (\V{alt5_count} of \V{alt5_chkn}).
+
+The three largest brands' share holds: \V{alt7_chk}\% over the \V{alt_full_months} months in which all \V{alt_n_ops} sportsbooks took wagers.
+
+Which smaller sportsbook deducts the most depends on the measure. Dividing total deductions by total dollars wagered puts Little Traverse Bay Bands first; without flagged months Lac Vieux Desert stays first but BetMGM (MGM Grand Detroit) moves to second. FanDuel and DraftKings stay in the middle or below under every measure.
+
+The fall in tribal no-tax months holds for the \V{alt_all6_ops} tribal sportsbooks that took wagers in all six years (\V{alt12_chk}\% of \V{alt12_chkn} months in 2021, \V{alt13_chk}\% of \V{alt13_chkn} in 2026) and within each size band, though four of those six shares rest on fewer than \V{def_small_group} months.
+
+The drop in free play with age holds for each sportsbook on its own: all \V{alt25_of} tribal sportsbooks with months in both bands deducted less after four years than in their first six months. Without flagged months the first-six-months median is \$\V{alt23_chk} (\V{alt23_chkn} months) instead of \$\V{alt23_pub}. Only \V{alt_late_ops} tribal sportsbook started after 2021, so age still cannot be told apart from calendar time.
+
+Each target's tie to its own month before is not just lasting differences between sportsbooks or a shared drift over the years: within each sportsbook the correlations are \V{alt26_chk} and \V{alt30_chk}, within each year \V{alt27_chk} and \V{alt31_chk}. One check cannot be run on these data: whether dollars wagered include free bets, which needs the Board's definition. The data gate reported \V{alt33_chk} for paying no tax and paying none the month before because it counted a month as `no tax' when adjusted receipts were zero or below; with the tax column itself, as used here, the figure is \V{r_nt_prior}.
+
+{\footnotesize
+\input{tables/alternative_checks}
+}

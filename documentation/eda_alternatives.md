@@ -1,6 +1,6 @@
 # Alternative explanations for the six findings
 
-Course Prompt 6.3, run on 2026-11-24 by the AI assistant. The prompt is meant to challenge Brennan's own interpretation. Under decision D-024 the six findings are still the assistant's drafts (`process/assistant_drafts.md`, section B), so this list challenges those drafts; it is run again on his wording if he changes it. For each finding: the three strongest other explanations for the pattern and one check on this data that would tell them apart. **No check has been run.** They are run only if Brennan asks.
+Course Prompt 6.3, run on 2026-11-24 by the AI assistant. The prompt is meant to challenge Brennan's own interpretation. Under decision D-024 the six findings are still the assistant's drafts (`process/assistant_drafts.md`, section B), so this list challenges those drafts; it is run again on his wording if he changes it. For each finding: the three strongest other explanations for the pattern and one check on this data that would tell them apart. **Update 2026-12-12 (D-039):** every check in the table below that this data allows has been run by `scripts/05b_alternative_checks.R`; the results, with the rows behind each, are in `output/tables/eda_15_alternative_checks.csv` (32 checks) and in report Section 4 and Appendix D. The one check that cannot be run here is what "Total Handle" includes, which needs the Board's definition.
 
 | Finding (draft) | Another explanation | Kind | A check on this data that would tell them apart |
 |---|---|---|---|

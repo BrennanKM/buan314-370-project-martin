@@ -37,6 +37,7 @@ share_bottom9 = 5.70
 share_top3_round = 77
 share_top3_total = 77.22
 tax_rate = 8.4
+tax_rate_state_commercial = 5.88
 total_wagered_billion = 28.0
 tri_2021_notax_pct = 73.95
 tri_2021_notax_round = 74

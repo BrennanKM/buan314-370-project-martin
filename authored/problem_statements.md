@@ -1,6 +1,6 @@
 # Problem statements
 
-Brennan Martin's final problem statements. **How this text was made (decision D-035, 2026-12-07):** the AI assistant proposed the wording; Brennan read each statement, checked it, and approved it (questions log Q-112 to Q-114). The content decisions behind them (decision-maker, targets, what the estimates are for, who sets the cap, the objective and the constraints) are his from 2026-11-23. Other files copy these word for word.
+Brennan Martin's final problem statements. **How this text was made (decision D-035, 2026-12-07):** the AI assistant proposed the wording; Brennan read each statement, checked it, and approved it (questions log Q-112 to Q-114). The content decisions behind them (decision-maker, targets, what the estimates are for, who sets the cap, the objective and the constraints) are his from 2026-11-23. Other files copy these word for word. On 2026-12-12 the predictive statement's "for each of Michigan's 15 licensed online sportsbooks" was corrected to "for each licensed online sportsbook that reported the month before", because three operators stopped (approved by Brennan, Q-163).
 
 ## Descriptive: what happened?
 
@@ -8,7 +8,7 @@ The Michigan Gaming Control Board needs to see the median free play deducted per
 
 ## Predictive: what could happen?
 
-As soon as each sportsbook's previous month is reported, the Board wants two estimates for each of Michigan's 15 licensed online sportsbooks for the current month, using only earlier months: the free play it will deduct per $100 wagered (in dollars), and whether it will pay no state tax or payment (yes or no), so that staff review first every sportsbook with a predicted probability of no tax of 0.5 or more, highest first.
+As soon as each sportsbook's previous month is reported, the Board wants two estimates for each licensed online sportsbook that reported the month before, for the current month, using only earlier months: the free play it will deduct per $100 wagered (in dollars), and whether it will pay no state tax or payment (yes or no), so that staff review first every sportsbook with a predicted probability of no tax of 0.5 or more, highest first.
 
 ## Prescriptive: what should be done?
 

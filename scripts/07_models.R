@@ -115,22 +115,29 @@ u1$Operator_type <- u1$operator_type
 lim <- range(c(u1$predicted, u1$free_play_per_100))
 g1 <- ggplot(u1, aes(predicted, free_play_per_100, colour = Operator_type)) +
   geom_abline(slope = 1, intercept = 0, colour = "#555555", linetype = "dashed") + geom_point(alpha = 0.55, size = 1.3) +
-  scale_colour_manual(values = project_colors$operator_type, name = "Operator type") + coord_equal(xlim = lim, ylim = lim) +
+  scale_colour_manual(values = project_colors$operator_type, labels = c(commercial = "Commercial (Detroit casino)", tribal = "Tribal"), name = "Operator type") + coord_equal(xlim = lim, ylim = lim) +
+  scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 1), breaks = c(0, 1, 2, 5, 10, 20, 50, 100)) +
+  scale_y_continuous(trans = scales::pseudo_log_trans(sigma = 1), breaks = c(0, 1, 2, 5, 10, 20, 50, 100)) +
   labs(title = wrap_title(fig_title("fig_m1_predicted_vs_actual"), 52),   # the square frame leaves less room than 6.5 inches
-        subtitle = "Dashed line: prediction equals actual",
+        subtitle = wrap_text("Dashed line: prediction equals actual. Both axes are stretched at the low end so the crowded months can be seen", 62),
        x = "Predicted free play per $100 wagered (dollars)", y = "Actual free play per $100 wagered (dollars)", caption = caption_source(nrow(u1), "In-sample: fit is measured on the rows used to fit.", width = 80)) + theme_project()
 save_figure(g1, "fig_m1_predicted_vs_actual", height_in = 6.2)
 g2 <- ggplot(u1, aes(predicted, error, colour = Operator_type)) + geom_hline(yintercept = 0, colour = "#555555", linetype = "dashed") + geom_point(alpha = 0.55, size = 1.3) +
-  scale_colour_manual(values = project_colors$operator_type, name = "Operator type") +
+  scale_colour_manual(values = project_colors$operator_type, labels = c(commercial = "Commercial (Detroit casino)", tribal = "Tribal"), name = "Operator type") +
   labs(title = wrap_title(fig_title("fig_m1_errors_vs_predicted")), subtitle = wrap_text(sprintf("Error = actual minus predicted. %d months came in more than $10 above the prediction, %d more than $10 below", big_under, big_over), 80),
        x = "Predicted free play per $100 wagered (dollars)", y = "Prediction error\n(dollars per $100 wagered)", caption = caption_source(nrow(u1), "In-sample: fit is measured on the rows used to fit.")) + theme_project()
 save_figure(g2, "fig_m1_errors_vs_predicted", height_in = 4.7)
 u2$predicted <- p2; u2$Actual <- factor(ifelse(u2$paid_no_tax == 1, "Paid no tax", "Paid tax"), levels = c("Paid no tax", "Paid tax"))
-g3 <- ggplot(u2, aes(predicted, fill = Actual)) + annotate("rect", xmin = -Inf, xmax = 0, ymin = -Inf, ymax = Inf, fill = "#F2F2F2") + annotate("rect", xmin = 1, xmax = Inf, ymin = -Inf, ymax = Inf, fill = "#F2F2F2") +
+out_lab <- u2 %>% group_by(Actual) %>% summarise(below = sum(predicted < 0), above = sum(predicted > 1), .groups = "drop")
+out_lab <- rbind(data.frame(Actual = out_lab$Actual, x = 0, hj = 1.08, label = sprintf("%d below 0", out_lab$below)),
+                 data.frame(Actual = out_lab$Actual, x = 1, hj = -0.08, label = sprintf("%d above 1", out_lab$above)))
+g3 <- ggplot(u2, aes(predicted, fill = Actual)) + geom_vline(xintercept = c(0, 1), colour = "#999999", linewidth = 0.3) +
   geom_histogram(binwidth = 0.05, boundary = 0, colour = "white", linewidth = 0.2) + geom_vline(xintercept = 0.5, linetype = "dashed", colour = "#555555") +
+  geom_text(data = out_lab, aes(x = x, y = Inf, label = label, hjust = hj), vjust = 1.4, size = 2.8, colour = "#333333", inherit.aes = FALSE) +
   facet_wrap(~ Actual, ncol = 1) + scale_fill_manual(values = project_colors$paid_no_tax, guide = "none") +
-  labs(title = wrap_title(fig_title("fig_m2_predicted_probability")), subtitle = "Dashed line: the 0.5 cutoff. Shaded: predictions below 0 or above 1",
-       x = "Predicted probability of paying no state tax", y = "Operator-months", caption = caption_source(nrow(u2), "In-sample: fit is measured on the rows used to fit.")) + theme_project()
+  scale_x_continuous(breaks = seq(0, 1, 0.25)) + coord_cartesian(xlim = c(-0.3, 1.3)) +
+  labs(title = wrap_title(fig_title("fig_m2_predicted_probability")), subtitle = "Dashed line: the 0.5 cutoff. Solid grey lines: 0 and 1; the counts give the predictions beyond them",
+       x = "Predicted probability of paying no state tax", y = "Sportsbook-months", caption = caption_source(nrow(u2), "In-sample: fit is measured on the rows used to fit.")) + theme_project()
 save_figure(g3, "fig_m2_predicted_probability", height_in = 5)
 
 # ---- Scenario predictions (course Prompt 8.4) ----

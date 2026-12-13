@@ -115,6 +115,8 @@ check("fig09", "Share with no state tax paid, each year and type (percent)", rou
 check("fig09", "Months behind each point", s9$months[m9], t9[["Months (rows)"]])
 s9$nudge <- ifelse(s9$operator_type == "tribal", 6, -6)
 s9$nudge[s9$year == 2024 & s9$operator_type == "commercial"] <- 6   # below the point it would sit on the line
+# 2025: the two points almost meet, so each label moves further from the lines
+s9$nudge[s9$year == 2025] <- ifelse(s9$operator_type[s9$year == 2025] == "tribal", 9, -9)
 g9 <- ggplot(s9, aes(year, share, colour = Operator_type, group = Operator_type)) + geom_line(linewidth = 0.9) + geom_point(size = 2.3) +
   geom_text(aes(y = share + nudge, label = sprintf("%.0f%%", share)), size = 2.9, show.legend = FALSE) +
   scale_colour_manual(values = type_colors, name = "Operator type") +
@@ -143,7 +145,7 @@ check("fig10", "Months with a value behind each point", s10$months[m10], t10[["M
 g10 <- ggplot(s10, aes(band, median, colour = Operator_type, group = Operator_type)) +
   geom_linerange(aes(ymin = q1, ymax = q3), linewidth = 2.6, alpha = 0.28) + geom_line(linewidth = 0.9) +
   geom_point(aes(shape = Group_size), size = 2.8, fill = "white", stroke = 1.1) +
-  geom_text(aes(y = median + 1.25, label = sprintf("$%.2f", median)), size = 2.9, colour = "#222222", fontface = "bold") +
+  geom_label(aes(y = median + 1.25, label = sprintf("$%.2f", median)), size = 2.9, colour = "#222222", fontface = "bold", fill = "white", linewidth = 0, label.padding = unit(0.08, "lines")) +
   geom_text(aes(y = -1.1, label = paste0("n = ", months)), size = 2.6, colour = "#555555") +
   facet_wrap(~ Operator_type, ncol = 2) +
   scale_colour_manual(values = type_colors, guide = "none") + scale_shape_manual(values = c(`30 months or more` = 19, `Fewer than 30 months` = 21), name = NULL, drop = FALSE) +

@@ -223,3 +223,18 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 - Not done from the review: smaller consistency items ("operator-months" inside figure images, legend wording in two model figures, captions that show file paths, the heat map showing 12 of 19 variables, "BUAN 381"). Listed in the review file; none changes a number.
 - Overleaf now holds (7), (8), (9) and (10); only (10) is current.
 - First step next time: the question-and-answer rehearsal (Prompt 12.3).
+
+## Session 6, 2026-12-12
+
+### Done
+- Brennan reported that the instructor dropped the recorded presentation (D-038). Recording notes removed from the README, the report's title page and the page; the slides PDF renamed without "draft" and kept as a supporting file.
+- Gap analysis against the rubric, then fixes: numbered appendix tables; the heat map of all 19 numeric variables in new colors; consistent figure labels and legends; 35 checks of other explanations (new script `05b_alternative_checks.R`, D-039) with Brennan's approved text; `run_all.R --from-processed` for readers whose 2026 download no longer matches its checksum (D-040).
+- A final grader-style review (prompt 009) found no number errors and about 30 gaps (`documentation/review_2026-12-12.md`). Fixed with Brennan's approval (Q-160 to Q-164, D-041): a 248-word executive summary, the Detroit casinos' tax split, the months with receipts but no tax, the data-gate correlation reconciled, the model wording, the predictive statement, the postmortem's presentation row; plus figure, count and label fixes.
+- Checks: number audit 736 numbers, 0 mismatches, 0 without a source; the page works offline (every chart, 0 outside loads) and at phone width; secrets scan of 202 files clean. Overleaf project (15): 0 errors, 0 warnings, 0 notes, 27 pages, body 15 (aim 10 to 14). Slides rebuilt (17).
+
+### Not done
+- Brennan's: O-004 (open the five source links), O-005 (the three UNVERIFIED provenance fields), O-006 (read the codebook against the data), the phone and private-window check, confirm the due date, submit on Canvas. When O-005 is settled, the provenance sentence in both reports' limitations comes out and the report is compiled once more.
+- Overleaf holds projects (7) to (15); only (15) is current. Moving the others to the trash needs Brennan's yes.
+
+### First step next time
+Brennan does O-005 (about 10 minutes, checklist in the session's closing message); the assistant then removes the provenance limitation, recompiles and pushes.

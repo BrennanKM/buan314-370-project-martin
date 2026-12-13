@@ -194,27 +194,35 @@ t12e <- tibble(`Variable 1` = unname(labels[rownames(cm)[pairs[, 1]]]), `Variabl
   filter(abs(`Cleaned data (both)` - `Before steps 6 and 8`) > 0.05) %>% arrange(desc(abs(`Cleaned data (both)` - `Before steps 6 and 8`)))
 save_tbl(t12e, "eda_12e_correlation_changes_by_step")
 
-# Heat map: the variables that matter for the two targets, value printed in each cell,
-# color scale centered on zero. The full matrix is in eda_12_correlation_matrix.csv.
-show <- c("free_play_per_100", "paid_no_tax", "prior_free_play_per_100", "prior_paid_no_tax", "prior_kept_per_100", "prior_log10_handle",
-          "kept_per_100", "log10_handle", "months_active", "commercial", "first_active_month", "lump_deduction")
+# Rows used for each pair of variables (the counts behind every correlation)
+nn_out <- as.data.frame(nn); names(nn_out) <- unname(labels); nn_out <- cbind(Variable = unname(labels), nn_out)
+save_tbl(nn_out, "eda_12f_rows_used_per_pair")
+
+# Heat map: every numeric variable (course Prompt 6.3), value printed in each cell, color scale centered on zero.
+# Order: the two targets; then what is known before the month starts; then the same month's own amounts.
+show <- c("free_play_per_100", "paid_no_tax",
+          "prior_free_play_per_100", "prior_paid_no_tax", "prior_kept_per_100", "prior_log10_handle", "months_active", "commercial", "first_active_month", "year", "month",
+          "handle", "gross_receipts", "adjusted_gross_receipts", "state_tax_or_payment", "free_play_deduction", "kept_per_100", "log10_handle", "lump_deduction")
+stopifnot(setequal(show, names(labels)))
+save_tbl(data.frame(Number = seq_along(show), Variable = unname(labels[show]),
+                    Group = rep(c("Target", "Known before the month starts", "The month's own amounts"), c(2, 9, 8)), check.names = FALSE), "eda_12g_heatmap_order")
 hm <- as.data.frame(as.table(cm[show, show]), stringsAsFactors = FALSE) %>%
   mutate(x = factor(labels[Var1], levels = labels[show]), y = factor(labels[Var2], levels = rev(labels[show])))
 n_min <- min(nn[show, show]); n_max <- max(nn[show, show])
 p12 <- ggplot(hm, aes(x, y, fill = Freq)) + geom_tile(colour = "white", linewidth = 0.4) +
-  geom_text(aes(label = ifelse(is.na(Freq), "n/a", sprintf("%.2f", Freq)), colour = !is.na(Freq) & abs(Freq) > 0.6), size = 2.6, show.legend = FALSE) +
+  geom_text(aes(label = ifelse(is.na(Freq), "n/a", sprintf("%.2f", Freq)), colour = !is.na(Freq) & abs(Freq) > 0.6), size = 1.95, show.legend = FALSE) +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "#222222")) +
   scale_fill_gradient2(low = project_colors$diverging[["negative"]], mid = project_colors$diverging[["zero"]], high = project_colors$diverging[["positive"]],
                        midpoint = 0, limits = c(-1, 1), name = "Correlation", na.value = "#F2F2F2") +
-  scale_x_discrete(position = "top", labels = function(v) str_wrap(v, 16)) + scale_y_discrete(labels = function(v) str_wrap(v, 30)) +
+  scale_x_discrete(position = "top", labels = function(v) seq_along(v)) + scale_y_discrete(labels = function(v) paste0(rev(seq_along(v)), ". ", v)) +
   # Title: a finding, read from documentation/figure_titles.csv (the AI assistant's wording, kept unchanged by Brennan).
   labs(title = wrap_title(fig_title("fig12"), 74),
-       subtitle = "Straight-line correlation, -1 to 1; orange is positive, blue is negative",
+       subtitle = sprintf("Straight-line correlation, -1 to 1; green is positive, purple is negative. Variables 1 and 2 are the targets, 3 to %d are known\nbefore the month starts, %d to %d are the month's own amounts", 11, 12, length(show)),
        x = NULL, y = NULL,
        caption = paste0("Source: Michigan Gaming Control Board, internet sports betting revenues and taxes, 2021 to 2026.\nRows used per pair: ", n_min, " to ", n_max,
-                        " operator-months (pairs with a prior-month or missing value use fewer).\nn/a: cannot be computed, because a first active month never has a prior month. Full matrix: output/tables/eda_12_correlation_matrix.csv.")) +
-  theme_project(base_size = 9) + theme(axis.text.x = element_text(angle = 90, hjust = 0, vjust = 0.5, size = 6.5), axis.text.y = element_text(size = 7),
-                                       panel.grid = element_blank(), legend.position = "right", legend.justification = "center")
-save_figure(p12, "fig12_correlation_heatmap", height_in = 6.3)
+                        " sportsbook-months (pairs with a prior-month or missing value use fewer).\nn/a: cannot be computed, because a first active month never has a prior month.")) +
+  theme_project(base_size = 9) + theme(axis.text.x = element_text(size = 7), axis.text.y = element_text(size = 7.5),
+                                       panel.grid = element_blank(), legend.position = "bottom", legend.justification = "center", legend.key.width = grid::unit(1.2, "cm"), legend.key.height = grid::unit(0.3, "cm"))
+save_figure(p12, "fig12_correlation_heatmap", height_in = 7.8)
 
 message(sprintf("05_eda: wrote %d tables to output/tables and the correlation heat map. Rows read: %d.", length(list.files(out_dir, pattern = "^eda_")), nrow(d)))
