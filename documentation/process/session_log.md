@@ -238,3 +238,8 @@ Brennan signs in to Overleaf; the assistant uploads `report/overleaf_upload.zip`
 
 ### First step next time
 Brennan does O-005 (about 10 minutes, checklist in the session's closing message); the assistant then removes the provenance limitation, recompiles and pushes.
+
+### Added 2026-12-13: provenance settled
+- Brennan checked the four pages himself (Q-165 to Q-168): no date on the revenue page (version identified by download date and checksums), no citation form asked for, all quotes match. No field of the provenance record is UNVERIFIED; O-005 closed. The "Provenance" limitation came out of both reports, and his postmortem row was updated (Q-169).
+- Report recompiled, Overleaf project (16): 0 errors, 0 warnings, 0 notes, 27 pages, body 14 (inside the aim of 10 to 14). Pushed.
+- Still Brennan's: O-004 (open the five source links), O-006 (read the codebook against the data), the phone and private-window check, the due date, Canvas. Overleaf (7) to (15) and the fresh-copy temporary folder can be removed on his yes.
