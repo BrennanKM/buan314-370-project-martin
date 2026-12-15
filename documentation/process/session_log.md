@@ -248,3 +248,4 @@ Brennan does O-005 (about 10 minutes, checklist in the session's closing message
 - Brennan opened all five source links himself; each matched (Q-170 to Q-173). O-004 closed; R2 and P2.6 met.
 - New instruction (D-042): submit by emailing Dr. Levkoff the public repository link. Brennan sends it; the assistant drafted the text in chat.
 - Still Brennan's before sending: O-006 (skim the codebook against the data), the phone and private-window check, and the due date.
+- Brennan checked the codebook against the data (Q-174 to Q-176): one row traced from the raw workbook, all 28 rows read, nothing wrong. Postmortem row updated (Q-177). Left before emailing the repository: the wrangling-log reasons (P5.4), the phone check, the due date.
