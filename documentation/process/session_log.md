@@ -243,3 +243,8 @@ Brennan does O-005 (about 10 minutes, checklist in the session's closing message
 - Brennan checked the four pages himself (Q-165 to Q-168): no date on the revenue page (version identified by download date and checksums), no citation form asked for, all quotes match. No field of the provenance record is UNVERIFIED; O-005 closed. The "Provenance" limitation came out of both reports, and his postmortem row was updated (Q-169).
 - Report recompiled, Overleaf project (16): 0 errors, 0 warnings, 0 notes, 27 pages, body 14 (inside the aim of 10 to 14). Pushed.
 - Still Brennan's: O-004 (open the five source links), O-006 (read the codebook against the data), the phone and private-window check, the due date, Canvas. Overleaf (7) to (15) and the fresh-copy temporary folder can be removed on his yes.
+
+### Added 2026-12-15: source links and submission route
+- Brennan opened all five source links himself; each matched (Q-170 to Q-173). O-004 closed; R2 and P2.6 met.
+- New instruction (D-042): submit by emailing Dr. Levkoff the public repository link. Brennan sends it; the assistant drafted the text in chat.
+- Still Brennan's before sending: O-006 (skim the codebook against the data), the phone and private-window check, and the due date.
