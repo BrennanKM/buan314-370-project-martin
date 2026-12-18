@@ -254,3 +254,8 @@ Brennan does O-005 (about 10 minutes, checklist in the session's closing message
 - Canvas has no project assignment or rubric; the 2026-12-14 announcement sets submission as a public repository kept for two weeks plus an email with the subject "BUAN 314 / 370 PROJECT F26". Brennan's first email used another subject; he will resend (Q-178).
 - Independent grader read (prompt 010): A-minus, no number errors, nothing missing. Fixes made (D-043, Q-179 to Q-181). Overleaf (19): 0 errors, 0 warnings, 30 pages, body about 15. 742 numbers, 0 mismatches.
 - Left for Brennan: resend the email with the required subject; phone and private-window check; after grades, make the repository private as the report now says. Kept as is: the wording of the problem statements (reviewer's small points), month of the year shown as a number in the correlation matrix.
+
+### Added 2026-12-17 evening: AI wording and slide redesign
+- AI-use wording changed as Brennan chose (Q-182, Q-183, D-044); report recompiled, Overleaf (20): 0 errors, 0 warnings, 30 pages.
+- Slides redesigned from a visual design audit (prompt 011, D-045): new fonts, larger numbers and figures, no grey cards; every word and number unchanged.
+- Left for Brennan: resend the email with the required subject; after grades, make the repository private. Overleaf (7) to (19) can be trashed on his yes; only (20) is current.

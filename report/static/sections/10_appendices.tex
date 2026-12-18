@@ -20,11 +20,11 @@ Table~\ref{tab:wrangling} lists every cleaning step in the order it ran, with th
 
 This project was carried out with an AI coding assistant, Claude Code (models Claude Fable 5.2 and Claude Opus 5.5), working in the project folder under my direction. Every prompt and its result is recorded in \nolinkurl{documentation/prompt_log.md}, and every decision with who made it in \nolinkurl{documentation/process/decision_log.md}.
 
-\textbf{What the assistant did.} It wrote and ran all of the R code; audited the raw data; proposed the cleaning plan, the exploration sub-questions and the candidate predictors; built the tables, figures, both reports and the logs; and proofread by listing problems.
+\textbf{What the assistant did.} It wrote and ran all of the R code; audited the raw data; helped formulate the cleaning plan, the exploration sub-questions and the candidate predictors; built the tables, figures, both reports and the logs; and proofread by listing problems.
 
 \textbf{What I did.} I chose the topic, the decision-maker and the two targets. I downloaded the six workbooks myself. I decided every one of the \V{cleaning_decisions} cleaning steps. I chose what I expected for each sub-question and for each model slope before the analysis ran, by picking from options the assistant offered. I chose the predictors.
 
-\textbf{The wording of this report.} The text of this report was drafted with an AI assistant (Claude Code), which proposed most of the wording. I read each passage, checked it against the results, and approved or edited it. Every decision about the question, data, cleaning and models is recorded in the decision log with who made it. A later review found ten problems in the text about the two models, and the assistant corrected them with my approval.
+\textbf{The wording of this report.} The text of this report was written with help from an AI assistant (Claude Code), which also helped with research. The ideas and decisions behind it are mine: I read each passage, checked it against the results, and approved or edited it. Every decision about the question, data, cleaning and models is recorded in the decision log with who made it. A later review found ten problems in the text about the two models, and the assistant corrected them with my approval.
 
 \textbf{Checks on the assistant's work.} Each data step has a stated expected count that was compared with the result; \V{tests_run} tests guard the cleaned data; \V{hand_equal} of \V{hand_checks} hand-worked predictions equal the script's; and every number in this report is read from a results file by a script, not typed.
 

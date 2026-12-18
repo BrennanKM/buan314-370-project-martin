@@ -1,6 +1,6 @@
 # Problem statements
 
-Brennan Martin's final problem statements. **How this text was made (decision D-035, 2026-12-07):** the AI assistant proposed the wording; Brennan read each statement, checked it, and approved it (questions log Q-112 to Q-114). The content decisions behind them (decision-maker, targets, what the estimates are for, who sets the cap, the objective and the constraints) are his from 2026-11-23. Other files copy these word for word. On 2026-12-12 the predictive statement's "for each of Michigan's 15 licensed online sportsbooks" was corrected to "for each licensed online sportsbook that reported the month before", because three operators stopped (approved by Brennan, Q-163).
+Brennan Martin's final problem statements. **How this text was made (decision D-035, 2026-12-07):** written with help from the AI assistant; Brennan read each statement, checked it, and approved it (questions log Q-112 to Q-114). The content decisions behind them (decision-maker, targets, what the estimates are for, who sets the cap, the objective and the constraints) are his from 2026-11-23. Other files copy these word for word. On 2026-12-12 the predictive statement's "for each of Michigan's 15 licensed online sportsbooks" was corrected to "for each licensed online sportsbook that reported the month before", because three operators stopped (approved by Brennan, Q-163).
 
 ## Descriptive: what happened?
 

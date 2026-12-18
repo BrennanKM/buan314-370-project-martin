@@ -11,7 +11,7 @@ Milestone 1 (Parts 1 and 2 of the course instructions). Status on 2026-11-23: qu
 
 ## 2. The three problem statements
 
-> **How this text was made.** The AI assistant proposed the wording; Brennan read each statement, checked it, and approved it on 2026-12-07 (decision D-035, questions Q-112 to Q-114). The content decisions behind them are his from 2026-11-23. The same text is in `authored/problem_statements.md`. The earlier versions, kept on 2026-12-02 (D-030), are in the git history and in `process/statement_drafts.md`.
+> **How this text was made.** Written with help from the AI assistant; Brennan read each statement, checked it, and approved it on 2026-12-07 (decision D-035, questions Q-112 to Q-114). The content decisions behind them are his from 2026-11-23. The same text is in `authored/problem_statements.md`. The earlier versions, kept on 2026-12-02 (D-030), are in the git history and in `process/statement_drafts.md`.
 
 | Version | Text (proposed by the assistant, approved by Brennan on 2026-12-07) |
 |---|---|
