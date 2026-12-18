@@ -11,7 +11,7 @@ suppressPackageStartupMessages(library(ggplot2))
 # color-vision deficiency.
 project_colors <- list(
   operator_type = c(commercial = "#0072B2", tribal = "#E69F00"),      # blue, orange
-  paid_no_tax   = c(`Paid no tax` = "#D55E00", `Paid tax` = "#999999"), # vermillion, grey
+  paid_no_tax   = c(`Paid no tax` = "#8B0000", `Paid tax` = "#999999"), # dark red, grey: kept apart from the tribal orange (passes the color-vision check)
   flagged       = c(`Flagged month` = "#000000", `Other months` = "#999999"),     # black, grey
   single        = c(main = "#3F3F3F", accent = "#D55E00", muted = "#999999"),   # neutral grey, so it is not read as "commercial"
   diverging     = c(negative = "#762A83", zero = "#FFFFFF", positive = "#1B7837"),   # purple, green: not used for any category

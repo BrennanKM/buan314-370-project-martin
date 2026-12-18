@@ -210,14 +210,14 @@ hm <- as.data.frame(as.table(cm[show, show]), stringsAsFactors = FALSE) %>%
   mutate(x = factor(labels[Var1], levels = labels[show]), y = factor(labels[Var2], levels = rev(labels[show])))
 n_min <- min(nn[show, show]); n_max <- max(nn[show, show])
 p12 <- ggplot(hm, aes(x, y, fill = Freq)) + geom_tile(colour = "white", linewidth = 0.4) +
-  geom_text(aes(label = ifelse(is.na(Freq), "n/a", sprintf("%.2f", Freq)), colour = !is.na(Freq) & abs(Freq) > 0.6), size = 1.95, show.legend = FALSE) +
+  geom_text(aes(label = ifelse(is.na(Freq), "n/a", sub("^(-?)0\\.", "\\1.", sprintf("%.2f", Freq))), colour = !is.na(Freq) & abs(Freq) > 0.6), size = 2.3, show.legend = FALSE) +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "#222222")) +
   scale_fill_gradient2(low = project_colors$diverging[["negative"]], mid = project_colors$diverging[["zero"]], high = project_colors$diverging[["positive"]],
                        midpoint = 0, limits = c(-1, 1), name = "Correlation", na.value = "#F2F2F2") +
   scale_x_discrete(position = "top", labels = function(v) seq_along(v)) + scale_y_discrete(labels = function(v) paste0(rev(seq_along(v)), ". ", v)) +
   # Title: a finding, read from documentation/figure_titles.csv (the AI assistant's wording, kept unchanged by Brennan).
   labs(title = wrap_title(fig_title("fig12"), 74),
-       subtitle = sprintf("Straight-line correlation, -1 to 1; green is positive, purple is negative. Variables 1 and 2 are the targets, 3 to %d are known\nbefore the month starts, %d to %d are the month's own amounts", 11, 12, length(show)),
+       subtitle = sprintf("Straight-line correlation, -1 to 1 (shown without the leading zero); green is positive, purple is negative.\nVariables 1 and 2 are the targets, 3 to %d are known before the month starts,\n%d to %d are the month's own amounts", 11, 12, length(show)),
        x = NULL, y = NULL,
        caption = paste0("Source: Michigan Gaming Control Board, internet sports betting revenues and taxes, 2021 to 2026.\nRows used per pair: ", n_min, " to ", n_max,
                         " sportsbook-months (pairs with a prior-month or missing value use fewer).\nn/a: cannot be computed, because a first active month never has a prior month.")) +

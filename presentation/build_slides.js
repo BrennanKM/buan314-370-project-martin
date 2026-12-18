@@ -134,8 +134,8 @@ card(s, 5.0, 2.0, W - MX - 5.0, 4.3);
 
 // ---- 5. preparing the data ----
 s = pres.addSlide({ masterName: "Finding", sectionTitle: "The data" });
-s.addText("From " + n("cells_read") + " cells to " + n("rows_final") + " sportsbook-months; no extreme month removed", { placeholder: "title" });
-const steps = [[n("cells_read"), "cells read from six workbooks", ""], [n("rows_after_duplicates"), "one copy of each year", "-" + n("rows_duplicates_removed")],
+s.addText("From " + n("cells_read") + " rows to " + n("rows_final") + " sportsbook-months; no extreme month removed", { placeholder: "title" });
+const steps = [[n("cells_read"), "rows read from six workbooks", ""], [n("rows_after_duplicates"), "one copy of each year", "-" + n("rows_duplicates_removed")],
                [n("rows_after_unreported"), "months not yet reported dropped", "-" + n("rows_unreported_removed")], [n("rows_after_no_wagering"), "months with no wagering dropped", "-" + n("rows_no_wagering_removed")],
                [n("rows_final"), "one closing correction dropped", "-" + n("rows_negative_removed")]];
 steps.forEach((st, i) => {

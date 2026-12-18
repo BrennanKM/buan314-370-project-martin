@@ -6,10 +6,13 @@ The predictive statement asks for two estimates at the start of a month. Both mo
 
 \textbf{Target and predictors.} The target is free play deducted per \$100 wagered. The predictors are last month's free play per \$100 (\V{r_fp_prior}, the strongest correlation among the variables known beforehand), the number of months the sportsbook has been active (\V{r_fp_months}), and operator type, which enters as 1 for a commercial sportsbook and 0 for a tribal one. Operator type's own correlation with free play is small (\V{r_fp_commercial}); I kept it so the model can show whether the two types differ once last month and age are held fixed, since Figure~\ref{fig:age} shows them changing differently with age.
 
-\textbf{Fitted equation.}
-\begin{center}
-free play per \$100 $=$ \V{m1_b0} $+$ \V{m1_b1} $\times$ (last month's free play per \$100) $-$ \V{m1_b2} $\times$ (months active) $+$ \V{m1_b3} $\times$ (commercial)
-\end{center}
+\textbf{Fitted equation.} Equation~\eqref{eq:m1} gives the fitted model, with each predictor in words.
+\begin{equation}\label{eq:m1}
+\begin{split}
+\text{predicted free play per \$100} = {} & \text{\V{m1_b0}} + \text{\V{m1_b1}}\times\text{(last month's free play per \$100)}\\
+& - \text{\V{m1_b2}}\times\text{(months active)} + \text{\V{m1_b3}}\times\text{(commercial)}
+\end{split}
+\end{equation}
 
 \begin{table}[!htbp]
 \centering\small
@@ -17,19 +20,19 @@ free play per \$100 $=$ \V{m1_b0} $+$ \V{m1_b1} $\times$ (last month's free play
 \input{tables/model1_estimates}
 \end{table}
 
-\textbf{What each slope means.} Table~\ref{tab:m1} gives the estimates. A sportsbook that deducted \$1 more of free play per \$100 last month tends to deduct about \V{m1_prior_cents} cents more per \$100 this month, holding months active and operator type fixed. I had expected the opposite: that a heavy month would be followed by a lighter one, as if promotions came in bursts. Instead about half of a difference in last month's free play shows up again this month; one possible reason is that promotion levels change slowly. Each extra month a sportsbook has been active goes with about \V{m1_months_cents} cents less free play per \$100, or about \$\V{m1_months_year} less per year, holding the other two fixed. I expected it to go up, as sportsbooks competed for bettors; instead it fell, as in the tribal panel of Figure~\ref{fig:age}. Because nearly every sportsbook started in 2021, this slope may reflect the calendar as much as age. The slope does not describe the commercial panel of that figure, where the median stayed between \$\V{age_com_min} and \$\V{age_com_max} at every age. A commercial sportsbook is predicted to deduct \$\V{m1_com_dollars} more per \$100 than a tribal one with the same free play per \$100 last month and the same number of months active, but that estimate is small next to its standard error of \$\V{m1_com_se_dollars}, so the model cannot tell whether the two types differ.
+\textbf{What each slope means.} Table~\ref{tab:m1} gives the estimates. A sportsbook that deducted \$1 more of free play per \$100 last month tends to deduct about \V{m1_prior_cents} cents more per \$100 this month, holding months active and operator type fixed. I had expected the opposite: that a heavy month would be followed by a lighter one, as if promotions came in bursts. Instead about half of a difference in last month's free play shows up again this month; one possible reason is that promotion levels change slowly. Each extra month a sportsbook has been active goes with about \V{m1_months_cents} cents less free play per \$100, or about \$\V{m1_months_year} less per year, holding the other two fixed. I expected it to go up, as sportsbooks competed for bettors; instead it fell, as in the tribal panel of Figure~\ref{fig:age}. Because nearly every sportsbook started in 2021, this slope may reflect the calendar as much as age. The slope does not describe the commercial panel of that figure, where the median stayed between \$\V{age_com_min} and \$\V{age_com_max} at every age. A commercial sportsbook is predicted to deduct \$\V{m1_com_dollars} more per \$100 than a tribal one with the same free play per \$100 last month and the same number of months active, but that estimate is small next to its standard error of \$\V{m1_com_se_dollars}, so the model cannot tell whether the two types differ. That is the direction I expected, but the data cannot confirm it.
 
 \textbf{Fit.} The model accounts for \V{m1_r2_pct}\% of the differences in free play per \$100 (R-squared \V{m1_r2}). Its typical miss, the root mean squared error, is \$\V{m1_rmse} per \$100, which is large beside the median of \$\V{fp_median} across all \V{fp_rows} months with a value. A few months drive that figure. Figure~\ref{fig:m1a} and Figure~\ref{fig:m1b} show that \V{m1_within5_n} of the \V{m1_rows} predictions (\V{m1_within5_pct}\%) land within \$\V{def_within}, while \V{m1_above10} months came in more than \$\V{def_big_miss} above the prediction, the largest by \$\V{m1_largest_miss}; \V{m1_above10_lump} of those \V{m1_above10} are flagged lump-deduction months. \V{m1_left_out} rows were left out: \V{m1_no_prior} because the data have no row for that sportsbook in the month just before (its first month, or its first month after a pause) and \V{m1_missing_value} because this month's or last month's free play value is blank.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.48\linewidth]{figures/fig_m1_predicted_vs_actual.pdf}
+\includegraphics[width=0.55\linewidth]{figures/fig_m1_predicted_vs_actual.pdf}
 \caption{Model 1: predicted against actual free play per \$100 wagered. Source: Michigan Gaming Control Board; \V{m1_rows} sportsbook-months, the rows used to fit.}\label{fig:m1a}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/fig_m1_errors_vs_predicted.pdf}
+\includegraphics[width=0.55\linewidth]{figures/fig_m1_errors_vs_predicted.pdf}
 \caption{Model 1: prediction errors against predicted values. Source: Michigan Gaming Control Board; \V{m1_rows} sportsbook-months, the rows used to fit.}\label{fig:m1b}
 \end{figure}
 
@@ -37,10 +40,14 @@ free play per \$100 $=$ \V{m1_b0} $+$ \V{m1_b1} $\times$ (last month's free play
 
 \textbf{Target and predictors.} The target is 1 if the sportsbook paid no state tax or payment in the month and 0 if it paid something. A linear regression on a 0-and-1 target is a linear probability model, and its prediction is read as the probability of a yes. The predictors are whether the sportsbook paid no tax last month (\V{r_nt_prior}), the size of last month's wagering on a log scale, where one unit is a tenfold increase (\V{r_nt_priorsize}), and operator type.
 
-\textbf{Fitted equation.}
-\begin{center}
-probability of no tax $=$ \V{m2_b0} $+$ \V{m2_b1} $\times$ (paid no tax last month) $-$ \V{m2_b2} $\times$ (log of last month's dollars wagered) $-$ \V{m2_b3} $\times$ (commercial)
-\end{center}
+\textbf{Fitted equation.} Equation~\eqref{eq:m2} gives the fitted model.
+\begin{equation}\label{eq:m2}
+\begin{split}
+\text{predicted probability of no tax} = {} & \text{\V{m2_b0}} + \text{\V{m2_b1}}\times\text{(paid no tax last month)}\\
+& - \text{\V{m2_b2}}\times\text{(log$_{10}$ of last month's dollars wagered)}\\
+& - \text{\V{m2_b3}}\times\text{(commercial)}
+\end{split}
+\end{equation}
 
 \begin{table}[!htbp]
 \centering\small
@@ -48,7 +55,7 @@ probability of no tax $=$ \V{m2_b0} $+$ \V{m2_b1} $\times$ (paid no tax last mon
 \input{tables/model2_estimates}
 \end{table}
 
-\textbf{What each slope means.} Table~\ref{tab:m2} gives the estimates. A sportsbook that paid no state tax last month has a predicted probability of paying none this month that is about \V{m2_prior_points} percentage points higher than one that paid, holding last month's size and operator type fixed. Each tenfold increase in last month's dollars wagered goes with a probability about \V{m2_size_points} percentage points lower, holding the other two fixed. Both are the directions I expected. A commercial sportsbook's predicted probability is \V{m2_com_points} percentage points lower than a tribal one's with the same tax status and the same dollars wagered last month, with a standard error of \V{m2_com_se_points} points, so the model cannot tell whether the types differ once those two are held fixed. This does not rule out that type matters for the gap in Section~\ref{sec:eda} (\V{tri_notax_pct}\% against \V{com_notax_pct}\%): last month's tax status may already reflect a lasting difference between the types, so the model cannot separate the two.
+\textbf{What each slope means.} Table~\ref{tab:m2} gives the estimates. A sportsbook that paid no state tax last month has a predicted probability of paying none this month that is about \V{m2_prior_points} percentage points higher than one that paid, holding last month's size and operator type fixed. Each tenfold increase in last month's dollars wagered goes with a probability about \V{m2_size_points} percentage points lower, holding the other two fixed. Both are the directions I expected. A commercial sportsbook's predicted probability is \V{m2_com_points} percentage points lower than a tribal one's with the same tax status and the same dollars wagered last month, with a standard error of \V{m2_com_se_points} points, so the model cannot tell whether the types differ once those two are held fixed. The sign is the one I expected, tribal more likely, but again the data cannot confirm it. This does not rule out that type matters for the gap in Section~\ref{sec:eda} (\V{tri_notax_pct}\% against \V{com_notax_pct}\%): last month's tax status may already reflect a lasting difference between the types, so the model cannot separate the two.
 
 \textbf{Fit.} R-squared is \V{m2_r2}. Calling a prediction of \V{def_cutoff} or more a yes, Table~\ref{tab:class} shows the model is right for \V{m2_correct_n} of \V{m2_rows} months (\V{m2_correct_pct}\%). At the \V{def_cutoff} cutoff the model's call equals last month's status in all \V{m2_same_calls} months: last month's status decides the call, and size and operator type only move the probability, which sets the order within the review list (Table~\ref{tab:review} gives the list for November 2026). Always guessing the more common outcome, that tax was paid, would be right for \V{m2_actual_no} of \V{m2_rows} months (\V{m2_baseline_pct}\%). The model misses in both directions: \V{m2_no_yes} months it called no-tax paid tax, and \V{m2_yes_no} months it called tax-paying paid none. \V{m2_outside} predictions (\V{m2_outside_pct}\%) fall outside 0 to 1, \V{m2_below0} below 0 and \V{m2_above1} above 1, with a smallest value of \V{m2_min} and a largest of \V{m2_max}; they are reported as they are (Figure~\ref{fig:m2}). \V{m2_left_out} rows were left out because the data have no row for that sportsbook in the month just before (its first month, or its first month after a pause).
 

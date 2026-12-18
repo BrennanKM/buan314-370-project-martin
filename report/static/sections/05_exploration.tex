@@ -44,7 +44,7 @@ Figure~\ref{fig:age} shows the drop going with age for tribal sportsbooks. Becau
 \caption{Median free play per \$100 wagered by months active, within each operator type (sub-question 10). Source: Michigan Gaming Control Board; \V{fp_rows} sportsbook-months.}\label{fig:age}
 \end{figure}
 
-Taking all months together, the two operator types are close: a median of \$\V{com_median} for commercial sportsbooks (\V{com_months} months) and \$\V{tri_median} for tribal ones (\V{tri_months}). Tribal months are far more spread out, with a middle half from \$\V{tri_q1} to \$\V{tri_q3} against \$\V{com_q1} to \$\V{com_q3}. Size tells little: the correlation between free play per \$100 and the size of the month is \V{r_fp_size} across \V{fp_rows} months. Months under \$1 million wagered have the lowest median (\$\V{size_band1_median}, \V{size_band1_months} months) and the three larger size bands are nearly level (\$\V{size_band2_median}, \$\V{size_band3_median} and \$\V{size_band4_median}). I expected commercial sportsbooks and bigger months to show more free play.
+Taking all months together, the two operator types are close: a median of \$\V{com_median} for commercial sportsbooks (\V{com_months} months) and \$\V{tri_median} for tribal ones (\V{tri_months}). Tribal months are far more spread out, with a middle half from \$\V{tri_q1} to \$\V{tri_q3} against \$\V{com_q1} to \$\V{com_q3}. Size tells little: the correlation between free play per \$100 and the size of the month is \V{r_fp_size} across \V{fp_rows} months. Months under \$1 million wagered have the lowest median (\$\V{size_band1_median}, \V{size_band1_months} months) and the three larger size bands are nearly level (\$\V{size_band2_median}, \$\V{size_band3_median} and \$\V{size_band4_median}; \V{size_band2_months}, \V{size_band3_months} and \V{size_band4_months} months). I expected commercial sportsbooks and bigger months to show more free play.
 
 \subsection*{How often is no tax paid, and by whom? (sub-questions 8 and 9)}
 
@@ -68,7 +68,7 @@ The lump-deduction flag has the highest correlation with free play per \$100 of 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/fig12_correlation_heatmap.pdf}
+\includegraphics[width=0.86\linewidth]{figures/fig12_correlation_heatmap.pdf}
 \caption{Correlation matrix of every numeric variable (sub-question 12). Variables \V{hm_tgt_first} and \V{hm_tgt_last} are the targets, \V{hm_before_first} to \V{hm_before_last} are known before the month starts and \V{hm_same_first} to \V{hm_same_last} are the month's own amounts. Source: Michigan Gaming Control Board; \V{hm_rows_min} to \V{hm_rows_max} sportsbook-months per pair.}\label{fig:heatmap}
 \end{figure}
 

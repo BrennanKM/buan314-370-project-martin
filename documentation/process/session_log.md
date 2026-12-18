@@ -249,3 +249,8 @@ Brennan does O-005 (about 10 minutes, checklist in the session's closing message
 - New instruction (D-042): submit by emailing Dr. Levkoff the public repository link. Brennan sends it; the assistant drafted the text in chat.
 - Still Brennan's before sending: O-006 (skim the codebook against the data), the phone and private-window check, and the due date.
 - Brennan checked the codebook against the data (Q-174 to Q-176): one row traced from the raw workbook, all 28 rows read, nothing wrong. Postmortem row updated (Q-177). Left before emailing the repository: the wrangling-log reasons (P5.4), the phone check, the due date.
+
+## Session 7, 2026-12-17: final check before submission
+- Canvas has no project assignment or rubric; the 2026-12-14 announcement sets submission as a public repository kept for two weeks plus an email with the subject "BUAN 314 / 370 PROJECT F26". Brennan's first email used another subject; he will resend (Q-178).
+- Independent grader read (prompt 010): A-minus, no number errors, nothing missing. Fixes made (D-043, Q-179 to Q-181). Overleaf (19): 0 errors, 0 warnings, 30 pages, body about 15. 742 numbers, 0 mismatches.
+- Left for Brennan: resend the email with the required subject; phone and private-window check; after grades, make the repository private as the report now says. Kept as is: the wording of the problem statements (reviewer's small points), month of the year shown as a number in the correlation matrix.

@@ -299,14 +299,14 @@ long_table(wl, "wrangling_log.tex", "@{}p{0.06\\linewidth}p{0.09\\linewidth}p{0.
 
 # Checks of other explanations (Appendix D)
 show_val <- function(v, n, measure) { x <- fmt_alt(v, measure); paste0(ifelse(is.na(x), v, x), ifelse(is.na(n) | n == "", "", paste0(" (", i0(n), ")"))) }
-at <- data.frame(Finding = alt$Finding, Check = alt$Check, Measure = alt$Measure,
+at <- data.frame(Finding = alt$Finding, Explanation = alt$`Other explanation`, Check = alt$Check, Measure = alt$Measure,
                  Published = ifelse(alt$`As published` == "" | is.na(alt$`As published`), "", mapply(show_val, alt$`As published`, alt$`Rows behind it`, alt$Measure)),
                  Checked = paste0(mapply(show_val, alt$`Under the check`, alt$`Rows under the check`, alt$Measure), ifelse(alt$`Fewer than 30 rows` == "yes", " *", "")),
                  Note = ifelse(is.na(alt$Note), "", alt$Note), stringsAsFactors = FALSE)
 write.csv(at, file.path("output", "tables", "eda_15b_alternative_checks_display.csv"), row.names = FALSE)   # the same table for the web page
-long_table(at, "alternative_checks.tex", "@{}p{0.08\\linewidth}p{0.18\\linewidth}p{0.15\\linewidth}p{0.13\\linewidth}p{0.13\\linewidth}p{0.19\\linewidth}@{}",
-           head = c("Finding", "Check", "Measure", "As published (rows)", "Under the check (rows)", "Note"),
-           caption = "Checks of other explanations for the main findings. Each row is one check run on the cleaned data; the number in brackets is the rows behind the value. * marks a value resting on fewer than 30 rows. Source: output/tables/eda\\_15\\_alternative\\_checks.", label = "tab:alt")
+long_table(at, "alternative_checks.tex", "@{}p{0.085\\linewidth}p{0.16\\linewidth}p{0.14\\linewidth}p{0.11\\linewidth}p{0.10\\linewidth}p{0.10\\linewidth}p{0.125\\linewidth}@{}",
+           head = c("Sub-question", "Other explanation", "Check", "Measure", "As published (rows)", "Under the check (rows)", "Note"),
+           caption = "Checks of other explanations for the main findings. Sub-question is the exploration question the finding answers (Section 4). Each row is one check run on the cleaned data; the number in brackets is the rows behind the value. * marks a value resting on fewer than 30 rows. Source: output/tables/eda\\_15\\_alternative\\_checks.", label = "tab:alt")
 tex_table(ws %>% filter(step %in% c("1", "2", "3", "4", "5")) %>% transmute(Step = step, `What was done` = sub("\\s*\\(.*$", "", what_changed), `Rows before` = i0(rows_before), `Rows after` = i0(rows_after)),
           "row_accounting.tex", "@{}p{0.07\\linewidth}p{0.61\\linewidth}rr@{}")
 e3 <- tb("eda_03_size_by_operator"); e4 <- tb("eda_04_free_play_by_operator")
